@@ -36,5 +36,5 @@ test("the section sits right after projects as 03 — how I work", () => {
 });
 
 test("the homepage renders the Method body", () => {
-  assert.match(readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8"), /method: Method,/);
+  assert.match(readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8"), /<Method \/>/);
 });

@@ -1,7 +1,7 @@
 // A Project sheet opened by a click inside the site (ADR 0007): intercepts /projects/<slug> and
 // shows the same case study over the current page. Cold loads get src/app/projects/[slug] instead.
 import { notFound } from "next/navigation";
-import { CaseStudy } from "@/components/home/ProjectSheet";
+import { CaseStudy } from "@/components/shell/CaseStudy";
 import { SheetFrame } from "@/components/home/SheetFrame";
 import { projectSheet, projectSheetSlugs } from "@/lib/home/sheets";
 

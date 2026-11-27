@@ -41,8 +41,8 @@ test("certificates stay off the résumé: its credentials list is unchanged", ()
 });
 
 test("/certifications groups them as 'AI learning'; the homepage shows them with links that say verify and pdf", () => {
-  const pages = readFileSync("src/components/home/PortfolioPages.tsx", "utf8");
-  const sections = readFileSync("src/components/home/Sections.tsx", "utf8");
+  const pages = readFileSync("src/components/shell/Pages.tsx", "utf8");
+  const sections = readFileSync("src/components/shell/Sections.tsx", "utf8");
   assert.match(pages, /AI learning/);
   assert.match(sections, /verify ↗/);
   assert.match(sections, /pdf ↗/);

@@ -6,9 +6,10 @@ import { join } from "node:path";
 // ADR 0006: the portfolio keeps visitors on the portfolio. A link may lead to /resume or the
 // PDF only when its own text says so ("résumé" / "pdf").
 const FILES = [
-  "src/components/home/Sections.tsx",
-  "src/components/home/Sidebar.tsx",
-  "src/components/home/PortfolioPages.tsx",
+  "src/components/shell/Sections.tsx",
+  "src/components/shell/Sidebar.tsx",
+  "src/components/shell/Pages.tsx",
+  "src/components/shell/CaseStudy.tsx",
   "src/app/projects/page.tsx",
   "src/app/experience/page.tsx",
   "src/app/certifications/page.tsx",
@@ -32,5 +33,10 @@ for (const f of FILES) {
 }
 
 test("the reply form lives on the homepage", () => {
-  assert.match(read("src/components/home/Sections.tsx"), /<ReplyForm\s*\/>/);
+  assert.match(read("src/components/shell/Sections.tsx"), /export function SayHello[\s\S]*<ReplyForm\s*\/>/);
+  assert.match(read("src/app/page.tsx"), /<SayHello \/>/);
+});
+
+test("the sidebar's résumé link says so: its label comes from data the check above can't see", () => {
+  assert.match(read("src/components/shell/Sidebar.tsx"), /\{ href: "\/resume", label: "Résumé"/);
 });

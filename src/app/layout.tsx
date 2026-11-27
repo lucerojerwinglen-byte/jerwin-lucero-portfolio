@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import { Figtree, Geist, Geist_Mono, Newsreader, Source_Serif_4 } from "next/font/google";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -9,6 +9,15 @@ import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// The shell's type (ADR 0008): Figtree does the talking, Newsreader italic the asides.
+const figtree = Figtree({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400"],
+  display: "swap",
+});
 const serif = Source_Serif_4({
   variable: "--font-serif",
   subsets: ["latin"],
@@ -32,7 +41,7 @@ export default function RootLayout({ children, sheet }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       data-notes="on"
-      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} ${GeistPixelSquare.variable}`}
+      className={`${figtree.variable} ${newsreader.variable} ${geistSans.variable} ${geistMono.variable} ${serif.variable} ${GeistPixelSquare.variable}`}
     >
       <body>
         {/* Accessibility panel settings (ADR 0007), applied before first paint: no flash of the default size. */}

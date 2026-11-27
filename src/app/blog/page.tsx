@@ -1,35 +1,25 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft } from "lucide-react";
 import { getAllPosts } from "@/lib/blog";
-import { formatRevDate } from "@/lib/document/document";
+import { PageShell } from "@/components/shell/Pages";
+import { PostRow } from "@/components/shell/Sections";
 
-export const metadata: Metadata = { title: "Writing" };
+export const metadata: Metadata = { title: "Writing", description: "Notes on what I build and what it taught me." };
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
   return (
-    <main className="article-wrap">
-      <article className="sheet article">
-        <Link className="back" href="/">
-          <ArrowLeft className="ico" aria-hidden="true" />
-          Back home
-        </Link>
-        <h1>Writing</h1>
-        <ul className="posts">
+    <PageShell title="Writing" lede="Notes on what I build and what it taught me.">
+      <section className="stack-v gap-16">
+        <div className="section-head">
+          <h2 className="label">Posts</h2>
+          <span className="count">{String(posts.length).padStart(2, "0")}</span>
+        </div>
+        <div className="stack-v">
           {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`}>
-                <span>
-                  <span className="t">{post.title}</span>
-                  <span className="ex">{post.excerpt}</span>
-                </span>
-                <span className="meta">{formatRevDate(post.date)}</span>
-              </Link>
-            </li>
+            <PostRow p={post} key={post.slug} />
           ))}
-        </ul>
-      </article>
-    </main>
+        </div>
+      </section>
+    </PageShell>
   );
 }

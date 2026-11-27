@@ -22,6 +22,6 @@ test("one real quote is enough to bring the section back (hidden follows the dat
 test("references are offered in the FAQ (sixth question) and in say hello", () => {
   assert.equal(faq.length, 6);
   assert.deepEqual([faq[5].q, faq[5].a], ["Can I talk to your references?", "Yes, on request."]);
-  const sections = readFileSync(join(process.cwd(), "src/components/home/Sections.tsx"), "utf8");
+  const sections = readFileSync(join(process.cwd(), "src/components/shell/Sections.tsx"), "utf8");
   assert.match(sections, /I usually reply within a day \(UTC\+8\)\. References available on request\./);
 });

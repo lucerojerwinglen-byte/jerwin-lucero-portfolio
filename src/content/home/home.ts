@@ -255,13 +255,8 @@ export const stackFilterGroups = ["Languages", "Testing & QA", "Web", "Data & cl
 export const affiliations: { name: string; role: string; source: string }[] = [];
 
 /** Sidebar pages that exist only as "coming soon" for now. */
-export const soonPages = [
-  { slug: "shop", title: "Shop" },
-  { slug: "gear", title: "Gear" },
-  { slug: "resources", title: "Resources" },
-  { slug: "collabs", title: "Collabs" },
-  { slug: "consulting", title: "Consulting" },
-] as const;
+// Shop, Gear, Resources and Consulting became real pages on the reference's layouts (ADR 0008).
+export const soonPages = [{ slug: "collabs", title: "Collabs" }] as const;
 export type SoonSlug = (typeof soonPages)[number]["slug"];
 
 export const sections: Section[] = [

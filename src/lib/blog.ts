@@ -10,7 +10,12 @@ export interface PostMeta {
   date: string;
   excerpt: string;
   tags: string[];
+  /** Minutes to read at 200 words a minute, never less than 1. */
+  minutes: number;
 }
+
+/** Reading time at 200 words a minute, rounded up, at least 1. */
+export const readingMinutes = (text: string) => Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 200));
 
 export interface Post extends PostMeta {
   content: string;
@@ -20,8 +25,9 @@ export function getAllPosts(): PostMeta[] {
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".mdx"));
   const posts = files.map((file) => {
     const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf-8");
-    const { data } = matter(raw);
+    const { data, content } = matter(raw);
     return {
+      minutes: readingMinutes(content),
       slug: file.replace(/\.mdx$/, ""),
       title: data.title as string,
       date: data.date as string,
@@ -43,6 +49,7 @@ export function getPostBySlug(slug: string): Post | null {
     date: data.date as string,
     excerpt: data.excerpt as string,
     tags: (data.tags as string[]) ?? [],
+    minutes: readingMinutes(content),
     content,
   };
 }

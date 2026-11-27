@@ -37,11 +37,11 @@ test("the Ask palette finds the FAQ for 'remote' and 'notice'", () => {
   assert.ok(search(items, "notice").every((r) => r.kind === "faq"));
 });
 
-test("the FAQ is an exclusive native accordion inside say hello, above the reply form", () => {
-  const src = readFileSync(join(process.cwd(), "src/components/home/Sections.tsx"), "utf8");
-  const contact = src.slice(src.indexOf("export function Contact"));
-  assert.ok(contact.indexOf("<Faq />") > -1 && contact.indexOf("<Faq />") < contact.indexOf("<ReplyForm />"));
-  const faqSrc = readFileSync(join(process.cwd(), "src/components/home/Faq.tsx"), "utf8");
+test("the FAQ is an exclusive native accordion, straight above say hello and its reply form", () => {
+  // "Write to me below" (faq-freelance) must stay true: say hello comes right after the FAQ.
+  const page = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+  assert.match(page, /<Faq \/>\s*<SayHello \/>/);
+  const faqSrc = readFileSync(join(process.cwd(), "src/components/shell/Faq.tsx"), "utf8");
   assert.match(faqSrc, /<details[^>]*name="faq"/);
   assert.match(faqSrc, /<summary>/);
 });

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageShell, ProjectsList } from "@/components/home/PortfolioPages";
+import { PageShell, ProjectsList } from "@/components/shell/Pages";
 
 export const metadata: Metadata = { title: "Projects", description: "Everything I’ve built: apps, tools and research." };
 

@@ -57,13 +57,32 @@ The "Reply" form on the web-only sheet, backed by Resend. Degrades gracefully if
 Appendix A on the web-only sheet (`TypingTest.tsx`, snippets in `typing-snippets.ts`).
 
 **Homepage**:
-The portfolio page at `/` (ADR 0005): sidebar plus one column of numbered sections, neutrals
-only. Not printed. Styles in `src/styles/home.css`, components in `src/components/home/`.
+The portfolio page at `/`: the shell plus a short front page (identity, stats, banner,
+teasers). Not printed.
+
+**Shell**:
+The frame of every page except `/resume` (ADR 0008): floating sidebar card, one 640px column,
+background art, Contact popover, overlays. `src/components/shell/`, `src/styles/shell.css`.
+
+**Dither**:
+Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/lib/shell/`).
+
+**Buddy**:
+Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`): bobs in the sky
+banner, flies into the highlighted project row, sits on Courses. Where the reference has a mascot.
+
+**Poke**:
+The sidebar button that floats an emoji and counts the visitor's own pokes. Never a global total.
 
 **Home content**:
 `src/content/home/home.ts`: section order, badges, stats, recommendations, affiliations,
 coming-soon pages. Outside the content layer on purpose, so it never changes the PDF
 fingerprint. Every badge and stat cites evidence; checked by `home.test.ts`.
+
+**Slot**:
+A placeholder in one of the reference-layout pages (Consulting, Courses, Webinars, Shop, Gear):
+the real component, dashed, reading "… slot · Coming soon". Shown only while that page's list in
+`src/content/home/pages.ts` is empty.
 
 **Placeholder**:
 A clearly labelled empty slot (e.g. a recommendation card reading "Recommendation slot")

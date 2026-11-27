@@ -23,7 +23,7 @@ test("the Ask pill has a visible word and an accessible name, and shows the Alt+
 });
 
 test("the Ask pill hides while the phone menu is open, and the Alt+K hint hides on phones", () => {
-  const css = read("src/styles/home.css");
-  assert.match(css, /\.side\[data-open="true"\] ~ \.ask-pill\s*\{\s*display: none;/);
+  const css = read("src/styles/shell.css");
+  assert.match(css, /\.shell:has\(\.sidebar\.is-open\) ~ \.ask-pill\s*\{\s*display: none;/);
   assert.match(css, /\.ask-pill kbd\s*\{\s*display: none;/);
 });

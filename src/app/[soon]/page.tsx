@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { soonPages } from "@/content/home/home";
-import { Sidebar } from "@/components/home/Sidebar";
-import { Overlays } from "@/components/home/Overlays";
-import { searchItems } from "@/lib/home/search-items";
+import { Shell } from "@/components/shell/Shell";
+import { Footer } from "@/components/shell/Sections";
 
 // Sidebar pages that don't have content yet (ADR 0005). Only these slugs exist; anything
 // else is a real 404, so this route can't swallow typos.
@@ -24,23 +24,19 @@ export default async function SoonPage({ params }: Props) {
   const page = soonPages.find((p) => p.slug === soon);
   if (!page) notFound();
   return (
-    <div className="home">
-      <Sidebar onHome={false} />
-      <main className="main">
-        <div className="col soon">
-          <div>
-            <p className="caps">coming soon</p>
-            <h1>{page.title}</h1>
-            <p style={{ marginTop: 14 }}>Nothing here yet. It’s on the list.</p>
-            <p style={{ marginTop: 18 }}>
-              <Link href="/" className="mono" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>
-                ← back home
-              </Link>
-            </p>
-          </div>
-        </div>
-      </main>
-      <Overlays items={searchItems("/")} />
-    </div>
+    <Shell>
+      <div className="stack-v gap-16">
+        <p className="label">Coming soon</p>
+        <h1 className="page-title">{page.title}</h1>
+        <p className="lead">Nothing here yet. It’s on the list.</p>
+        <p>
+          <Link className="back" href="/">
+            <ArrowLeft size={14} aria-hidden="true" />
+            Home
+          </Link>
+        </p>
+      </div>
+      <Footer />
+    </Shell>
   );
 }

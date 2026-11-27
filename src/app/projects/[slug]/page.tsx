@@ -2,8 +2,8 @@
 // Clicks inside the site are intercepted by src/app/@sheet/(.)projects/[slug] and open a sheet instead.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageShell } from "@/components/home/PortfolioPages";
-import { CaseStudy } from "@/components/home/ProjectSheet";
+import { PageShell } from "@/components/shell/Pages";
+import { CaseStudy } from "@/components/shell/CaseStudy";
 import { projectSheet, projectSheetSlugs } from "@/lib/home/sheets";
 
 export const dynamicParams = false; // only real projects; anything else is a 404
@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const sheet = projectSheet(slug);
   if (!sheet) notFound();
   return (
-    <PageShell title={sheet.project.title} lede={sheet.project.description}>
+    <PageShell title={sheet.project.title} lede={sheet.project.description} back={{ href: "/projects", label: "All projects" }}>
       <CaseStudy slug={slug} lede={false} />
     </PageShell>
   );

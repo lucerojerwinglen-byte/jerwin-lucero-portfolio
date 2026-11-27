@@ -5,9 +5,9 @@ import { join } from "node:path";
 
 // Ticket #15 (ADR 0007): the Accessibility panel's CSS. Source checks: node can't render CSS.
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
-const home = read("src/styles/home.css");
+const home = read("src/styles/shell.css");
 
-test("Larger text: every homepage font size goes through --text-scale", () => {
+test("Larger text: every shell font size goes through --text-scale", () => {
   const decls = home.match(/(?:font-size|font):[^;}]*/g) ?? [];
   const sized = decls.filter((d) => /\d+(?:\.\d+)?px/.test(d.replace(/\/\s*\d+(?:\.\d+)?px/, "")));
   const bare = sized.filter((d) => !/calc\(\s*\d+(?:\.\d+)?px \* var\(--text-scale\)\)/.test(d));
@@ -23,22 +23,26 @@ test("Larger text is 1.15×, set on <html>, and 1× by default", () => {
 test("Reduce motion does what the OS setting does: no animations, transitions or hover moves", () => {
   assert.match(
     home,
-    /:root\[data-motion="reduce"\] :is\(\.home \*, \.overlay, \.panel, \.tour, \.tour-ring\)\s*\{[^}]*animation: none !important;[^}]*transition: none !important;[^}]*translate: none !important;[^}]*rotate: none !important;[^}]*scale: none !important;/,
+    /:root\[data-motion="reduce"\] :is\(\.shell-page \*, \.overlay, \.panel, \.tour, \.tour-ring\)\s*\{[^}]*animation: none !important;[^}]*transition: none !important;[^}]*translate: none !important;[^}]*rotate: none !important;[^}]*scale: none !important;/,
   );
-  assert.match(home, /:root\[data-motion="reduce"\] \.tools-row\[aria-hidden="true"\]\s*\{\s*display: none;/);
+  // The canvas pieces animate from JS, so CSS can't stop them: they're hidden instead.
+  assert.match(
+    home,
+    /:root\[data-motion="reduce"\] :is\(\.clouds, \.dither-cover, \.click-burst, \.poke-float\)\s*\{\s*display: none;/,
+  );
 });
 
 test("JS motion (smooth scrolling) also honours the Reduce motion switch", () => {
   assert.match(read("src/lib/home/motion.ts"), /dataset\.motion === "reduce"/);
 });
 
-test("Readable font swaps the pixel face for plain Geist", () => {
-  assert.match(home, /:root\[data-font="readable"\] \.home\s*\{\s*--pixel: var\(--body\);/);
+test("Readable font swaps the shell's face for the platform UI font", () => {
+  assert.match(home, /:root\[data-font="readable"\] \.shell-page\s*\{\s*font-family: system-ui/);
 });
 
 test("the panel sits beside the theme switch and uses real switches", () => {
-  const side = read("src/components/home/Sidebar.tsx");
-  assert.match(side, /<div className="switch">[\s\S]*role="group" aria-label="Theme"[\s\S]*<DisplayPanel \/>/);
+  const side = read("src/components/shell/Sidebar.tsx");
+  assert.match(side, /aria-label="Toggle dark mode"[\s\S]*<DisplayPanel \/>/);
   const panel = read("src/components/home/DisplayPanel.tsx");
   assert.equal((panel.match(/role="switch"/g) ?? []).length, 1, "one switch template, mapped over three settings");
   assert.match(panel, /aria-checked=/);

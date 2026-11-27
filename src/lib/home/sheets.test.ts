@@ -43,6 +43,11 @@ test("the Ask palette sends project results to their sheets", () => {
   }
 });
 
-test("every project card and list row links to its case study", () => {
-  assert.match(read("src/components/home/Sections.tsx"), /href=\{`\/projects\/\$\{p\.slug\}`\}[^>]*>\s*case study/);
+test("every project row links to its case study", () => {
+  // The whole row is the link, on the homepage and on /projects (which reuses the same row).
+  assert.match(
+    read("src/components/shell/Sections.tsx"),
+    /<Link className=\{`row\$\{hl \? " row-highlight" : ""\}`\} href=\{`\/projects\/\$\{p\.slug\}`\}/,
+  );
+  assert.match(read("src/components/shell/Pages.tsx"), /<div id=\{p\.slug\} key=\{p\.slug\}>\s*<ProjectRow p=\{p\} \/>/);
 });

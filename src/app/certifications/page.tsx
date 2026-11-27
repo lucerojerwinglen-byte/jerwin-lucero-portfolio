@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CertificationsList, PageShell } from "@/components/home/PortfolioPages";
+import { CertificationsList, PageShell } from "@/components/shell/Pages";
 
 export const metadata: Metadata = { title: "Certifications", description: "Certifications, seminars and workshops." };
 

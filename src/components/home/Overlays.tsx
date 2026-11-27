@@ -86,7 +86,7 @@ function AskPill({ hidden, onAsk }: { hidden: boolean; onAsk: () => void }) {
 /** A real modal: the page behind is `inert` (no focus, no clicks, hidden from screen readers) until it closes. */
 function Modal({ label, onClose, children }: { label: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => {
-    const behind = [...document.querySelectorAll<HTMLElement>(".topbar, .side, .main")];
+    const behind = [...document.querySelectorAll<HTMLElement>(".mobile-bar, .sidebar, .main")];
     behind.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
