@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
-import { getAllPosts, getPostBySlug } from "@/lib/blog";
-import { formatRevDate } from "@/lib/document/document";
+import { formatPostDate, getAllPosts, getPostBySlug } from "@/lib/blog";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -29,7 +28,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           <ArrowLeft className="ico" aria-hidden="true" />
           Back home
         </Link>
-        <p className="date">{formatRevDate(post.date)}</p>
+        <p className="date">{formatPostDate(post.date)}</p>
         <h1>{post.title}</h1>
         <div className="prose max-w-none">
           <MDXRemote source={post.content} />

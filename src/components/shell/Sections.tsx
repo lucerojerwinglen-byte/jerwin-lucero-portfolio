@@ -470,7 +470,6 @@ export function Footer() {
         <a href={site.social.github} target="_blank" rel="noreferrer">
           GitHub
         </a>
-        <Link href="/resume">Résumé</Link>
         <a href={site.resumePdfPath} target="_blank" rel="noreferrer">
           PDF
         </a>

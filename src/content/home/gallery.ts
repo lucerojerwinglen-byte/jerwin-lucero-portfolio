@@ -1,5 +1,5 @@
 // Screenshots of the live projects (scripts/capture-projects.ts), for row thumbnails and the
-// case-study gallery. Homepage-only: outside src/content/data/, so the PDF fingerprint is unaffected.
+// case-study gallery. Homepage-only, so outside src/content/data/.
 // Only projects with a public live site have shots; CPT Tools is the employer's and never will.
 export const gallery: Record<string, { src: string; alt: string }[]> = {
   lovewin: [

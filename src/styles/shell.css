@@ -11,8 +11,8 @@
   --text-scale: 1;
 }
 
-/* Tokens apply only on pages that render the shell, so /resume (document.css, which
-   shares --ink, --muted and --faint) keeps its own colours and its PDF is untouched.
+/* Tokens apply only on pages that render the shell, so blog posts (document.css, which
+   shares --ink, --muted and --faint) keep their own colours.
    The résumé's names (--page, --canvas, --pen, --rule, --on-ink, --live, --error) are
    overridden too, so components reused from it (typing test, reply form) follow.
    --faint and --subtle are the reference's exact greys, lighter than WCAG AA (4.5:1) for
@@ -2485,8 +2485,8 @@ canvas.thumb {
 }
 
 /* ============================================================================
-   Pages on the reference's layouts (ADR 0008): Consulting, Courses, Webinars,
-   Shop, Gear, Resources. Values ported from the reference.
+   Pages on the reference's layouts (ADR 0008): Services, Courses, Gear,
+   Resources. Values ported from the reference.
    ========================================================================= */
 
 /* Placeholder slots look exactly like real cards; their "… slot · Coming soon" text marks them. */
@@ -2665,8 +2665,6 @@ canvas.thumb {
   opacity: 0.6;
   cursor: default;
 }
-
-/* ---------- shop ---------- */
 
 /* ---------- courses ---------- */
 

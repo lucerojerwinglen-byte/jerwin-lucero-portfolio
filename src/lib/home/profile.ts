@@ -75,7 +75,7 @@ export function llmsText(posts: { slug: string; title: string }[]): string {
     link("Projects", "/projects", "everything built, with links"),
     link("Experience", "/experience", "jobs and the tech stack"),
     link("Certifications", "/certifications", "credentials, with verify links"),
-    link("Résumé", "/resume", "two-page résumé, also as a PDF"),
+    link("Résumé PDF", site.resumePdfPath, "two-page résumé"),
     link("Blog", "/blog"),
     "",
     "## Projects",

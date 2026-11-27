@@ -8,7 +8,7 @@ export const site = {
   /** The rest of the role line. */
   title: "Workday Transactions Analyst at Sagility",
   tagline:
-    "Workday Transactions Analyst at Sagility moving into QA, data and AI. My résumé, readable here and downloadable as a 2-page PDF.",
+    "Software engineer who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.",
   location: "Metro Manila, PH · open to remote",
   email: "jerwinglen0427@gmail.com",
   summary:

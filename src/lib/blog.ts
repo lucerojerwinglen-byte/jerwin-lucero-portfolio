@@ -14,6 +14,14 @@ export interface PostMeta {
   minutes: number;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-11-04" → "4 Nov 2026". Parsed by hand: `new Date()` would shift it by timezone. */
+export function formatPostDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
 /** Reading time at 200 words a minute, rounded up, at least 1. */
 export const readingMinutes = (text: string) => Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 200));
 

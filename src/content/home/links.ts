@@ -1,5 +1,5 @@
 // The /links page and the sidebar's Links count. Built from the content files, so a new live
-// app or public repo shows up by itself. Homepage-only: never part of the résumé fingerprint.
+// app or public repo shows up by itself. Homepage-only.
 import { Code2, FileText, Globe, Mail, type LucideIcon } from "lucide-react";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";

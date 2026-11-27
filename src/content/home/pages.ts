@@ -2,7 +2,6 @@
 // Gear. Every list starts EMPTY on purpose: nothing here may be invented
 // (PRODUCT.md, "never fabricate"). While a list is empty its page shows clearly labelled
 // placeholder slots ("Service slot · Coming soon"). Add a real item and its slot disappears.
-// Homepage-only: outside src/content/data/, so the résumé PDF fingerprint is unaffected.
 
 /** The pattern drawn in a service card's dithered header. */
 export type ArtKind = "waves" | "orbit" | "grid" | "rings";

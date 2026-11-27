@@ -5,10 +5,8 @@ import { ContactPopover } from "./ContactPopover";
 import { Sidebar } from "./Sidebar";
 
 /**
- * Every page of the site outside `/resume`: the background art, the floating
+ * Every page of the site except blog posts: the background art, the floating
  * sidebar, and one centred reading column.
- *
- * The résumé keeps its own paper frame (ADR 0004) so the printed PDF is untouched.
  */
 export function Shell({ children }: { children: React.ReactNode }) {
   return (

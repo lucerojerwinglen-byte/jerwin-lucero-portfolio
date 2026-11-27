@@ -82,7 +82,7 @@ for (const [theme, selector] of [
 
 // ADR 0005/0008: the shell is neutrals only. Its tokens override the résumé's on
 // html:has(.shell-page), so components reused from the résumé (typing test, reply form) follow,
-// and /resume itself is never touched.
+// and blog posts (still on document.css) are never touched.
 // --faint and --subtle are left out on purpose: see the exception test below.
 const HOME_PAIRS: [string, string][] = [
   ["ink", "page"],

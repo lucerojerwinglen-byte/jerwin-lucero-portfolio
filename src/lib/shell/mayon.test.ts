@@ -97,11 +97,10 @@ test("the only colour is the crater ember; everything else in the scene is grey"
   }
 });
 
-test("the shell draws Mayon behind every page except the résumé, under the reading-column fade", () => {
+test("the shell draws Mayon behind every page, under the reading-column fade", () => {
   const shell = read("src/components/shell/Shell.tsx");
   assert.match(shell, /<MayonSky \/>/);
   assert.doesNotMatch(shell, /<Clouds \/>/, "the reference's white clouds still render");
-  assert.doesNotMatch(read("src/app/resume/page.tsx"), /MayonSky|components\/shell/);
   const css = read("src/styles/shell.css");
   assert.match(css, /\.mayon-veil\s*\{[^}]*radial-gradient/, "no fade behind the reading column");
 });

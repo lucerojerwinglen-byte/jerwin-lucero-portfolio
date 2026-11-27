@@ -1,8 +1,8 @@
-/* The résumé document: one design for screen and paper. ADR 0004.
+/* Once the résumé document (ADR 0004, retired by 0011); now it styles blog posts only.
+   Its résumé-only rules are dead weight left for a cleanup ticket.
    Neutrals do the work; one accent, fountain-pen blue, marks links and pen notes.
    Green (live) and red (form errors) are status only. Every text/background pair is
-   contrast-checked by src/styles/palette.test.ts. Anything here also shapes the PDF:
-   change it, then run `npm run pdf`. */
+   contrast-checked by src/styles/palette.test.ts. */
 
 :root {
   --canvas: #e6e6e4;

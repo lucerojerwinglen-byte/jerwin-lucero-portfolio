@@ -44,7 +44,7 @@ test("llms.txt lists every project, every portfolio page and the contact email",
   assert.match(txt, /^# Jerwin Glen A\. Lucero\n/);
   // Each project points at its Project sheet (#18), which is a real page for crawlers.
   for (const p of projects) assert.ok(txt.includes(`[${p.title}](${site.url}/projects/${p.slug})`), `missing ${p.title}`);
-  for (const page of ["/projects", "/experience", "/certifications", "/resume", "/blog"]) {
+  for (const page of ["/projects", "/experience", "/certifications", site.resumePdfPath, "/blog"]) {
     assert.ok(txt.includes(`(${site.url}${page})`), `missing ${page}`);
   }
   assert.ok(txt.includes(`[A Post](${site.url}/blog/a-post)`));

@@ -76,8 +76,8 @@ test("painted clouds are pixel art: fully opaque or fully clear, in two greys on
 
 /* ---------------------------------------------------------------- the css */
 
-test("shell colours never land on bare :root or .dark, where they would repaint the résumé", () => {
-  // document.css owns :root/.dark for /resume and shares --ink, --muted and --faint with the shell.
+test("shell colours never land on bare :root or .dark, where they would repaint blog posts", () => {
+  // document.css owns :root/.dark for blog posts and shares --ink, --muted and --faint with the shell.
   const css = read("src/styles/shell.css");
   const root = css.match(/(?:^|\n):root\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.deepEqual(
@@ -87,10 +87,6 @@ test("shell colours never land on bare :root or .dark, where they would repaint 
   assert.doesNotMatch(css, /(?:^|\n)\.dark\s*\{/);
   assert.match(css, /html:has\(\.shell-page\)\s*\{[^}]*--ink:/);
   assert.match(css, /html\.dark:has\(\.shell-page\)\s*\{[^}]*--ink:/);
-});
-
-test("/resume does not render the shell, so its paper and PDF are untouched (ADR 0004)", () => {
-  assert.doesNotMatch(read("src/app/resume/page.tsx"), /shell-page|components\/shell/);
 });
 
 test("every motion piece stands down under prefers-reduced-motion", () => {

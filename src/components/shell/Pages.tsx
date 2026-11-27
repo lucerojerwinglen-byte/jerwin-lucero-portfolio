@@ -1,6 +1,6 @@
 ﻿// The full-list pages (ADR 0006, re-skinned by ADR 0008): /projects, /experience,
 // /certifications, /blog. Same shell as the homepage, so a visitor never leaves the
-// site to read more. Links to /resume or the PDF must say so (links.test.ts).
+// site to read more. Links to the résumé PDF must say so (links.test.ts).
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "@/content/data/projects";
