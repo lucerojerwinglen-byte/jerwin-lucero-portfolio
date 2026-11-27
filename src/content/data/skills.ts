@@ -15,20 +15,20 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    category: "Testing & QA",
+    category: "Testing",
     items: [
       { name: "pytest" },
       { name: "Vitest", usedIn: ["lovewin", "team-ops-suite"] },
       { name: "Playwright (end-to-end)", usedIn: ["lovewin", "team-ops-suite"] },
       { name: "unit & integration testing", usedIn: ["lovewin", "team-ops-suite"] },
-      { name: "manual QA", usedIn: ["bu-nlp"] },
+      { name: "manual testing", usedIn: ["bu-nlp"] },
     ],
   },
   {
     category: "Web",
     items: [
       { name: "React", usedIn: ["barato", "team-ops-suite"] },
-      { name: "Next.js" },
+      { name: "Next.js", usedIn: ["tambi"] },
       { name: "SvelteKit", usedIn: ["lovewin"] },
       { name: "Hono", usedIn: ["team-ops-suite"] },
       { name: "Tailwind CSS" },
@@ -38,7 +38,7 @@ export const skills: SkillGroup[] = [
     category: "Data & cloud",
     items: [
       { name: "Cloudflare Workers, D1 & KV", usedIn: ["lovewin", "team-ops-suite"] },
-      { name: "Supabase" },
+      { name: "Supabase", usedIn: ["tambi"] },
       { name: "Drizzle ORM" },
       { name: "GitHub Actions", usedIn: ["barato"] },
       { name: "Vercel" },
@@ -47,6 +47,7 @@ export const skills: SkillGroup[] = [
   {
     category: "AI / ML",
     items: [
+      { name: "generative AI & LLMs", usedIn: ["disaster-preparedness-chatbot"] },
       { name: "Prompt engineering", usedIn: ["disaster-preparedness-chatbot"] },
       { name: "explainable AI", usedIn: ["biasx"] },
       { name: "NLP", usedIn: ["filipino-cuisine-association-analysis", "bu-nlp"] },

@@ -32,7 +32,7 @@ test("GSAP loads only inside the diagram, only when motion is allowed", () => {
     "src/components/shell/Shell.tsx",
     "src/components/shell/CaseStudy.tsx",
     "src/components/home/Overlays.tsx",
-    "src/app/page.tsx",
+    "src/app/(shell)/page.tsx",
     "src/app/layout.tsx",
   ]) {
     assert.doesNotMatch(read(f), /from "gsap"|import\("gsap"\)/, `${f} pulls GSAP into every page`);

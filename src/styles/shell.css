@@ -48,6 +48,9 @@ html:has(.shell-page) {
   --radius: 10px;
   --col: 640px;
   --sidebar-w: 264px;
+  /* The dealt icons' "bouncy" spring (k 170, d 14) as a CSS easing, for hovers that should feel
+     the same (ADR 0012). Sampled over 0.9s: use it with about that duration. */
+  --spring: linear(0, 0.048, 0.166, 0.324, 0.495, 0.661, 0.807, 0.928, 1.019, 1.082, 1.118, 1.134, 1.133, 1.12, 1.1, 1.078, 1.055, 1.034, 1.016, 1.002, 0.992, 0.986, 0.983, 0.982, 0.983, 0.985, 0.988, 0.991, 0.994, 0.997, 0.999, 1.001, 1.002, 1.002, 1.002, 1.002, 1.002, 1);
   /* Film grain, as a data-URI so it costs no request. */
   --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.05'/></svg>");
   --grain-soft: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.03'/></svg>");
@@ -96,7 +99,7 @@ html.dark:has(.shell-page) {
   rotate: none !important;
   scale: none !important;
 }
-:root[data-motion="reduce"] :is(.click-burst, .poke-float) {
+:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-float) {
   display: none;
 }
 /* "Readable font": the platform's own UI face, which a reader may already have tuned. */
@@ -166,6 +169,26 @@ html.dark:has(.shell-page) {
 }
 
 /* ---------- background art ---------- */
+
+/* The first-load dissolve (ADR 0012, as in the reference): a sheet in the page colour that
+   clears pixel by pixel. It sits in the shared layout, so a page change never replays it. */
+.dither-cover {
+  z-index: 60;
+  pointer-events: none;
+  width: 100vw;
+  height: 100vh;
+  image-rendering: pixelated;
+  background: var(--bg);
+  animation: 0s linear 2.5s forwards dither-failsafe;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+@keyframes dither-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
 
 /* Mayon over a sea of clouds (ADR 0009): one canvas pixel per 4px, never smoothed. */
 .mayon {
@@ -346,6 +369,49 @@ html:not(.dark) .mayon-veil::after {
   font-size: calc(12px * var(--text-scale));
   font-weight: 500;
 }
+/* "More" (ADR 0012): the rest of the pages, folded. Grid rows animate 0fr to 1fr, so the
+   list opens to its natural height with no measuring. */
+.nav-more {
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 10px;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: calc(12px * var(--text-scale));
+  font-weight: 500;
+  display: flex;
+}
+.nav-more:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.nav-more svg {
+  transition: rotate 0.7s var(--spring);
+}
+.nav-more[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.nav-more-list {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+}
+.nav-more-list[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.nav-more-list > div {
+  min-height: 0;
+  flex-direction: column;
+  gap: 2px;
+  display: flex;
+  overflow: hidden;
+}
 .nav-link {
   height: 40px;
   color: var(--ink-2);
@@ -494,6 +560,45 @@ html:not(.dark) .mayon-veil::after {
   flex-direction: column;
   gap: 88px;
   display: flex;
+}
+/* Every page's content rises in (the reference's timings): the first block's children
+   stagger, then each section. The column's contents change on navigation; the shell doesn't. */
+.column > :first-child > *,
+.column > :not(:first-child) {
+  animation: 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards rise-in;
+}
+.column > :first-child > :nth-child(2) {
+  animation-delay: 50ms;
+}
+.column > :first-child > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.column > :first-child > :nth-child(4) {
+  animation-delay: 0.15s;
+}
+.column > :first-child > :nth-child(5) {
+  animation-delay: 0.2s;
+}
+.column > :first-child > :nth-child(n + 6) {
+  animation-delay: 0.25s;
+}
+.column > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+.column > :nth-child(3) {
+  animation-delay: 0.23s;
+}
+.column > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+.column > :nth-child(n + 5) {
+  animation-delay: 0.37s;
+}
+@keyframes rise-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
 }
 /* Everything rises in once: the hero's children stagger, then each section. */
 
@@ -1707,6 +1812,7 @@ textarea.input {
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .dither-cover,
   .click-burst,
   .poke-float {
     display: none;
@@ -2128,48 +2234,6 @@ html.dark img.lg-wordmark {
 }
 
 /* ============================================================================
-   The red banner: a living mesh gradient (Mesh.tsx) under a dark wash.
-   ========================================================================= */
-
-.feature-red {
-  --ink: #ffffff;
-  --muted: #ffffffe0;
-  --faint: #ffffff;
-  color: var(--ink);
-  /* What shows before WebGL starts, and where there is no WebGL at all. */
-  background: linear-gradient(#ee4433, #d92d20);
-  border-color: #ffffff33;
-}
-/* A diagonal wash keeps white text readable on every part of the gradient. */
-.feature-red::before {
-  background: linear-gradient(20deg, #3a1a17cc 0%, #3a1a1770 60%, #3a1a1738 100%);
-  mask-image: none;
-  z-index: -1;
-}
-.feature-red .mesh {
-  z-index: -2;
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.feature-red .feature-kicker {
-  color: var(--muted);
-}
-.feature-mark {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: calc(14px * var(--text-scale));
-  font-weight: 800;
-}
-
-/* ============================================================================
    The highlighted row: sky behind it, and Pixel flies in from the right on load
    (the row body shrinks from flex-grow:1, sweeping the mascot into place).
    ========================================================================= */
@@ -2262,17 +2326,6 @@ canvas.thumb {
   .row-highlight .row-body,
   .row-highlight .feature-sky {
     animation: none !important;
-  }
-}
-@media (max-width: 900px) {
-  .feature-mark {
-    position: absolute;
-    top: 15px;
-    right: 18px;
-    font-size: calc(11px * var(--text-scale));
-  }
-  .feature-red .feature-kicker {
-    padding-right: 88px;
   }
 }
 
@@ -2666,89 +2719,6 @@ canvas.thumb {
   cursor: default;
 }
 
-/* ---------- courses ---------- */
-
-.courses-head {
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
-  display: flex;
-}
-.course {
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-}
-.course > svg {
-  color: var(--faint);
-  flex-shrink: 0;
-}
-a.course:hover .course-title {
-  text-underline-offset: 3px;
-  text-decoration: underline;
-}
-.course-body {
-  flex-direction: column;
-  flex: 1;
-  gap: 6px;
-  min-width: 0;
-  display: flex;
-}
-.course-num {
-  color: var(--faint);
-  align-items: center;
-  gap: 6px;
-  font-size: calc(13px * var(--text-scale));
-  font-weight: 500;
-  display: flex;
-}
-.course-lock {
-  display: none;
-}
-.course-title {
-  font-size: calc(17px * var(--text-scale));
-  font-weight: 500;
-}
-.course-meta {
-  color: var(--muted);
-  font-size: calc(14px * var(--text-scale));
-  line-height: 1.5;
-}
-.course-chip {
-  flex-shrink: 0;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
-  font-size: calc(13px * var(--text-scale));
-}
-.rating {
-  align-items: center;
-  gap: 10px;
-  display: flex;
-}
-.rating-score {
-  font-size: calc(28px * var(--text-scale));
-  font-weight: 500;
-  line-height: 1;
-}
-.stars {
-  color: var(--ink);
-  gap: 1px;
-  display: inline-flex;
-}
-.stars .stars-off {
-  color: var(--line-strong);
-}
-.review-by {
-  color: var(--subtle);
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 4px;
-  font-size: calc(13px * var(--text-scale));
-  display: flex;
-}
-
 /* ---------- gear ---------- */
 
 .gear-head {
@@ -2930,31 +2900,6 @@ button.folder-node[aria-current="true"] {
     transform: none;
   }
 }
-@media (max-width: 900px) {
-  .courses-head {
-    gap: 16px;
-  }
-  .course {
-    gap: 16px;
-    padding: 18px;
-  }
-  .course-title {
-    font-size: calc(16px * var(--text-scale));
-  }
-  .course-lock {
-    display: inline-flex;
-  }
-  .course-chip {
-    display: none;
-  }
-  .gear-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-  .gear-image {
-    height: 128px;
-  }
-}
 @media (max-width: 700px) {
   .folder-tree-body {
     grid-template-rows: minmax(0, 36%) minmax(0, 1fr);
@@ -3029,8 +2974,7 @@ button.folder-node[aria-current="true"] {
   display: block;
 }
 /* In a banner it bobs gently, and waves (a little tilt) when the banner is hovered. */
-.feature .buddy,
-.courses-head .buddy {
+.feature .buddy {
   animation: 2.4s ease-in-out infinite buddy-bob;
 }
 .feature:hover .buddy {
@@ -3108,4 +3052,475 @@ button.folder-node[aria-current="true"] {
 
 .dark .nav-link[aria-current="page"] {
   --nav-edge: #303035;
+}
+
+/* ---------- dealt icons (round 2, ADR 0012; motion from jedtan.dev) ---------- */
+
+.deal {
+  position: relative;
+}
+.deal-row {
+  position: relative;
+  transition: padding-bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deal-row.open {
+  z-index: 2;
+}
+/* Wide lists fan the cards on the right, so the text keeps clear of them (the reference's rule). */
+.deal:not(.narrow) .deal-row .deal-text {
+  max-width: min(440px, 100% - 210px);
+}
+/* Narrow lists open a gap under the row and fan the cards into it. */
+.deal.narrow .deal-row.open {
+  padding-bottom: calc(16px + var(--grow, 0px));
+}
+.deal-hand {
+  pointer-events: none;
+  z-index: 2;
+  position: absolute;
+  inset: 0;
+}
+.deal-tile {
+  width: var(--size, 42px);
+  height: var(--size, 42px);
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.deal-tile.live {
+  pointer-events: auto;
+}
+.deal-face {
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 22px -10px #00000047;
+  border-radius: 26%;
+  place-items: center;
+  padding: 24%;
+  transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+.deal-tile.hv .deal-face {
+  box-shadow: 0 0 0 1px var(--line), 0 18px 30px -12px #00000059;
+}
+.deal-face .lg-mark {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.deal-label {
+  white-space: nowrap;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  font-size: calc(13px * var(--text-scale));
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+}
+.deal-tile.hv .deal-label {
+  opacity: 1;
+  transform: translate(-50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .deal-row,
+  .deal-face,
+  .deal-label {
+    transition: none;
+  }
+}
+
+/* ---------- Lovewin + Tambi banner (round 2, ADR 0012) ---------- */
+
+.feature-duo {
+  padding-bottom: 0;
+  align-items: stretch;
+}
+.feature-duo .feature-body {
+  padding-bottom: 20px;
+}
+.feature-links {
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 4px;
+  font-size: calc(14px * var(--text-scale));
+  font-weight: 600;
+  display: flex;
+}
+.feature-links a {
+  color: var(--ink);
+  align-items: center;
+  gap: 4px;
+  display: inline-flex;
+}
+.feature-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The stage: Ottie starts off its left edge, Tambi waits on the right; both stand on the card's floor. */
+.delivery {
+  pointer-events: none;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 250px;
+  min-height: 150px;
+  position: relative;
+  overflow: hidden;
+}
+.delivery-ottie,
+.delivery-tambi {
+  position: absolute;
+  bottom: 0;
+}
+.delivery img {
+  width: 100%;
+  display: block;
+}
+.delivery-ottie {
+  width: 82px;
+  left: 0;
+  animation: 7s cubic-bezier(0.34, 1.3, 0.64, 1) infinite delivery-hop;
+}
+.delivery-tambi {
+  width: 100px;
+  right: 8px;
+}
+.delivery-jump {
+  display: block;
+  position: relative;
+  animation: 7s ease-in-out infinite delivery-joy;
+}
+.delivery-b {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  animation: 7s steps(1) infinite delivery-pose-b;
+}
+.delivery-a {
+  animation: 7s steps(1) infinite delivery-pose-a;
+}
+.delivery-heart {
+  color: #e5484d;
+  opacity: 0;
+  font-size: calc(17px * var(--text-scale));
+  font-weight: 600;
+  position: absolute;
+  bottom: 96px;
+  right: 92px;
+  animation: 7s ease-out infinite delivery-heart;
+}
+.delivery-heart:nth-child(2) {
+  right: 64px;
+  animation-delay: 0.25s;
+}
+.delivery-heart:nth-child(3) {
+  right: 120px;
+  animation-delay: 0.5s;
+}
+@keyframes delivery-hop {
+  0%, 8% { transform: translateX(-100px); }
+  14% { transform: translate(-46px, -24px); }
+  20% { transform: translate(8px, 0); }
+  26% { transform: translate(42px, -20px); }
+  32%, 62% { transform: translate(78px, 0); }
+  70% { transform: translate(50px, -12px) scaleX(-1); }
+  80%, 100% { transform: translateX(-100px) scaleX(-1); }
+}
+@keyframes delivery-joy {
+  0%, 30% { transform: none; }
+  36% { transform: translateY(-20px) rotate(-6deg); }
+  42% { transform: none; }
+  48% { transform: translateY(-12px) rotate(5deg); }
+  54%, 100% { transform: none; }
+}
+@keyframes delivery-pose-a {
+  0%, 34% { opacity: 1; }
+  35%, 62% { opacity: 0; }
+  63%, 100% { opacity: 1; }
+}
+@keyframes delivery-pose-b {
+  0%, 34% { opacity: 0; }
+  35%, 62% { opacity: 1; }
+  63%, 100% { opacity: 0; }
+}
+@keyframes delivery-heart {
+  0%, 36% { opacity: 0; transform: translateY(0) scale(0.6); }
+  42% { opacity: 1; transform: translateY(-12px) scale(1); }
+  58% { opacity: 0; transform: translateY(-44px) scale(1.1); }
+  100% { opacity: 0; }
+}
+/* Still life under Reduce motion (the OS's or the site's own): the gift already delivered. */
+@media (prefers-reduced-motion: reduce) {
+  .delivery *,
+  .delivery-heart {
+    animation: none;
+  }
+  .delivery-ottie {
+    transform: translateX(78px);
+  }
+  .delivery-heart {
+    display: none;
+  }
+}
+:root[data-motion="reduce"] .delivery .delivery-ottie {
+  transform: translateX(78px);
+}
+:root[data-motion="reduce"] .delivery .delivery-heart {
+  display: none;
+}
+@media (max-width: 520px) {
+  .feature-duo {
+    flex-direction: column;
+  }
+  .delivery {
+    align-self: stretch;
+    width: auto;
+    min-height: 130px;
+    margin: -8px -20px 0;
+  }
+}
+
+/* ---------- hero bio (round 2, ADR 0012; the live site's hero, re-skinned) ---------- */
+
+.hero-line {
+  line-height: 2.05;
+}
+.pill {
+  white-space: nowrap;
+  background: var(--tile);
+  color: var(--ink);
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 2px;
+  padding: 1px 10px;
+  font-weight: 500;
+  line-height: 1.75;
+  transition: rotate 0.8s var(--spring), scale 0.8s var(--spring), translate 0.8s var(--spring);
+  display: inline-flex;
+}
+.pill:hover {
+  rotate: -3deg;
+  scale: 1.08;
+  translate: 0 -2px;
+}
+.pill.word:hover {
+  rotate: 3deg;
+}
+.pill .lg-mark {
+  width: 15px;
+  height: 15px;
+}
+.typed {
+  vertical-align: -0.28em;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--on-ink);
+  box-sizing: content-box;
+  border-right: 2px solid #0000;
+  border-radius: 6px;
+  width: auto;
+  padding: 0 8px;
+  font: 500 1.02em/1.5 var(--font-geist-pixel-square), var(--font-sans), sans-serif;
+  /* Types, holds, erases and types again (5s), one step per letter, the caret blinking. Width
+     animates between 0 and its natural size (interpolate-size); without it the words just show. */
+  animation: typed-loop 5s steps(var(--chars), end) 0.35s infinite both, typed-caret 0.7s step-end infinite;
+  display: inline-block;
+  overflow: hidden;
+  interpolate-size: allow-keywords;
+}
+@keyframes typed-loop {
+  0% {
+    width: 0;
+  }
+  24%,
+  74% {
+    width: auto;
+  }
+  90%,
+  100% {
+    width: 0;
+  }
+}
+@keyframes typed-caret {
+  0%,
+  49% {
+    border-right-color: var(--on-ink);
+  }
+  50%,
+  100% {
+    border-right-color: #0000;
+  }
+}
+/* Ghost and typed text share one grid cell: the invisible ghost fixes the width, so the line
+   around it stays still while the typed box grows and shrinks inside. */
+.typed-slot {
+  vertical-align: baseline;
+  display: inline-grid;
+}
+.typed-slot > * {
+  grid-area: 1 / 1;
+}
+.typed-ghost {
+  visibility: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #0000;
+  padding: 0 8px;
+  font: 500 1.02em/1.5 var(--font-geist-pixel-square), var(--font-sans), sans-serif;
+}
+.typed-slot .typed {
+  justify-self: start;
+  vertical-align: baseline;
+}
+/* The AI logos: a tight stack that springs apart into a little fan when pointed at. */
+.stackpill {
+  cursor: default;
+  gap: 8px;
+}
+.ai-stack {
+  align-items: center;
+  display: inline-flex;
+}
+.ai-dot {
+  background: var(--bg);
+  box-shadow: 0 0 0 1.5px var(--tile), 0 4px 10px -6px #00000059;
+  border-radius: 50%;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -7px;
+  transition: translate 0.9s var(--spring), rotate 0.9s var(--spring), scale 0.9s var(--spring);
+  display: grid;
+  position: relative;
+}
+.ai-dot:first-child {
+  margin-left: -4px;
+}
+.ai-dot .lg-mark {
+  width: 13px;
+  height: 13px;
+}
+.stackpill:is(:hover, :focus-visible) .ai-dot:nth-child(1) {
+  translate: -6px -6px;
+  rotate: -12deg;
+}
+.stackpill:is(:hover, :focus-visible) .ai-dot:nth-child(2) {
+  translate: 0 -9px;
+  transition-delay: 40ms;
+}
+.stackpill:is(:hover, :focus-visible) .ai-dot:nth-child(3) {
+  translate: 6px -6px;
+  rotate: 12deg;
+  transition-delay: 80ms;
+}
+.stackpill .ai-dot:hover {
+  z-index: 2;
+  scale: 1.3;
+}
+/* Its name, under the dot, like the dealt cards' labels. */
+.ai-dot::after {
+  content: attr(data-name);
+  white-space: nowrap;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity 0.2s, translate 0.3s;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  translate: -50% -3px;
+}
+.ai-dot:hover::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* ---------- right now (round 2, ADR 0012) ---------- */
+
+.now {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  display: grid;
+}
+.now-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  transition: border-color 0.2s, translate 0.8s var(--spring);
+  display: flex;
+}
+.now-card:hover {
+  border-color: var(--line-strong);
+  translate: 0 -2px;
+}
+.now-kicker {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(11.5px * var(--text-scale));
+  font-weight: 600;
+  display: flex;
+}
+.now-dot {
+  background: var(--live);
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  position: relative;
+}
+.now-dot::after {
+  content: "";
+  background: var(--live);
+  border-radius: 50%;
+  animation: 2s cubic-bezier(0, 0, 0.2, 1) infinite now-ping;
+  position: absolute;
+  inset: 0;
+}
+@keyframes now-ping {
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.now-title {
+  color: var(--ink);
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1.35;
+}
+.now-text {
+  color: var(--muted);
+  font-size: calc(13px * var(--text-scale));
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .now {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .ai-dot,
+  .now-card {
+    transition: none;
+  }
+  .typed,
+  .now-dot::after {
+    animation: none;
+  }
 }

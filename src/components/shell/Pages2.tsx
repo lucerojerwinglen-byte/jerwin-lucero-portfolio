@@ -1,13 +1,11 @@
 // Pieces for the pages built on the reference's layouts (ADR 0008): placeholder-aware
-// cards for services, courses, reviews and gear. Data: content/home/pages.ts.
+// cards for services and gear. Data: content/home/pages.ts.
 // While a list is empty, its slots show: the real component, dashed, reading "… slot".
-import { ChevronRight, HardDrive, Lock, Star } from "lucide-react";
+import { HardDrive } from "lucide-react";
 import {
   SLOT_ART,
   SLOTS,
-  type Course,
   type GearItem,
-  type Review,
   type Service,
 } from "@/content/home/pages";
 import { ServiceArt } from "./ServiceArt";
@@ -35,89 +33,6 @@ export function Services({ items }: { items: Service[] }) {
               <span className="card-body">Coming soon.</span>
             </div>
           ))}
-    </div>
-  );
-}
-
-export function Courses({ items }: { items: Course[] }) {
-  return (
-    <div className="stack-v gap-8">
-      {items.length
-        ? items.map((c, i) => (
-            <a className="card course" href={c.href} key={c.title}>
-              <span className="course-body">
-                <span className="course-num">
-                  Course {i + 1}
-                  {c.locked && (
-                    <span className="course-lock">
-                      <Lock size={12} aria-label="locked" />
-                    </span>
-                  )}
-                </span>
-                <span className="course-title">{c.title}</span>
-                <span className="course-meta">{c.meta}</span>
-              </span>
-              {c.locked && (
-                <span className="chip chip-light course-chip">
-                  <Lock size={12} aria-hidden="true" />
-                  {c.locked.chip}
-                </span>
-              )}
-              <ChevronRight size={18} aria-hidden="true" />
-            </a>
-          ))
-        : slots(SLOTS.courses).map((i) => (
-            <div className="card course slot" key={i}>
-              <span className="course-body">
-                <span className="course-num">Course {i + 1}</span>
-                <span className="course-title">Course slot</span>
-                <span className="course-meta">Coming soon.</span>
-              </span>
-              <ChevronRight size={18} aria-hidden="true" />
-            </div>
-          ))}
-    </div>
-  );
-}
-
-function Stars({ n }: { n: number }) {
-  return (
-    <span className="stars" role="img" aria-label={`${n} out of 5 stars`}>
-      {slots(5).map((i) => (
-        <Star key={i} size={14} aria-hidden="true" className={i < n ? undefined : "stars-off"} fill="currentColor" />
-      ))}
-    </span>
-  );
-}
-
-export function Reviews({ items }: { items: Review[] }) {
-  const avg = items.length ? items.reduce((a, r) => a + r.stars, 0) / items.length : null;
-  return (
-    <div className="stack-v gap-16">
-      <div className="rating">
-        <span className="rating-score">{avg === null ? "–" : avg.toFixed(1)}</span>
-        <span className="stack-v gap-4">
-          <Stars n={avg === null ? 0 : Math.round(avg)} />
-          <span className="count">{items.length ? `${items.length} reviews` : "No reviews yet"}</span>
-        </span>
-      </div>
-      <div className="card-grid">
-        {items.length
-          ? items.map((r) => (
-              <div className="card" key={r.by + r.quote.slice(0, 20)}>
-                <Stars n={r.stars} />
-                <span className="card-body">{r.quote}</span>
-                <span className="review-by">{r.by}</span>
-              </div>
-            ))
-          : slots(SLOTS.reviews).map((i) => (
-              <div className="card slot" key={i}>
-                <Stars n={0} />
-                <span className="card-title">Review slot</span>
-                <span className="card-body">Coming soon.</span>
-              </div>
-            ))}
-      </div>
     </div>
   );
 }

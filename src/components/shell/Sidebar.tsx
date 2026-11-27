@@ -7,11 +7,12 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import {
   Award,
-  BookOpen,
   Briefcase,
   BriefcaseBusiness,
+  ChevronDown,
   Contrast,
   FileText,
+  House,
   Laptop,
   Layers,
   LayoutGrid,
@@ -67,49 +68,26 @@ interface Item {
 const stackCount =
   skills.reduce((n, g) => n + g.items.length, 0) + toolsIUse.length;
 
-/** The reference's three groups: what's on offer, things to explore, the portfolio itself. */
-const GROUPS: { label?: string; items: Item[] }[] = [
-  {
-    items: [
-      { href: "/services", label: "Services", Icon: BriefcaseBusiness },
-      { href: "/courses", label: "Courses", Icon: BookOpen },
-    ],
-  },
-  {
-    label: "Explore",
-    items: [
-      { href: "/links", label: "Links", Icon: Link2, count: linkCount },
-      { href: "/blog", label: "Blog", Icon: Newspaper },
-      {
-        href: "/gear",
-        label: "Gear",
-        Icon: Laptop,
-        count: gear.length || undefined,
-      },
-      { href: "/resources", label: "Resources", Icon: FileText },
-      { href: "/collabs", label: "Collabs", Icon: Users },
-    ],
-  },
-  {
-    label: "Portfolio",
-    items: [
-      { href: "/about", label: "More about me", Icon: User },
-      {
-        href: "/projects",
-        label: "Projects",
-        Icon: LayoutGrid,
-        count: projects.length,
-      },
-      { href: "/stack", label: "Stack", Icon: Layers, count: stackCount },
-      { href: "/experience", label: "Experience", Icon: Briefcase },
-      {
-        href: "/certifications",
-        label: "Certifications",
-        Icon: Award,
-        count: certCount,
-      },
-    ],
-  },
+/**
+ * Round 2 (ADR 0012), layout A: the five pages most visitors want, in the order they look for
+ * them, then everything else folded under "More" so the list stays short.
+ */
+const MAIN: Item[] = [
+  { href: "/", label: "Home", Icon: House },
+  { href: "/projects", label: "Projects", Icon: LayoutGrid, count: projects.length },
+  { href: "/about", label: "About me", Icon: User },
+  { href: "/blog", label: "Blog", Icon: Newspaper },
+  { href: "/services", label: "Services", Icon: BriefcaseBusiness },
+];
+
+const MORE: Item[] = [
+  { href: "/experience", label: "Experience", Icon: Briefcase },
+  { href: "/stack", label: "Stack", Icon: Layers, count: stackCount },
+  { href: "/certifications", label: "Certifications", Icon: Award, count: certCount },
+  { href: "/collabs", label: "Collabs", Icon: Users },
+  { href: "/links", label: "Links", Icon: Link2, count: linkCount },
+  { href: "/gear", label: "Gear", Icon: Laptop, count: gear.length || undefined },
+  { href: "/resources", label: "Resources", Icon: FileText },
 ];
 
 /**
@@ -127,6 +105,14 @@ export function Sidebar() {
   const { resolvedTheme, setTheme } = useTheme();
   const viewers = usePresence();
   const pathname = usePathname();
+  // More opens by itself on one of its own pages, so the current page is never hidden.
+  const inMore = MORE.some((i) => pathname.startsWith(i.href));
+  const [moreOpen, setMoreOpen] = useState(inMore);
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    if (inMore) setMoreOpen(true);
+  }
 
   // The theme is only knowable in the browser; render the switch neutral until then.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -211,28 +197,50 @@ export function Sidebar() {
           </button>
 
           <nav aria-label="Main" className="nav">
-            {GROUPS.map((group) => (
-              <div className="nav-group" key={group.label ?? "main"}>
-                {group.label && (
-                  <span className="nav-label">{group.label}</span>
-                )}
-                {group.items.map(({ href, label, Icon, count }) => (
-                  <Link
-                    className="nav-link"
-                    href={href}
-                    key={label}
-                    onClick={close}
-                    aria-current={current(href) ? "page" : undefined}
-                  >
-                    <Icon size={17} aria-hidden="true" />
-                    {label}
-                    {count !== undefined && (
-                      <span className="nav-count">{count}</span>
-                    )}
-                  </Link>
-                ))}
+            <div className="nav-group">
+              {MAIN.map(({ href, label, Icon, count }) => (
+                <Link
+                  className="nav-link"
+                  href={href}
+                  key={label}
+                  onClick={close}
+                  aria-current={current(href) ? "page" : undefined}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  {label}
+                  {count !== undefined && <span className="nav-count">{count}</span>}
+                </Link>
+              ))}
+            </div>
+            <div className="nav-group">
+              <button
+                type="button"
+                className="nav-more"
+                aria-expanded={moreOpen}
+                aria-controls="nav-more"
+                onClick={() => setMoreOpen((o) => !o)}
+              >
+                More
+                <ChevronDown size={15} aria-hidden="true" />
+              </button>
+              <div className="nav-more-list" id="nav-more" data-open={moreOpen} inert={!moreOpen}>
+                <div>
+                  {MORE.map(({ href, label, Icon, count }) => (
+                    <Link
+                      className="nav-link"
+                      href={href}
+                      key={label}
+                      onClick={close}
+                      aria-current={current(href) ? "page" : undefined}
+                    >
+                      <Icon size={17} aria-hidden="true" />
+                      {label}
+                      {count !== undefined && <span className="nav-count">{count}</span>}
+                    </Link>
+                  ))}
+                </div>
               </div>
-            ))}
+            </div>
           </nav>
 
           <Poke />

@@ -1,4 +1,4 @@
-// Content for the pages built on the reference's layouts (ADR 0008): Services, Courses,
+// Content for the pages built on the reference's layouts (ADR 0008): Services and
 // Gear. Every list starts EMPTY on purpose: nothing here may be invented
 // (PRODUCT.md, "never fabricate"). While a list is empty its page shows clearly labelled
 // placeholder slots ("Service slot · Coming soon"). Add a real item and its slot disappears.
@@ -14,22 +14,6 @@ export interface Service {
   art: ArtKind;
 }
 
-export interface Course {
-  title: string;
-  /** e.g. "3 lessons · Free". */
-  meta: string;
-  href: string;
-  /** Shows a lock and a chip, e.g. "Donation". */
-  locked?: { chip: string };
-}
-
-export interface Review {
-  quote: string;
-  by: string;
-  /** 1 to 5. */
-  stars: number;
-}
-
 export interface GearItem {
   name: string;
   detail: string;
@@ -38,12 +22,10 @@ export interface GearItem {
 }
 
 export const services: Service[] = [];
-export const courses: Course[] = [];
-export const reviews: Review[] = [];
 export const gear: GearItem[] = [];
 
 /** How many placeholder slots each empty list shows, matching the reference's layouts. */
-export const SLOTS = { services: 4, courses: 4, reviews: 2, gear: 6 } as const;
+export const SLOTS = { services: 4, gear: 6 } as const;
 
 /** Art for the placeholder service slots, so all four patterns show. */
 export const SLOT_ART: ArtKind[] = ["waves", "orbit", "grid", "rings"];

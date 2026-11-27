@@ -6,13 +6,13 @@ import { site } from "@/content/data/site";
 
 // Ticket #13 (ADR 0007): what search engines and AI tools read about Jerwin.
 
-test("Person data: software engineer, working at Sagility as a Workday Transactions Analyst", () => {
+test("Person data: AI-native full-stack developer, working at Sagility as a Workday Transactions Analyst", () => {
   const p = personJsonLd();
   assert.equal(p["@context"], "https://schema.org");
   assert.equal(p["@type"], "Person");
   assert.equal(p.name, site.name);
   assert.equal(p.url, site.url);
-  assert.equal(p.jobTitle, "Software Engineer");
+  assert.equal(p.jobTitle, "AI-native full-stack developer"); // the bio's title since round 2 (ADR 0012)
   assert.deepEqual(p.worksFor, { "@type": "Organization", name: "Sagility" });
   assert.deepEqual(p.hasOccupation, { "@type": "Occupation", name: "Workday Transactions Analyst" });
   assert.deepEqual(p.sameAs, [site.social.github]);
@@ -49,5 +49,5 @@ test("llms.txt lists every project, every portfolio page and the contact email",
   }
   assert.ok(txt.includes(`[A Post](${site.url}/blog/a-post)`));
   assert.ok(txt.includes(site.email));
-  assert.ok(txt.includes("Software Engineer"));
+  assert.ok(txt.includes("AI-native full-stack developer"));
 });

@@ -1,5 +1,4 @@
 import { personJsonLd } from "@/lib/home/profile";
-import { Shell } from "@/components/shell/Shell";
 import {
   Certifications,
   Experience,
@@ -8,7 +7,7 @@ import {
   GitHubGraph,
   Identity,
   Method,
-  Metrics,
+  RightNow,
   SayHello,
   Stack,
   Work,
@@ -22,7 +21,7 @@ export const revalidate = 86400; // the GitHub graph refreshes daily
 
 export default function Home() {
   return (
-    <Shell>
+    <>
       <script
         type="application/ld+json"
         // Person data (ADR 0007). `<` is escaped so no string can close the script tag.
@@ -31,7 +30,7 @@ export default function Home() {
       {/* One block, so its children stagger in together. */}
       <section className="stack-v gap-40">
         <Identity />
-        <Metrics />
+        <RightNow />
         <Featured />
       </section>
       <Experience />
@@ -43,6 +42,6 @@ export default function Home() {
       <GitHubGraph />
       <SayHello />
       <Footer />
-    </Shell>
+    </>
   );
 }

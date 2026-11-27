@@ -28,7 +28,7 @@ export default function AboutPage() {
       <section className="stack-v gap-16">
         <div className="stack-v" style={{ gap: 2 }}>
           <span className="identity-name">{site.shortName}</span>
-          <span className="identity-role">Software Engineer</span>
+          <span className="identity-role">AI-native full-stack developer</span>
         </div>
         <p className="lead">{plain(hero.paragraphs[0])}</p>
         <p className="lead">{site.summary}</p>

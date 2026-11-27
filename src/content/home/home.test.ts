@@ -5,7 +5,8 @@ import { education } from "@/content/data/education";
 import { credentials } from "@/content/data/credentials";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { affiliations, badges, featured, issuerLogo, issuerLogos, numberSections, recommendations, stats } from "./home";
+import { affiliations, badges, featured, issuerLogo, issuerLogos, numberSections, recommendations, now } from "./home";
+import { experience } from "@/content/data/experience";
 
 // ADR 0005 + PRODUCT.md: every claim on the homepage is checkable, nothing is invented.
 
@@ -24,19 +25,15 @@ test("sections are numbered 01, 02, … in order, skipping hidden ones", () => {
   );
 });
 
-test("every stat is backed by text in the project it cites", () => {
-  assert.ok(stats.length >= 3);
-  for (const s of stats) {
-    const p = projects.find((x) => x.slug === s.evidence.slug);
-    assert.ok(p, `stat "${s.label}" cites unknown project ${s.evidence.slug}`);
-    assert.ok(p.description.includes(s.evidence.text), `"${s.evidence.text}" is not in ${p.slug}'s description`);
-  }
-});
-
-test("the live-apps stat counts projects with a live link", () => {
-  const live = stats.find((s) => s.label === "live apps");
-  assert.ok(live);
-  assert.equal(live.value, String(projects.filter((p) => p.liveUrl).length));
+// The stat counters were replaced by "Right now" in round 2 (ADR 0012); the same rule holds:
+// a card names something the content layer already says.
+test("every Right now card is backed by the content layer", () => {
+  const building = now.find((n) => n.kicker === "Building")!;
+  const app = projects.find((p) => p.title === building.title);
+  assert.ok(app?.liveUrl, `"${building.title}" is not a live project`);
+  assert.equal(building.href, app.liveUrl);
+  const job = now.find((n) => n.kicker === "Day job")!;
+  assert.ok(experience.some((e) => e.role === job.title && e.period.endsWith("present")), `"${job.title}" is not a current job`);
 });
 
 test("every badge points at a real entry in the content layer", () => {

@@ -10,8 +10,8 @@ import { credentials } from "@/content/data/credentials";
 import { skills } from "@/content/data/skills";
 import { anthropicCerts, toolsIUse } from "@/content/home/home";
 import type { ProjectSection } from "@/types/content";
-import { Shell } from "./Shell";
-import { CredentialRow, Footer, ProjectRow } from "./Sections";
+import { CredentialRow, Footer, ProjectRow, dealTiles } from "./Sections";
+import { DealList, DealRow } from "./Deal";
 import { Logo } from "@/components/home/Logo";
 
 export function PageShell({
@@ -26,7 +26,7 @@ export function PageShell({
   children: React.ReactNode;
 }) {
   return (
-    <Shell>
+    <>
       <div className="stack-v gap-16">
         <Link className="back" href={back.href}>
           <ArrowLeft size={14} aria-hidden="true" />
@@ -37,7 +37,7 @@ export function PageShell({
       </div>
       {children}
       <Footer />
-    </Shell>
+    </>
   );
 }
 
@@ -88,28 +88,32 @@ export function ExperienceList() {
         <h2 className="label" id="jobs">
           Work
         </h2>
-        <div className="stack-v">
+        <DealList>
           {experience.map((e) => (
-            <div className="stack-v gap-8 job-head" id={e.id} key={e.id}>
-              <div className="section-head">
+            <DealRow className="stack-v gap-8 job-head" tiles={dealTiles(e.stack)} key={e.id}>
+              <div className="section-head" id={e.id}>
                 <span className="row-title">
-                  {e.role} <span style={{ color: "var(--muted)" }}>Â· {e.org}</span>
+                  {e.role} <span style={{ color: "var(--muted)" }}>· {e.org}</span>
                 </span>
-                <span className="count">{e.period}</span>
+                <span className="count" data-deal-origin="">
+                  {e.period}
+                </span>
               </div>
-              {e.location && <span className="row-sub">{e.location}</span>}
-              {e.bullets ? (
-                <ul className="bullets">
-                  {e.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="row-sub">{e.summary}</p>
-              )}
-            </div>
+              <div className="stack-v gap-8 deal-text">
+                {e.location && <span className="row-sub">{e.location}</span>}
+                {e.bullets ? (
+                  <ul className="bullets">
+                    {e.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="row-sub">{e.summary}</p>
+                )}
+              </div>
+            </DealRow>
           ))}
-        </div>
+        </DealList>
       </section>
 
       <section className="stack-v gap-16" id="stack" aria-labelledby="stack-h">

@@ -2,15 +2,18 @@ import { Overlays } from "@/components/home/Overlays";
 import { ClickBurst } from "./ClickBurst";
 import { MayonSky } from "./MayonSky";
 import { ContactPopover } from "./ContactPopover";
+import { PageDither } from "./PageDither";
 import { Sidebar } from "./Sidebar";
 
 /**
  * Every page of the site except blog posts: the background art, the floating
- * sidebar, and one centred reading column.
+ * sidebar, and one centred reading column. Rendered once by `src/app/(shell)/layout.tsx`,
+ * so it survives page changes; the dissolve plays on the first load only (ADR 0012).
  */
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="shell-page">
+      <PageDither />
       <MayonSky />
       <ClickBurst />
       <div className="shell">

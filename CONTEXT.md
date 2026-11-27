@@ -12,8 +12,9 @@ The typed data files in `src/content/data/` (site, projects, experience, educati
 credentials). The single source for every page. (Since ADR 0011 it no longer feeds the PDF.)
 
 **Résumé PDF**:
-`public/jerwin-lucero-resume.pdf`, frozen at Rev. 7 (2026-11-28). Nothing regenerates it any more
-(ADR 0011): replace the file by hand when the CV changes. `/resume` redirects here.
+`public/jerwin-lucero-resume.pdf`: the general CV (ADR 0012), printed by Edge from
+`application/source/cv-general.html` (untracked). Nothing in the repo regenerates it (ADR 0011):
+reprint and replace the file by hand when the CV changes. No phone number. `/resume` redirects here.
 
 **Presence indicator**:
 The live "N reading" count in the sidebar foot, via Supabase Realtime. Hidden if unconfigured.
@@ -25,19 +26,38 @@ The reply form in "say hello" on the homepage, backed by Resend. Degrades gracef
 Opened with Alt+J on any shell page (`TypingTest.tsx`, snippets in `typing-snippets.ts`).
 
 **Homepage**:
-The portfolio page at `/`: the shell plus a short front page (identity, stats, banner,
-teasers). Not printed.
+The portfolio page at `/`: the shell plus a short front page (identity with the bio, Right now,
+banner, teasers). Not printed.
 
 **Shell**:
 The frame of every page except blog posts (ADR 0008): floating sidebar card, one 640px column,
 background art, Contact popover, overlays. `src/components/shell/`, `src/styles/shell.css`.
+Rendered once by `src/app/(shell)/layout.tsx` (ADR 0012), so a page change swaps only the column.
+
+**Dealt icons**:
+A row's logos dealt out of its date into a fanned hand of cards on springs, rebuilt from
+jedtan.dev (ADR 0012): `DealList` / `DealRow` in `Deal.tsx`, maths in `src/lib/shell/deal.ts`.
+On Experience and Stack. `--spring` is the same spring as a CSS easing.
+
+**Right now**:
+The three cards under the identity (Building, Day job, Learning) that replaced the stat counters
+(ADR 0012). Edited by hand in `home.ts` (`now`).
+
+**More (sidebar)**:
+The fold under the sidebar's five main links (ADR 0012) holding the other pages; it opens by
+itself on one of them.
 
 **Dither**:
 Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/lib/shell/`).
 
 **Buddy**:
-Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`): bobs in the sky
-banner, flies into the highlighted project row, sits on Courses. Where the reference has a mascot.
+Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`): flies into the
+highlighted project row. The sky banner now has Ottie and Tambi instead (ADR 0012).
+
+**Ottie and Tambi**:
+The mascots of Jerwin's two live apps, Lovewin (an otter) and Tambi (a duck with an orange bag).
+They share the homepage banner's "special delivery" scene (`MascotDelivery.tsx`, ADR 0012); art
+copied from each app's sticker set into `public/images/mascots/`.
 
 **Poke**:
 The sidebar button that floats an emoji and adds to a site-wide total per Manila month
@@ -50,11 +70,11 @@ drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8
 cells. Not the banner's clouds (`clouds.ts`), which stay.
 
 **Home content**:
-`src/content/home/home.ts`: section order, badges, stats, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
-fingerprint. Every badge and stat cites evidence; checked by `home.test.ts`.
+`src/content/home/home.ts`: section order, hero bio, Right now, banner copy, badges, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
+fingerprint. Every badge and Right now card cites evidence; checked by `home.test.ts`.
 
 **Slot**:
-A placeholder in one of the reference-layout pages (Services, Courses, Gear):
+A placeholder in one of the reference-layout pages (Services, Gear):
 the real component, dashed, reading "… slot · Coming soon". Shown only while that page's list in
 `src/content/home/pages.ts` is empty.
 

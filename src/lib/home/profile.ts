@@ -6,12 +6,12 @@ import { credentials } from "@/content/data/credentials";
 import { education } from "@/content/data/education";
 import { anthropicCerts } from "@/content/home/home";
 
-/** Homepage identity (ADR 0006): software engineer; the day job is where he works now. */
-const jobTitle = "Software Engineer";
+/** Homepage identity (ADR 0012): the bio's title; the day job is where he works now. */
+const jobTitle = "AI-native full-stack developer";
 const employer = "Sagility";
 const dayJob = "Workday Transactions Analyst";
 const description =
-  "Software engineer in Metro Manila who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.";
+  "AI-native full-stack developer in Metro Manila who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.";
 
 type CredentialLd = {
   "@type": "EducationalOccupationalCredential";

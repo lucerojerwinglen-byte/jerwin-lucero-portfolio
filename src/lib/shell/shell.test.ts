@@ -167,20 +167,20 @@ test("/links is built from the content files: every link is real, none is duplic
   for (const h of hrefs) assert.match(h, /^(https:\/\/|mailto:|\/)/);
 });
 
-test("no cartoon mascot: Jerwin's own photo sits in the banner, the highlighted row and Courses", () => {
-  assert.ok(!existsSync(join(process.cwd(), "src/components/shell/Mascot.tsx")), "the cartoon was removed at Jerwin's request");
+test("no copied cartoon: Jerwin's photo flies into the highlighted row; the banner stars his own apps' mascots", () => {
+  assert.ok(!existsSync(join(process.cwd(), "src/components/shell/Mascot.tsx")), "the reference's cartoon was removed at Jerwin's request");
   assert.ok(existsSync(join(process.cwd(), "public/images/jerwin-face.webp")));
   assert.match(read("src/components/shell/Buddy.tsx"), /src="\/images\/jerwin-face\.webp"/);
   const sections = read("src/components/shell/Sections.tsx");
-  assert.equal((sections.match(/<Buddy \/>/g) ?? []).length, 2, "banner + highlighted row");
-  assert.match(read("src/app/courses/page.tsx"), /<Buddy \/>/);
-  assert.doesNotMatch(read("src/styles/shell.css"), /clk-|\.cl/, "the cartoon's CSS is gone too");
+  // Round 2 (ADR 0012): the banner's face became Ottie and Tambi, and Courses is gone.
+  assert.equal((sections.match(/<Buddy \/>/g) ?? []).length, 1, "highlighted row only");
+  assert.doesNotMatch(read("src/styles/shell.css"), /clk-|\.cl\b/, "the cartoon's CSS is gone too");
 });
 
-test("the red banner runs the reference's shader verbatim, as Jerwin chose (licence unconfirmed, ADR 0008)", () => {
-  const mesh = read("src/components/shell/Mesh.tsx");
-  for (const id of ["u_grainMixer", "u_grainOverlay", "getPosition", "u_swirl"]) assert.ok(mesh.includes(id), id);
-  assert.match(mesh, /copied verbatim from marwieang\.com at Jerwin's request/);
+// The red banner and its copied shader (Mesh.tsx) went with Barato's banner in round 2 (ADR 0012).
+test("the copied shader is gone with the red banner", () => {
+  assert.ok(!existsSync(join(process.cwd(), "src/components/shell/Mesh.tsx")));
+  assert.doesNotMatch(read("src/styles/shell.css"), /\.feature-red|\.mesh\b/);
 });
 
 test("the homepage portrait is Jerwin's own photo", () => {
@@ -188,9 +188,13 @@ test("the homepage portrait is Jerwin's own photo", () => {
   assert.ok(existsSync(join(process.cwd(), "public/images/jerwin-photo.webp")));
 });
 
-test("banner and highlight-row copy comes from the content files, not new wording", () => {
+test("banner copy comes from the content files, not wording typed into the component", () => {
   const src = read("src/components/shell/Sections.tsx");
   const featured = src.slice(src.indexOf("export function Featured"), src.indexOf("/* ------------------------------------------------------------------ method"));
+  for (const k of ["kicker", "title", "text"]) assert.ok(featured.includes(`{banner.${k}}`), k);
+});
+
+/* ------------------------------------------------------------------ method"));
   assert.match(featured, /\{barato\.title\}[\s\S]*\{barato\.description\}/);
   assert.match(featured, /\{lovewin\.title\}[\s\S]*\{lovewin\.description\}/);
 });
@@ -199,18 +203,18 @@ test("banner and highlight-row copy comes from the content files, not new wordin
 
 test("every content list starts empty: nothing on these pages is invented", async () => {
   const pages = await import("@/content/home/pages");
-  for (const k of ["services", "courses", "reviews", "gear"] as const) {
+  for (const k of ["services", "gear"] as const) {
     assert.deepEqual(pages[k], [], `${k} must stay empty until Jerwin supplies real items`);
   }
 });
 
 test("slots are labelled as slots and only render while their list is empty", () => {
   const src = read("src/components/shell/Pages2.tsx");
-  for (const label of ["Service slot", "Course slot", "Review slot", "Gear slot"]) {
+  for (const label of ["Service slot", "Gear slot"]) {
     assert.ok(src.includes(label), label);
   }
-  // Each of the four lists renders its real items when it has any, and slots only otherwise.
-  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 4);
+  // Each list renders its real items when it has any, and slots only otherwise (Courses and Reviews went in round 2).
+  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 2);
 });
 
 test("the inquiry form posts to /api/contact without tripping its honeypot, and fits its limit", () => {

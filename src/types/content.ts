@@ -35,6 +35,8 @@ export interface ExperienceItem {
   /** Either bullets or a one-line summary. */
   bullets?: string[];
   summary?: string;
+  /** Logo names (src/lib/logos.ts) dealt out of the row's date on the homepage and /experience. */
+  stack?: string[];
   note?: string;
 }
 

@@ -1,6 +1,6 @@
 /**
- * Jerwin's face as a round sticker: it floats in the sky banner, flies into the
- * highlighted project row, and sits on the Courses page. It took the place of a
+ * Jerwin's face as a round sticker: it flies into the highlighted project row (the
+ * banner and the Courses page that also had it are gone, ADR 0012). It took the place of a
  * drawn cartoon mascot on 2026-11-27, at Jerwin's request (ADR 0008). The motion
  * lives in shell.css (`.buddy …`).
  */

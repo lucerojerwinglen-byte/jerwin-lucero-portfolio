@@ -4,15 +4,15 @@ export const site = {
   name: "Jerwin Glen A. Lucero",
   shortName: "Jerwin Lucero",
   /** The bold half of the role line. */
-  focus: "QA · Data · AI",
+  focus: "Full-stack · Data · AI",
   /** The rest of the role line. */
   title: "Workday Transactions Analyst at Sagility",
   tagline:
-    "Software engineer who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.",
+    "AI-native full-stack developer who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.",
   location: "Metro Manila, PH · open to remote",
-  email: "jerwinglen0427@gmail.com",
+  email: "lucerojerwinglen@gmail.com",
   summary:
-    "I verify HR transactions in Workday for a living, and build the tools I wish I had: an end-to-end-encrypted gift app, a budget-meal optimizer with a validated price pipeline, and an eight-app suite my team runs on. Cum Laude CS graduate moving into QA, data and AI.",
+    "I build, ship and support the tools people rely on every day, from internal systems that move whole teams off spreadsheets to free, accessible apps for real users. I care about clean data, plain-language help and software that works for everyone.",
   social: {
     github: "https://github.com/lucerojerwinglen-byte",
   },

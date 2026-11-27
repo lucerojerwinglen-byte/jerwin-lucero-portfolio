@@ -37,7 +37,7 @@ export function numberSections<T extends { hidden?: boolean }>(sections: T[]): (
  */
 export const hero = {
   paragraphs: [
-    "I’m a {software engineer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    "I’m a {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
     "Always *curious*, always *learning*, always *believing* in what’s next.",
   ],
   caption: "By day: [Workday] Transactions Analyst at Sagility.",
@@ -50,35 +50,44 @@ export const badges = [
   { title: "App Builders PH", sub: "Lovewin · listed", evidence: "Listed on App Builders PH" },
 ];
 
-export interface Stat {
-  value: string;
-  label: string;
+/**
+ * "Right now" (round 2, ADR 0012): three current facts in place of the old stat counters.
+ * Jerwin edits a line when one changes; nothing here is counted or computed.
+ */
+export interface NowCard {
+  kicker: "Building" | "Day job" | "Learning";
+  title: string;
+  text: string;
   href: string;
-  evidence: { slug: string; text: string };
 }
 
-// shortcut: "8" and "58" are typed by hand; the test only checks their evidence text exists.
-// Upgrade when the suite changes size: derive them from a field on the project instead.
-export const stats: Stat[] = [
+export const now: NowCard[] = [
   {
-    value: "8",
-    label: "apps in production",
-    href: "/projects#team-ops-suite",
-    evidence: { slug: "team-ops-suite", text: "Eight connected apps" },
+    kicker: "Building",
+    title: "Tambi",
+    text: "Launched publicly in Nov 2026. One shopping plan for every shop.",
+    href: "https://tambiapp.vercel.app",
   },
   {
-    value: String(projects.filter((p) => p.liveUrl).length),
-    label: "live apps",
-    href: "#projects",
-    evidence: { slug: "lovewin", text: "end-to-end-encrypted" },
+    kicker: "Day job",
+    title: "Workday Transactions Analyst",
+    text: "At Sagility, and owner of CPT Tools, the suite my team runs on.",
+    href: "/experience#sagility",
   },
   {
-    value: "58",
-    label: "recorded decisions",
-    href: "/projects#team-ops-suite",
-    evidence: { slug: "team-ops-suite", text: "58 recorded architecture decisions" },
+    kicker: "Learning",
+    title: "Microsoft Power Platform",
+    text: "Power Apps, Power Automate and Dataverse.",
+    href: "/stack",
   },
 ];
+
+/** The homepage banner (round 2, ADR 0012): the wording Jerwin picked in the preview (option A). */
+export const banner = {
+  kicker: "Live now · 2 apps",
+  title: "Lovewin & Tambi",
+  text: "Encrypted gifts for long-distance love, and one shopping plan for every shop.",
+};
 
 export interface MethodStep {
   title: string;
@@ -201,7 +210,7 @@ export const toolsIUse = [
 ] as const;
 
 /** Stack filter groups on the homepage (skills.ts categories); generic skills are left out. */
-export const stackFilterGroups = ["Languages", "Testing & QA", "Web", "Data & cloud"] as const;
+export const stackFilterGroups = ["Languages", "Testing", "Web", "Data & cloud"] as const;
 
 /** Organisations Jerwin is a member of. Empty until there is a real one with a public source. */
 export const affiliations: { name: string; role: string; source: string }[] = [];

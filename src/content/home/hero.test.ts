@@ -23,8 +23,8 @@ test("parser: text, {typed}, [logo], *word* and [A+B|label] stacks", () => {
   ]);
 });
 
-test("hero types and highlights exactly one title: software engineer", () => {
-  assert.deepEqual(tokens.filter((t) => t.kind === "typed"), [{ kind: "typed", text: "software engineer" }]);
+test("hero types and highlights exactly one title: AI-native full-stack developer (round 2)", () => {
+  assert.deepEqual(tokens.filter((t) => t.kind === "typed"), [{ kind: "typed", text: "AI-native full-stack developer" }]);
 });
 
 test("hero shows Claude, ChatGPT and Gemini as stacked logos for generative AI", () => {

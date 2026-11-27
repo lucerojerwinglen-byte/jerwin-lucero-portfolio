@@ -29,7 +29,7 @@ test("CPT Tools' case study shows no links or images (employer's, ADR 0006)", ()
 });
 
 test("unknown slugs 404, and the sheet is wired as an intercepting route", () => {
-  assert.match(read("src/app/projects/[slug]/page.tsx"), /export const dynamicParams = false/);
+  assert.match(read("src/app/(shell)/projects/[slug]/page.tsx"), /export const dynamicParams = false/);
   assert.ok(existsSync(join(process.cwd(), "src/app/@sheet/(.)projects/[slug]/page.tsx")), "intercepting route");
   assert.ok(existsSync(join(process.cwd(), "src/app/@sheet/default.tsx")), "slot default");
   assert.ok(existsSync(join(process.cwd(), "src/app/@sheet/[...catchAll]/page.tsx")), "slot clears on other routes");

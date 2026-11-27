@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Lock, Mail, Sparkles } from "lucide-react";
+import { Logo, LogoMark } from "@/components/home/Logo";
+import { displayName, requireLogo } from "@/lib/logos";
+import { parseHero } from "@/lib/home/hero";
 import { ReplyForm } from "@/components/web/ReplyForm";
 import { CopyEmail } from "@/components/home/Buttons";
 import { site } from "@/content/data/site";
@@ -8,14 +11,15 @@ import { experience } from "@/content/data/experience";
 import { education } from "@/content/data/education";
 import { credentials } from "@/content/data/credentials";
 import { skills } from "@/content/data/skills";
-import { anthropicCerts, method, stats } from "@/content/home/home";
+import { anthropicCerts, banner, hero, method, now } from "@/content/home/home";
 import { getAllPosts, type PostMeta } from "@/lib/blog";
 import type { Credential } from "@/types/content";
 import { getContributions } from "@/lib/github";
 import { DitherPortrait } from "./DitherPortrait";
 import { FeatureSky } from "./FeatureSky";
+import { DealList, DealRow, type DealTile } from "./Deal";
+import { MascotDelivery } from "./MascotDelivery";
 import { Buddy } from "./Buddy";
-import { Mesh } from "./Mesh";
 import { gallery, highlighted } from "@/content/home/gallery";
 import { MoreBullets, MoreRows } from "./Reveal";
 import { PixelName } from "./PixelName";
@@ -40,6 +44,58 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ---------------------------------------------------------------- identity */
 
+/**
+ * Hero markup (src/lib/home/hero.ts) → a typed title, logo pills, highlighted words and the
+ * stacked AI logos, which spring apart when pointed at (round 2, ADR 0012).
+ */
+function HeroText({ text }: { text: string }) {
+  return (
+    <>
+      {parseHero(text).map((t, i) => {
+        switch (t.kind) {
+          case "text":
+            return t.text;
+          case "typed":
+            // The full text is in the HTML from the start; CSS only reveals it (still under reduced motion).
+            // The invisible ghost reserves the full width, so the words around it never shift while it types.
+            return (
+              <span key={i} className="typed-slot">
+                <span className="typed-ghost" aria-hidden="true">
+                  {t.text}
+                </span>
+                <span className="typed" style={{ "--chars": t.text.length } as React.CSSProperties}>
+                  {t.text}
+                </span>
+              </span>
+            );
+          case "logo":
+            return <Logo key={i} name={t.name} className="pill" />;
+          case "word":
+            return (
+              <span key={i} className="pill word">
+                {t.text}
+              </span>
+            );
+          case "stack":
+            return (
+              <span key={i} className="pill stackpill" tabIndex={0}>
+                <span className="ai-stack" aria-hidden="true">
+                  {t.names.map((n) => (
+                    <span key={n} className="ai-dot" data-name={n}>
+                      <LogoMark spec={requireLogo(n)} label={n} />
+                    </span>
+                  ))}
+                </span>
+                {t.label}
+                <span className="sr-only"> ({t.names.join(", ")})</span>
+              </span>
+            );
+        }
+      })}
+    </>
+  );
+}
+
 export function Identity() {
   return (
     <div className="identity">
@@ -50,7 +106,7 @@ export function Identity() {
             <span className="identity-name">
               <PixelName text={site.shortName} />
             </span>
-            <span className="identity-role">Software Engineer</span>
+            <span className="identity-role">By day: {site.title}</span>
           </div>
           <a
             href={site.resumePdfPath}
@@ -64,7 +120,11 @@ export function Identity() {
           </a>
         </div>
         <div className="stack-v gap-8">
-          <p className="lead lead-teaser">{site.summary}</p>
+          {hero.paragraphs.map((p) => (
+            <p className="lead hero-line" key={p}>
+              <HeroText text={p} />
+            </p>
+          ))}
           <Link className="back" href="/about">
             <ArrowDown size={14} aria-hidden="true" />
             More about me
@@ -75,100 +135,73 @@ export function Identity() {
   );
 }
 
-/* ----------------------------------------------------------------- metrics */
+/* --------------------------------------------------------------- right now */
 
-const live = projects.filter((p) => p.liveUrl);
-
-/**
- * Three numbers. "live apps" is a button: it opens a popover listing the apps
- * themselves, anchored under the number (native popover + CSS anchor positioning).
- */
-export function Metrics() {
+/** Three current facts (round 2, ADR 0012), in place of the old stat counters. */
+export function RightNow() {
   return (
-    <>
-      <div className="metrics">
-        {stats.map((s) =>
-          s.label === "live apps" ? (
-            <button type="button" popoverTarget="reach" className="metric stack-v gap-4" key={s.label}>
-              <span className="metric-value">{s.value}</span>
-              <span className="metric-label">{s.label}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </button>
+    <section className="stack-v gap-16" aria-labelledby="now-h">
+      <h2 className="label" id="now-h">
+        Right now
+      </h2>
+      <div className="now">
+        {now.map((n) => {
+          const body = (
+            <>
+              <span className="now-kicker">
+                {n.kicker === "Building" && <span className="now-dot" aria-hidden="true" />}
+                {n.kicker}
+              </span>
+              <span className="now-title">{n.title}</span>
+              <span className="now-text">{n.text}</span>
+            </>
+          );
+          return n.href.startsWith("http") ? (
+            <a className="now-card" href={n.href} target="_blank" rel="noreferrer" key={n.kicker}>
+              {body}
+            </a>
           ) : (
-            <Link className="metric stack-v gap-4" href={s.href} key={s.label}>
-              <span className="metric-value">{s.value}</span>
-              <span className="metric-label">{s.label}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
+            <Link className="now-card" href={n.href} key={n.kicker}>
+              {body}
             </Link>
-          ),
-        )}
+          );
+        })}
       </div>
-      <div id="reach" popover="auto" className="pop reach" aria-labelledby="reach-title">
-        <div className="pop-panel">
-          <h2 id="reach-title" className="pop-title">
-            Live apps
-          </h2>
-          <div className="stack-v">
-            {live.map((p) => (
-              <a href={p.liveUrl} target="_blank" rel="noreferrer" className="row" key={p.slug}>
-                {gallery[p.slug] ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- a 40px thumbnail; next/image adds nothing here
-                  <img src={gallery[p.slug][0].src} alt="" className="thumb" style={{ width: 40, height: 40 }} />
-                ) : (
-                  <span className="thumb" style={{ width: 40, height: 40 }} />
-                )}
-                <span className="row-body">
-                  <span className="row-title">{p.title}</span>
-                  <span className="row-sub">{new URL(p.liveUrl!).host}</span>
-                </span>
-                <span className="row-tag">
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </>
+    </section>
   );
 }
 
 /* ---------------------------------------------------------------- featured */
 
-/** Mesh colours for the Barato banner: warm reds, one deep shadow. */
-const RED: [string, string, string, string, string] = ["#c22a2a", "#d92d20", "#ee4433", "#ff7a6e", "#3a1a17"];
-
-/** Two banners: the red one is a live app, the sky one is where the mascot lives. */
+/**
+ * One banner, two live apps (round 2, ADR 0012): Lovewin's Ottie hops in with a gift for
+ * Tambi's duck. Each link opens its app.
+ */
 export function Featured() {
-  const barato = projects.find((p) => p.slug === "barato")!;
   const lovewin = projects.find((p) => p.slug === "lovewin")!;
+  const tambi = projects.find((p) => p.slug === "tambi")!;
   return (
-    <div className="stack-v gap-16">
-      <a className="card feature feature-red" href={barato.liveUrl} target="_blank" rel="noreferrer">
-        <Mesh colors={RED} />
-        <span className="feature-body">
-          <span className="feature-kicker">Live · open source</span>
-          <span className="feature-title">{barato.title}</span>
-          <span className="feature-meta">{barato.description}</span>
+    <div className="card feature feature-duo">
+      <FeatureSky />
+      <span className="feature-body">
+        <span className="feature-kicker">
+          <Sparkles size={13} aria-hidden="true" />
+          {banner.kicker}
         </span>
-        <span className="feature-mark">
-          Open it
-          <ArrowRight size={16} aria-hidden="true" />
+        <span className="feature-title">{banner.title}</span>
+        <span className="feature-meta">{banner.text}</span>
+        <span className="feature-links">
+          <a href={lovewin.liveUrl} target="_blank" rel="noreferrer">
+            Open Lovewin
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a href={tambi.liveUrl} target="_blank" rel="noreferrer">
+            Open Tambi
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </span>
-      </a>
-      <a className="card feature" href={lovewin.liveUrl} target="_blank" rel="noreferrer">
-        <FeatureSky />
-        <span className="feature-body">
-          <span className="feature-kicker">
-            <Sparkles size={13} aria-hidden="true" />
-            Live now
-          </span>
-          <span className="feature-title">{lovewin.title}</span>
-          <span className="feature-meta">{lovewin.description}</span>
-        </span>
-        <Buddy />
-        <ArrowRight size={16} aria-hidden="true" />
-      </a>
+      </span>
+      <MascotDelivery />
     </div>
   );
 }
@@ -200,30 +233,38 @@ export function Method() {
 
 /* -------------------------------------------------------------- experience */
 
+/** Logo names → the cards a <DealRow> deals (rendered here, so the logo data stays on the server). */
+export const dealTiles = (names: string[] = []): DealTile[] =>
+  names.map((n) => ({ label: displayName(n), mark: <LogoMark spec={requireLogo(n)} label={n} /> }));
+
 export function Experience() {
   return (
     <section className="stack-v gap-16" id="experience">
-      <Head title="Experience" />
-      <div className="stack-v">
+      <Head title="Experience" href="/experience" />
+      <DealList>
         {experience.map((job) => {
           const bullets = job.bullets ?? (job.summary ? [job.summary] : []);
           return (
-            <div className="stack-v gap-8 job-head" key={job.id}>
+            <DealRow className="stack-v gap-8 job-head" tiles={dealTiles(job.stack)} key={job.id}>
               <div className="section-head">
                 <span className="row-title">
                   {job.role} <span style={{ color: "var(--muted)" }}>· {job.org}</span>
                 </span>
-                <span className="count">{job.period}</span>
+                <span className="count" data-deal-origin="">
+                  {job.period}
+                </span>
               </div>
-              <div className="stack-v">
+              <div className="stack-v deal-text">
                 <ul className="bullets">
                   <li>{bullets[0]}</li>
                 </ul>
                 <MoreBullets rest={bullets.slice(1)} />
               </div>
-            </div>
+            </DealRow>
           );
         })}
+      </DealList>
+      <div className="stack-v">
         {education.map((e) => (
           <div className="stack-v gap-8 job-head" key={e.credential}>
             <div className="section-head">
@@ -300,18 +341,19 @@ export function Work() {
 
 /* ------------------------------------------------------------------ stack */
 
+/** Each group deals its logos when pointed at or scrolled to (round 2, ADR 0012). */
 export function Stack() {
   return (
     <section id="stack" className="stack-v gap-16">
-      <Head title="Stack" href="/experience" />
-      <div className="stack-v">
+      <Head title="Stack" href="/stack" />
+      <DealList>
         {skills.map((group) => (
-          <div className="kv" key={group.category}>
-            <span>{group.category}</span>
-            <span>{group.items.map((i) => i.name).join(", ")}</span>
-          </div>
+          <DealRow className="kv" tiles={dealTiles(group.items.map((i) => i.name))} key={group.category}>
+            <span data-deal-origin="">{group.category}</span>
+            <span className="deal-text">{group.items.map((i) => displayName(i.name)).join(", ")}</span>
+          </DealRow>
         ))}
-      </div>
+      </DealList>
     </section>
   );
 }
