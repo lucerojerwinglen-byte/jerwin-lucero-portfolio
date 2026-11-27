@@ -88,7 +88,7 @@ standing in for real content that doesn't exist yet. Never carries a person's na
 
 **Portfolio pages**:
 `/projects`, `/experience`, `/certifications` (ADR 0006): the "see more" pages in the homepage
-style, so visitors stay on the portfolio. Components in `src/components/home/PortfolioPages.tsx`.
+style, so visitors stay on the portfolio. Components in `src/components/shell/Pages.tsx`.
 
 **Logo**:
 A brand mark shown in its own colours next to its name (`<Logo name>`), resolved by
@@ -105,9 +105,9 @@ The hero drawing (`Portrait.tsx`). Two face-aligned drawings (`jerwin-nocap.webp
 `assets-source/`); the cap one wipes in, the plain one wipes out along the same line, so the
 hair never shows around the cap.
 
-**Stack explorer / "used in"**:
-The homepage stack (`StackExplorer.tsx`): filter buttons plus tags that open a "used in" card
-linking to the projects or jobs listed in a skill's `usedIn` (`src/lib/home/used-in.ts`).
+**Stack (homepage)**:
+The skill groups as rows that deal their logos (see Dealt icons, ADR 0012). The old filter-and-tag
+explorer (`StackExplorer.tsx`) went with the re-skin (ADR 0008).
 
 **Tools I use** (`toolsIUse` in `home.ts`):
 The daily tools (Claude Code, VS Code, Obsidian…) in the scrolling strip and on /experience.
@@ -117,10 +117,6 @@ Homepage-only: not in `skills.ts`, so the résumé and PDF don't change.
 Four Anthropic Education certificates (Skilljar), shown on the homepage and under "AI learning"
 on /certifications, each with a verify link and a PDF copy in `public/certificates/`. Website
 only: not in `credentials.ts`, so the résumé and PDF don't change.
-
-**Hover system**:
-`src/styles/hover.css`, the playful cursor effects on every component (DESIGN.md, Hover). Mouse
-only, off for touch and reduced motion.
 
 **CPT Tools**:
 The 8-app internal suite (formerly "Team Operations Suite"). Named, but never shown with the
