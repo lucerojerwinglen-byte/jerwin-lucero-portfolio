@@ -72,7 +72,14 @@ Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`)
 banner, flies into the highlighted project row, sits on Courses. Where the reference has a mascot.
 
 **Poke**:
-The sidebar button that floats an emoji and counts the visitor's own pokes. Never a global total.
+The sidebar button that floats an emoji and adds to a site-wide total per Manila month
+(`/api/poke`, Supabase `add_pokes`, 1-50 per call). Without Supabase configured it counts only
+the visitor's own pokes and says "Your pokes".
+
+**Mayon**:
+The page background behind every shell page (ADR 0009): Mayon at night above a sea of clouds,
+drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8x8 Bayer at 4px
+cells. Not the banner's clouds (`clouds.ts`), which stay.
 
 **Home content**:
 `src/content/home/home.ts`: section order, badges, stats, recommendations, affiliations,
