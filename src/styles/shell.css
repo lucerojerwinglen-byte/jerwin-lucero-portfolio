@@ -96,7 +96,7 @@ html.dark:has(.shell-page) {
   rotate: none !important;
   scale: none !important;
 }
-:root[data-motion="reduce"] :is(.clouds, .dither-cover, .click-burst, .poke-float) {
+:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-float) {
   display: none;
 }
 /* "Readable font": the platform's own UI face, which a reader may already have tuned. */
@@ -128,7 +128,7 @@ html.dark:has(.shell-page) {
 /* ---------- page ---------- */
 
 .shell-page {
-  /* Its own stacking context, so the z-index:-1 clouds and stars paint above this
+  /* Its own stacking context, so the z-index:-1 Mayon scene paints above this
      background instead of underneath it. */
   isolation: isolate;
   position: relative;
@@ -189,59 +189,53 @@ html.dark:has(.shell-page) {
   }
 }
 
-.clouds {
+/* Mayon over a sea of clouds (ticket 27): one canvas pixel per 4px, never smoothed. */
+.mayon {
   z-index: -1;
   pointer-events: none;
-  height: 55vh;
-  position: fixed;
-  inset: auto 0 0;
-  overflow: hidden;
-}
-.clouds canvas {
+  width: 100vw;
+  height: 100vh;
   image-rendering: pixelated;
-  position: absolute;
-  bottom: 0;
-  left: 0;
+  position: fixed;
+  inset: 0;
 }
-.dark .clouds {
-  filter: invert();
-}
-
-/* Stars: one 3px dot per box-shadow, so the whole field is two elements. */
-.sky-stars,
-.sky-stars::before,
-.sky-stars::after {
+/* Keeps the reading column calm without flattening the corners of the scene: a radial fade
+   behind the column (not a full-width band, which would erase the art at the edges). */
+.mayon-veil {
   z-index: -1;
   pointer-events: none;
-  color: #0000;
-  width: 3px;
-  height: 3px;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 31% 35% at 52% 23%, var(--bg) 42%, transparent 100%),
+    radial-gradient(ellipse 30% 30% at 50% 54%, color-mix(in srgb, var(--bg) 88%, transparent) 30%, transparent 100%),
+    linear-gradient(var(--bg) 0%, color-mix(in srgb, var(--bg) 58%, transparent) 15%, transparent 42%),
+    radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, color-mix(in srgb, var(--bg) 55%, transparent) 100%);
 }
-.dark .sky-stars,
-.dark .sky-stars::before,
-.dark .sky-stars::after {
-  color: #f2cd4e;
-}
-.sky-stars {
-  --plus: 18vw 23vh, 69vw 28vh, 88vw 9vh;
-  box-shadow: 29vw 44vh, 37vw 6vh, 58vw 12vh, 64vw 36vh, 83vw 47vh, 96vw 33vh;
-}
-.sky-stars::before,
-.sky-stars::after {
+/* By day the cone is mid-grey, and grey text over it measured 2.1:1. A band behind the
+   reading column brings text back to its plain-background contrast; the cone still shows
+   either side, and the sea of cloud stays clear at the bottom. Night needs none: the cone is
+   darker than the page there. Centre: the sidebar's 272px, then half of what is left. */
+html:not(.dark) .mayon-veil::after {
+  --mid: calc(136px + 50vw);
+  --half: calc(var(--col) / 2);
+  --band: color-mix(in srgb, var(--bg) 90%, transparent);
   content: "";
-  box-shadow: var(--plus);
-  position: absolute;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    transparent calc(var(--mid) - var(--half) - 80px),
+    var(--band) calc(var(--mid) - var(--half) - 12px),
+    var(--band) calc(var(--mid) + var(--half) + 12px),
+    transparent calc(var(--mid) + var(--half) + 80px)
+  );
+  mask-image: linear-gradient(#000 0 88%, transparent 96%);
 }
-.sky-stars::before {
-  width: 9px;
-  top: 3px;
-}
-.sky-stars::after {
-  height: 9px;
-  left: 3px;
+@media (max-width: 900px) {
+  html:not(.dark) .mayon-veil::after {
+    --mid: 50vw;
+  }
 }
 
 /* ---------- sidebar ---------- */

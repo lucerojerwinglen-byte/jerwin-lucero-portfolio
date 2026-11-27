@@ -1,6 +1,6 @@
 /**
  * Ordered dithering primitives, shared by every pixel-art piece on the site:
- * the page reveal, the theme switch, the clouds, the name and the portrait.
+ * the page reveal, the theme switch, the banner clouds, the name and the portrait.
  *
  * Everything here is pure except `reducedMotion`, so it is unit-testable.
  */

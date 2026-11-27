@@ -75,9 +75,12 @@ reference site: [ADR 0008](docs/adr/0008-mar-wie-ang-baseline-shell.md).
 - **Type:** Figtree for everything, Newsreader italic for asides, Geist Mono for dates.
   Every size goes through `--text-scale` (Accessibility panel, "Larger text").
 - **Art:** ordered (4x4 Bayer) dithering at 3px blocks: page-load dissolve, theme-switch
-  dissolve (view transition), pixel name, dithered portrait (colour on hover), three tiers of
-  dithered clouds drifting at 3/5/8 px/s, stars in dark mode. All pure maths in
-  `src/lib/shell/` (tested); all off under reduced motion.
+  dissolve (view transition), pixel name, dithered portrait (colour on hover). Behind every
+  page: **Mayon over a sea of clouds** (ADR 0009, `mayon.ts`): 8x8 Bayer at 4px cells, a
+  moonlit cone with the crater ember (the scene's only colour), Legazpi's lights, moon, Milky
+  Way and stars at night, three tiers of drifting pixel cumulus. A fade behind the reading
+  column keeps text at its plain-page contrast (by day a solid band; tested). All pure maths
+  in `src/lib/shell/` (tested); all still under reduced motion.
 - **Motion:** sections rise in (0.56s, `cubic-bezier(.22,1,.36,1)`, staggered); popovers and
   dialogs pop (`cubic-bezier(.2,.9,.3,1.25)`); reveals animate `grid-template-rows`.
   Click burst on mouse clicks; Poke floats an emoji.

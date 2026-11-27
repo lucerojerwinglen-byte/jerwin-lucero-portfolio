@@ -1,7 +1,7 @@
 import { searchItems } from "@/lib/home/search-items";
 import { Overlays } from "@/components/home/Overlays";
 import { ClickBurst } from "./ClickBurst";
-import { Clouds } from "./Clouds";
+import { MayonSky } from "./MayonSky";
 import { ContactPopover } from "./ContactPopover";
 import { PageDither } from "./PageDither";
 import { Sidebar } from "./Sidebar";
@@ -16,7 +16,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="shell-page">
       <PageDither />
-      <Clouds />
+      <MayonSky />
       <ClickBurst />
       <div className="shell">
         <Sidebar />

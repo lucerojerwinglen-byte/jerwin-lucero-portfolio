@@ -1,6 +1,6 @@
 # 0008 — The Mar Wie Ang baseline: floating sidebar, hairline rows, dither art
 
-**Status:** active · **Date:** 2026-11-27 · amends 0005 (look and page flow), 0006 (homepage sections), 0007 (where its features sit) · decided by Jerwin
+**Status:** active, background amended by 0009 · **Date:** 2026-11-27 · amends 0005 (look and page flow), 0006 (homepage sections), 0007 (where its features sit) · decided by Jerwin
 
 ## Context
 

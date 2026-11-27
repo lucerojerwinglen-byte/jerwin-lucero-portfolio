@@ -95,7 +95,7 @@ test("/resume does not render the shell, so its paper and PDF are untouched (ADR
 
 test("every motion piece stands down under prefers-reduced-motion", () => {
   for (const f of [
-    "src/components/shell/Clouds.tsx",
+    "src/components/shell/MayonSky.tsx",
     "src/components/shell/PageDither.tsx",
     "src/components/shell/PixelName.tsx",
     "src/components/shell/FeatureSky.tsx",
