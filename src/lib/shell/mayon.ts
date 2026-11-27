@@ -1,5 +1,5 @@
 /**
- * Mayon over a sea of clouds: the page background (ticket 27, built from the preview Jerwin
+ * Mayon over a sea of clouds: the page background (ADR 0009, built from the preview Jerwin
  * approved on 2026-11-27). A dithered volcano with a moonlit left flank, gullies, an ash cap,
  * an ember in the crater and Legazpi's lights at its foot; a full moon, the Milky Way and
  * stars; three tiers of drifting pixel cumulus and a sea of cloud closing over the bottom.

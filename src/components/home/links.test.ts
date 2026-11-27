@@ -36,7 +36,3 @@ test("the reply form lives on the homepage", () => {
   assert.match(read("src/components/shell/Sections.tsx"), /export function SayHello[\s\S]*<ReplyForm\s*\/>/);
   assert.match(read("src/app/page.tsx"), /<SayHello \/>/);
 });
-
-test("the sidebar's résumé link says so: its label comes from data the check above can't see", () => {
-  assert.match(read("src/components/shell/Sidebar.tsx"), /\{ href: "\/resume", label: "Résumé"/);
-});

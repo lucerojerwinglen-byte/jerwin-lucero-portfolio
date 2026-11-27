@@ -64,7 +64,7 @@ export function ReplyForm() {
           <Send className="ico" aria-hidden="true" />
           {isSubmitting ? "Sending…" : "Send message"}
         </button>
-        <span>Usually answered within a day (UTC+8).</span>
+        <span>Usually answered within a day.</span>
       </div>
     </form>
   );

@@ -2,8 +2,6 @@
 
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
-import { resetTour, safeLocalStorage } from "@/lib/home/tour";
-import { openOverlay } from "./events";
 
 export function CopyEmail({ email }: { email: string }) {
   return (
@@ -21,20 +19,6 @@ export function CopyEmail({ email }: { email: string }) {
     >
       <Copy size={14} aria-hidden="true" />
       Copy
-    </button>
-  );
-}
-
-export function TourAgain() {
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        resetTour(safeLocalStorage());
-        openOverlay("tour");
-      }}
-    >
-      take the tour again
     </button>
   );
 }

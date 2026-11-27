@@ -89,14 +89,14 @@ html.dark:has(.shell-page) {
   --text-scale: 1.15;
 }
 /* "Reduce motion" does exactly what the OS setting does, for people who can't set it. */
-:root[data-motion="reduce"] :is(.shell-page *, .overlay, .panel, .tour, .tour-ring) {
+:root[data-motion="reduce"] :is(.shell-page *, .overlay, .panel) {
   animation: none !important;
   transition: none !important;
   translate: none !important;
   rotate: none !important;
   scale: none !important;
 }
-:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-float) {
+:root[data-motion="reduce"] :is(.click-burst, .poke-float) {
   display: none;
 }
 /* "Readable font": the platform's own UI face, which a reader may already have tuned. */
@@ -106,16 +106,12 @@ html.dark:has(.shell-page) {
 
 /* Focus rings must survive any `all: unset` further down the cascade. */
 .shell-page :focus-visible,
-.overlay :focus-visible,
-.tour :focus-visible {
+.overlay :focus-visible {
   outline: 2px solid var(--ink) !important;
   outline-offset: 2px;
   border-radius: 6px;
 }
 /* The pill would float over the phone drawer. */
-.shell:has(.sidebar.is-open) ~ .ask-pill {
-  display: none;
-}
 
 /* The theme switch animates its own dither mask (src/lib/shell/theme.ts), so the
    browser's default cross-fade has to get out of the way. */
@@ -171,25 +167,7 @@ html.dark:has(.shell-page) {
 
 /* ---------- background art ---------- */
 
-.dither-cover {
-  z-index: 60;
-  pointer-events: none;
-  width: 100vw;
-  height: 100vh;
-  image-rendering: pixelated;
-  background: var(--bg);
-  animation: 0s linear 2.5s forwards dither-failsafe;
-  position: fixed;
-  top: 0;
-  left: 0;
-}
-@keyframes dither-failsafe {
-  to {
-    visibility: hidden;
-  }
-}
-
-/* Mayon over a sea of clouds (ticket 27): one canvas pixel per 4px, never smoothed. */
+/* Mayon over a sea of clouds (ADR 0009): one canvas pixel per 4px, never smoothed. */
 .mayon {
   z-index: -1;
   pointer-events: none;
@@ -426,12 +404,6 @@ html:not(.dark) .mayon-veil::after {
   font-size: calc(12px * var(--text-scale));
   font-weight: 500;
 }
-.nav-kbd {
-  color: var(--subtle);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  margin-left: auto;
-  font-size: calc(11px * var(--text-scale));
-}
 
 .sidebar-foot {
   border-top: 1px solid var(--line);
@@ -524,43 +496,6 @@ html:not(.dark) .mayon-veil::after {
   display: flex;
 }
 /* Everything rises in once: the hero's children stagger, then each section. */
-.column > :first-child > *,
-.column > :not(:first-child) {
-  animation: 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards rise-in;
-}
-.column > :first-child > :nth-child(2) {
-  animation-delay: 50ms;
-}
-.column > :first-child > :nth-child(3) {
-  animation-delay: 0.1s;
-}
-.column > :first-child > :nth-child(4) {
-  animation-delay: 0.15s;
-}
-.column > :first-child > :nth-child(5) {
-  animation-delay: 0.2s;
-}
-.column > :first-child > :nth-child(n + 6) {
-  animation-delay: 0.25s;
-}
-.column > :nth-child(2) {
-  animation-delay: 0.16s;
-}
-.column > :nth-child(3) {
-  animation-delay: 0.23s;
-}
-.column > :nth-child(4) {
-  animation-delay: 0.3s;
-}
-.column > :nth-child(n + 5) {
-  animation-delay: 0.37s;
-}
-@keyframes rise-in {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-}
 
 .stack-v {
   flex-direction: column;
@@ -1489,7 +1424,7 @@ a.post-row:hover .post-title {
   font-size: calc(13px * var(--text-scale));
 }
 
-/* ---------- dialog (ask palette, project sheet, a11y panel) ---------- */
+/* ---------- dialog (project sheet, a11y panel) ---------- */
 
 .folder {
   width: min(920px, 100vw - 32px);
@@ -1772,9 +1707,6 @@ textarea.input {
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .dither-cover {
-    display: none;
-  }
   .click-burst,
   .poke-float {
     display: none;
@@ -1784,8 +1716,6 @@ textarea.input {
   }
   .contact-sent,
   .contact-sent *,
-  .column > :first-child > *,
-  .column > :not(:first-child),
   .avatar img,
   .avatar canvas,
   .feature::before {
@@ -1802,43 +1732,9 @@ textarea.input {
 }
 
 /* ============================================================================
-   Overlays: the Ask palette, the typing test and the first-visit tour.
+   Overlays: the typing test (Alt+J).
    Same card construction as the sidebar — outer shell, inset panel, grain.
    ========================================================================= */
-
-.ask-pill {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 40;
-  height: 42px;
-  padding: 0 16px;
-  gap: 8px;
-  color: var(--ink);
-  cursor: pointer;
-  border: 0;
-  border-radius: 999px;
-  align-items: center;
-  display: inline-flex;
-  font-size: calc(14px * var(--text-scale));
-  font-weight: 500;
-  background: linear-gradient(var(--cta-top), var(--cta-bottom));
-  box-shadow: inset 0 0 0 1px var(--card-edge), inset 0 1px 0 var(--highlight), 0 2px 4px #11111314,
-    0 10px 24px #11111317;
-  transition: box-shadow 0.14s, transform 0.14s;
-}
-.ask-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 var(--highlight), 0 4px 8px #1111131a,
-    0 14px 30px #1111131f;
-}
-.ask-pill kbd {
-  color: var(--muted);
-  background: var(--tile);
-  border-radius: 5px;
-  padding: 2px 5px;
-  font: calc(11px * var(--text-scale)) var(--font-geist-mono), ui-monospace, monospace;
-}
 
 .overlay {
   position: fixed;
@@ -1874,22 +1770,7 @@ textarea.input {
   padding: 10px 8px 10px 16px;
   color: var(--faint);
 }
-.overlay .panel > header input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: 0 0;
-  color: var(--ink);
-  font: inherit;
-  font-size: calc(16px * var(--text-scale));
-  padding: 8px 0;
-}
-.overlay .panel > header input:focus-visible {
-  outline: 0;
-}
-.overlay .panel > header input::placeholder {
-  color: var(--subtle);
-}
+
 .overlay .close {
   width: 34px;
   height: 34px;
@@ -1907,68 +1788,7 @@ textarea.input {
   background: var(--hover);
   color: var(--ink);
 }
-.overlay .results {
-  background: var(--grain), var(--surface);
-  border-radius: 21px;
-  box-shadow: 0 0 0 1px var(--panel-edge), 0 1px 3px #1111130f;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  overflow-y: auto;
-  min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
-}
-.overlay .results a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: calc(15px * var(--text-scale));
-  color: var(--ink-2);
-}
-.overlay .results a > :first-child {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.overlay .results a[aria-selected="true"] {
-  background: var(--hover);
-  color: var(--ink);
-}
-.overlay .results .k {
-  color: var(--subtle);
-  font: calc(11px * var(--text-scale)) var(--font-geist-mono), ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  flex-shrink: 0;
-}
-.overlay .empty {
-  background: var(--grain), var(--surface);
-  border-radius: 21px;
-  box-shadow: 0 0 0 1px var(--panel-edge);
-  color: var(--muted);
-  margin: 0;
-  padding: 28px 20px;
-  font-size: calc(14px * var(--text-scale));
-  text-align: center;
-}
-.overlay .panel > footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 16px 8px;
-  color: var(--subtle);
-  font-size: calc(12px * var(--text-scale));
-}
-.overlay .enter {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
+
 .overlay .body {
   background: var(--grain), var(--surface);
   border-radius: 21px;
@@ -1982,80 +1802,10 @@ textarea.input {
   color: var(--ink-2);
 }
 
-/* The tour: a ring around the thing being described, and a card beside it. */
-.tour-ring {
-  position: fixed;
-  z-index: 45;
-  pointer-events: none;
-  border-radius: 16px;
-  box-shadow: 0 0 0 2px var(--ink), 0 0 0 9999px #11111340;
-  transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.dark .tour-ring {
-  box-shadow: 0 0 0 2px var(--ink), 0 0 0 9999px #00000073;
-}
-.tour {
-  position: fixed;
-  z-index: 46;
-  width: 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px;
-  font-size: calc(14px * var(--text-scale));
-  line-height: 1.55;
-  color: var(--ink-body);
-  background: var(--grain), var(--surface);
-  border: 1px solid var(--card-edge);
-  border-radius: 18px;
-  box-shadow: inset 0 1px 0 var(--highlight), 0 2px 4px #1111130d, 0 18px 40px #11111326;
-  animation: 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15) folder-in;
-}
-.tour b {
-  color: var(--ink);
-  font-size: calc(15px * var(--text-scale));
-  font-weight: 600;
-}
-.tour .nav {
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  color: var(--subtle);
-  font-size: calc(12px * var(--text-scale));
-}
-.tour .nav button {
-  color: var(--ink);
-  cursor: pointer;
-  background: 0 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: calc(12px * var(--text-scale));
-  font-weight: 500;
-}
-.tour .nav button:hover {
-  background: var(--hover);
-}
 @media (prefers-reduced-motion: reduce) {
   .overlay,
-  .overlay .panel,
-  .tour {
+  .overlay .panel {
     animation: none;
-  }
-  .tour-ring {
-    transition: none;
-  }
-}
-@media (max-width: 900px) {
-  .ask-pill {
-    right: 14px;
-    bottom: 14px;
-  }
-  .ask-pill kbd {
-    display: none;
   }
 }
 
@@ -2153,18 +1903,6 @@ textarea.input {
 }
 .display-pop button[aria-checked="true"] .track::after {
   translate: 14px 0;
-}
-
-.faq-answer {
-  border: 1px solid var(--line);
-  border-top: 0;
-  background: var(--surface);
-  border-radius: 0 0 14px 14px;
-  color: var(--ink-body);
-  margin: 0;
-  padding: 2px 16px 16px;
-  font-size: calc(14px * var(--text-scale));
-  line-height: 1.6;
 }
 
 /* ---------- project sheet (ADR 0007): a case study over the page ---------- */
@@ -2929,43 +2667,6 @@ canvas.thumb {
 }
 
 /* ---------- shop ---------- */
-
-.product {
-  padding: 12px 12px 20px;
-  transition: border-color 0.14s;
-}
-.product > span {
-  padding-inline: 8px;
-}
-.product:hover {
-  border-color: var(--line-strong);
-}
-.product:hover .card-title {
-  text-underline-offset: 3px;
-  text-decoration: underline;
-}
-.product-cover {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 80%;
-  background: var(--tile);
-  border-radius: 8px;
-  width: 100%;
-  margin-bottom: 8px;
-  display: block;
-  padding: 0 !important;
-}
-.product-foot {
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  display: flex;
-}
-.product-price {
-  font-size: calc(15px * var(--text-scale));
-  font-weight: 600;
-}
 
 /* ---------- courses ---------- */
 

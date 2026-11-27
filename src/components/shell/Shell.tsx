@@ -1,9 +1,7 @@
-import { searchItems } from "@/lib/home/search-items";
 import { Overlays } from "@/components/home/Overlays";
 import { ClickBurst } from "./ClickBurst";
 import { MayonSky } from "./MayonSky";
 import { ContactPopover } from "./ContactPopover";
-import { PageDither } from "./PageDither";
 import { Sidebar } from "./Sidebar";
 
 /**
@@ -15,7 +13,6 @@ import { Sidebar } from "./Sidebar";
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="shell-page">
-      <PageDither />
       <MayonSky />
       <ClickBurst />
       <div className="shell">
@@ -25,7 +22,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
       <ContactPopover />
-      <Overlays items={searchItems()} />
+      <Overlays />
     </div>
   );
 }

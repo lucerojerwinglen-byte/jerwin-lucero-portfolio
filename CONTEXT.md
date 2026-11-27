@@ -82,12 +82,11 @@ drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8
 cells. Not the banner's clouds (`clouds.ts`), which stay.
 
 **Home content**:
-`src/content/home/home.ts`: section order, badges, stats, recommendations, affiliations,
-coming-soon pages. Outside the content layer on purpose, so it never changes the PDF
+`src/content/home/home.ts`: section order, badges, stats, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
 fingerprint. Every badge and stat cites evidence; checked by `home.test.ts`.
 
 **Slot**:
-A placeholder in one of the reference-layout pages (Consulting, Courses, Webinars, Shop, Gear):
+A placeholder in one of the reference-layout pages (Services, Courses, Gear):
 the real component, dashed, reading "… slot · Coming soon". Shown only while that page's list in
 `src/content/home/pages.ts` is empty.
 
@@ -95,17 +94,9 @@ the real component, dashed, reading "… slot · Coming soon". Shown only while 
 A clearly labelled empty slot (e.g. a recommendation card reading "Recommendation slot")
 standing in for real content that doesn't exist yet. Never carries a person's name.
 
-**Ask palette**:
-The Alt+K (or Ctrl K) search box on the homepage. Searches sections, pages, projects and
-posts by title and keywords (`src/lib/home/search.ts`). Not AI.
-
-**Tour**:
-The first-visit walkthrough on the homepage; remembered in localStorage, replayed from the
-footer's "take the tour again".
-
-**Coming-soon page**:
-`/shop`, `/gear`, `/resources`, `/collabs`, `/consulting`: one route (`src/app/[soon]`),
-listed in `soonPages`. Any other slug is a 404.
+**Collabs**:
+`/collabs`: an open invitation to build or partner together, with a button that opens Contact
+(#26). Not a list of past collaborations.
 
 **Portfolio pages**:
 `/projects`, `/experience`, `/certifications` (ADR 0006): the "see more" pages in the homepage
@@ -151,20 +142,12 @@ employer's logo, links or screenshots.
 The schema.org Person JSON-LD on the homepage, plus `llms.txt` generated from the content files
 (ADR 0007). What search engines and AI tools read about Jerwin. _Avoid_: SEO tags, structured data.
 
-**Ask pill**:
-The floating "Ask" button, bottom-right, that opens the Ask palette (ADR 0007). Not a chat.
-_Avoid_: chat bot, assistant.
-
 **Accessibility panel**:
 The `Aa` button beside the theme switch with Larger text, Reduce motion and Readable font,
 remembered per visitor (ADR 0007). Larger text works through `--text-scale`.
 
 **Method**:
 The "Ask. Prove. Ship." section, "how I work", right after projects (ADR 0007).
-
-**FAQ**:
-The accordion of recruiter questions above the reply form in "say hello". Answers are Jerwin's
-own words, never drafted for him.
 
 **Project sheet**:
 A project's case study at `/projects/<slug>`: a sheet over the page when clicked, a full page

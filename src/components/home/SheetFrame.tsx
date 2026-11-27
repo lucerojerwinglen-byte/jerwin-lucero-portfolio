@@ -15,7 +15,7 @@ export function SheetFrame({ title, children }: { title: string; children: React
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
-    const behind = [...document.querySelectorAll<HTMLElement>(".mobile-bar, .sidebar, .main, .ask-pill")];
+    const behind = [...document.querySelectorAll<HTMLElement>(".mobile-bar, .sidebar, .main")];
     behind.forEach((el) => (el.inert = true));
     panel.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && router.back();

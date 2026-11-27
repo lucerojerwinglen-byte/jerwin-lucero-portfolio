@@ -3,7 +3,7 @@
 /** Most pokes one request may add; the database function enforces the same cap. */
 export const MAX_BATCH = 50;
 
-/** This month as 'YYYY-MM' in Manila time (UTC+8, no daylight saving), matching the SQL. */
+/** This month as 'YYYY-MM' in Manila time (8 hours ahead of UTC, no daylight saving), matching the SQL. */
 export function monthKey(now: Date = new Date()): string {
   const manila = new Date(now.getTime() + 8 * 60 * 60 * 1000);
   return `${manila.getUTCFullYear()}-${String(manila.getUTCMonth() + 1).padStart(2, "0")}`;

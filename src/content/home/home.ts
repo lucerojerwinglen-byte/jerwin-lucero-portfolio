@@ -117,54 +117,6 @@ export const method: MethodStep[] = [
   },
 ];
 
-export interface FaqItem {
-  id: string;
-  q: string;
-  a: string;
-  /** Extra words the Ask palette matches on. */
-  keywords: string;
-}
-
-/** FAQ (ADR 0007). Jerwin's own answers from the grilling session; pinned by faq.test.ts. */
-export const faq: FaqItem[] = [
-  {
-    id: "faq-roles",
-    q: "What roles are you looking for?",
-    a: "Software engineering, QA, data and AI roles. Anywhere I can build and test real apps.",
-    keywords: "jobs hiring position software engineer qa data ai",
-  },
-  {
-    id: "faq-setup",
-    q: "On-site, hybrid or remote?",
-    a: "Hybrid in Metro Manila, or remote with hours that overlap UTC+8.",
-    keywords: "remote hybrid onsite office location manila timezone work setup",
-  },
-  {
-    id: "faq-start",
-    q: "When can you start?",
-    a: "30 days after an offer.",
-    keywords: "notice period availability start date",
-  },
-  {
-    id: "faq-code",
-    q: "Can I see your code?",
-    a: "Barato's code is public on GitHub. Lovewin is private, and I'm happy to walk you through it on a call. CPT Tools runs inside my employer, so I can explain how it works but can't share code, screenshots or links.",
-    keywords: "github source repository private walkthrough",
-  },
-  {
-    id: "faq-freelance",
-    q: "Do you take freelance or side projects?",
-    a: "Yes. Write to me below with what you need.",
-    keywords: "freelance contract side project consulting collab",
-  },
-  {
-    id: "faq-references",
-    q: "Can I talk to your references?",
-    a: "Yes, on request.",
-    keywords: "references recommendations referee vouch",
-  },
-];
-
 export type Recommendation =
   | { kind: "placeholder"; quote: string }
   | { kind: "real"; quote: string; name: string; role: string; source: string };
@@ -253,11 +205,6 @@ export const stackFilterGroups = ["Languages", "Testing & QA", "Web", "Data & cl
 
 /** Organisations Jerwin is a member of. Empty until there is a real one with a public source. */
 export const affiliations: { name: string; role: string; source: string }[] = [];
-
-/** Sidebar pages that exist only as "coming soon" for now. */
-// Shop, Gear, Resources and Consulting became real pages on the reference's layouts (ADR 0008).
-export const soonPages = [{ slug: "collabs", title: "Collabs" }] as const;
-export type SoonSlug = (typeof soonPages)[number]["slug"];
 
 export const sections: Section[] = [
   { id: "blog", title: "blog", more: { label: "All posts", href: "/blog" } },

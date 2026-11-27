@@ -21,22 +21,18 @@ import {
   Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
-  ScrollText,
-  Search,
-  ShoppingBag,
   User,
   Users,
-  Video,
+  type LucideIcon,
 } from "lucide-react";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
 import { credentials } from "@/content/data/credentials";
-import { anthropicCerts, soonPages, toolsIUse } from "@/content/home/home";
+import { anthropicCerts, toolsIUse } from "@/content/home/home";
 import { skills } from "@/content/data/skills";
 import { gear } from "@/content/home/pages";
 import { linkCount } from "@/content/home/links";
 import { usePresence } from "@/components/web/usePresence";
-import { openOverlay } from "@/components/home/events";
 import { DisplayPanel } from "@/components/home/DisplayPanel";
 import { PixelName } from "./PixelName";
 import { Poke } from "./Poke";
@@ -62,13 +58,10 @@ const certCount =
   anthropicCerts.length;
 
 interface Item {
-  href?: string;
+  href: string;
   label: string;
-  Icon: typeof ShoppingBag;
+  Icon: LucideIcon;
   count?: number;
-  /** Opens an overlay instead of navigating. */
-  overlay?: "ask";
-  kbd?: string;
 }
 
 const stackCount =
@@ -78,17 +71,15 @@ const stackCount =
 const GROUPS: { label?: string; items: Item[] }[] = [
   {
     items: [
-      { href: "/consulting", label: "Consulting", Icon: BriefcaseBusiness },
-      { href: "/webinars", label: "Webinars", Icon: Video },
+      { href: "/services", label: "Services", Icon: BriefcaseBusiness },
       { href: "/courses", label: "Courses", Icon: BookOpen },
-      { href: "/shop", label: "Shop", Icon: ShoppingBag },
     ],
   },
   {
     label: "Explore",
     items: [
       { href: "/links", label: "Links", Icon: Link2, count: linkCount },
-      { href: "/blog", label: "Writing", Icon: Newspaper },
+      { href: "/blog", label: "Blog", Icon: Newspaper },
       {
         href: "/gear",
         label: "Gear",
@@ -96,11 +87,7 @@ const GROUPS: { label?: string; items: Item[] }[] = [
         count: gear.length || undefined,
       },
       { href: "/resources", label: "Resources", Icon: FileText },
-      ...soonPages.map((p) => ({
-        href: `/${p.slug}`,
-        label: p.title,
-        Icon: Users,
-      })),
+      { href: "/collabs", label: "Collabs", Icon: Users },
     ],
   },
   {
@@ -121,8 +108,6 @@ const GROUPS: { label?: string; items: Item[] }[] = [
         Icon: Award,
         count: certCount,
       },
-      { href: "/resume", label: "Résumé", Icon: ScrollText },
-      { label: "Ask", Icon: Search, overlay: "ask", kbd: "Alt K" },
     ],
   },
 ];
@@ -160,8 +145,7 @@ export function Sidebar() {
       flushSync(() => setTheme(resolvedTheme === "dark" ? "light" : "dark")),
     );
 
-  const current = (href?: string) =>
-    href &&
+  const current = (href: string) =>
     !href.includes("#") &&
     (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -202,7 +186,6 @@ export function Sidebar() {
       <aside
         className={`sidebar${pathname === "/" ? "" : " sidebar-sub"}${open ? " is-open" : ""}${collapsed ? " is-collapsed" : ""}`}
         id="sidebar"
-        data-tour="nav"
       >
         <div className="sidebar-panel">
           <div className="sidebar-top">
@@ -233,39 +216,21 @@ export function Sidebar() {
                 {group.label && (
                   <span className="nav-label">{group.label}</span>
                 )}
-                {group.items.map(
-                  ({ href, label, Icon, count, overlay, kbd }) =>
-                    overlay ? (
-                      <button
-                        type="button"
-                        className="nav-link"
-                        data-tour="keys"
-                        key={label}
-                        onClick={() => {
-                          close();
-                          openOverlay(overlay);
-                        }}
-                      >
-                        <Icon size={17} aria-hidden="true" />
-                        {label}
-                        {kbd && <span className="nav-kbd">{kbd}</span>}
-                      </button>
-                    ) : (
-                      <Link
-                        className="nav-link"
-                        href={href!}
-                        key={label}
-                        onClick={close}
-                        aria-current={current(href) ? "page" : undefined}
-                      >
-                        <Icon size={17} aria-hidden="true" />
-                        {label}
-                        {count !== undefined && (
-                          <span className="nav-count">{count}</span>
-                        )}
-                      </Link>
-                    ),
-                )}
+                {group.items.map(({ href, label, Icon, count }) => (
+                  <Link
+                    className="nav-link"
+                    href={href}
+                    key={label}
+                    onClick={close}
+                    aria-current={current(href) ? "page" : undefined}
+                  >
+                    <Icon size={17} aria-hidden="true" />
+                    {label}
+                    {count !== undefined && (
+                      <span className="nav-count">{count}</span>
+                    )}
+                  </Link>
+                ))}
               </div>
             ))}
           </nav>
@@ -274,7 +239,6 @@ export function Sidebar() {
 
           <div className="sidebar-foot">
             <div className="sidebar-foot-text">
-              <span>GMT+8</span>
               {viewers !== null && viewers > 0 && (
                 <span className="sidebar-foot-place">{viewers} reading</span>
               )}

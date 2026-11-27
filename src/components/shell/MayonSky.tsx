@@ -8,7 +8,7 @@ import { reducedMotion } from "@/lib/shell/dither";
 const FRAME_MS = 70;
 
 /**
- * Mayon over a sea of clouds, behind every page (ticket 27). One canvas pixel per CELL px,
+ * Mayon over a sea of clouds, behind every page (ADR 0009). One canvas pixel per CELL px,
  * upscaled without smoothing. A soft fade behind the reading column keeps text readable.
  *
  * Stands still (one frame) under Reduce motion, from the system or the site's own setting;

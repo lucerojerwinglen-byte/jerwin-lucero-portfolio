@@ -23,12 +23,12 @@ test("Larger text is 1.15×, set on <html>, and 1× by default", () => {
 test("Reduce motion does what the OS setting does: no animations, transitions or hover moves", () => {
   assert.match(
     home,
-    /:root\[data-motion="reduce"\] :is\(\.shell-page \*, \.overlay, \.panel, \.tour, \.tour-ring\)\s*\{[^}]*animation: none !important;[^}]*transition: none !important;[^}]*translate: none !important;[^}]*rotate: none !important;[^}]*scale: none !important;/,
+    /:root\[data-motion="reduce"\] :is\(\.shell-page \*, \.overlay, \.panel\)\s*\{[^}]*animation: none !important;[^}]*transition: none !important;[^}]*translate: none !important;[^}]*rotate: none !important;[^}]*scale: none !important;/,
   );
   // The canvas pieces animate from JS, so CSS can't stop them: they're hidden instead.
   assert.match(
     home,
-    /:root\[data-motion="reduce"\] :is\(\.dither-cover, \.click-burst, \.poke-float\)\s*\{\s*display: none;/,
+    /:root\[data-motion="reduce"\] :is\(\.click-burst, \.poke-float\)\s*\{\s*display: none;/,
   );
 });
 

@@ -96,7 +96,6 @@ test("/resume does not render the shell, so its paper and PDF are untouched (ADR
 test("every motion piece stands down under prefers-reduced-motion", () => {
   for (const f of [
     "src/components/shell/MayonSky.tsx",
-    "src/components/shell/PageDither.tsx",
     "src/components/shell/PixelName.tsx",
     "src/components/shell/FeatureSky.tsx",
   ]) {
@@ -105,7 +104,7 @@ test("every motion piece stands down under prefers-reduced-motion", () => {
   assert.match(read("src/lib/shell/theme.ts"), /prefers-reduced-motion: reduce/);
   const css = read("src/styles/shell.css");
   const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-  for (const sel of [".dither-cover", ".click-burst", ".poke-float", ".collapse"]) assert.ok(reduced.includes(sel), sel);
+  for (const sel of [".click-burst", ".poke-float", ".collapse"]) assert.ok(reduced.includes(sel), sel);
 });
 
 test("the click burst only fires for a real mouse's primary button", () => {
@@ -204,18 +203,18 @@ test("banner and highlight-row copy comes from the content files, not new wordin
 
 test("every content list starts empty: nothing on these pages is invented", async () => {
   const pages = await import("@/content/home/pages");
-  for (const k of ["services", "courses", "reviews", "webinars", "products", "gear"] as const) {
+  for (const k of ["services", "courses", "reviews", "gear"] as const) {
     assert.deepEqual(pages[k], [], `${k} must stay empty until Jerwin supplies real items`);
   }
 });
 
 test("slots are labelled as slots and only render while their list is empty", () => {
   const src = read("src/components/shell/Pages2.tsx");
-  for (const label of ["Service slot", "Course slot", "Review slot", "Webinar slot", "Item slot", "Gear slot"]) {
+  for (const label of ["Service slot", "Course slot", "Review slot", "Gear slot"]) {
     assert.ok(src.includes(label), label);
   }
-  // Each of the six lists renders its real items when it has any, and slots only otherwise.
-  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 6);
+  // Each of the four lists renders its real items when it has any, and slots only otherwise.
+  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 4);
 });
 
 test("the inquiry form posts to /api/contact without tripping its honeypot, and fits its limit", () => {

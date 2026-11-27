@@ -10,14 +10,8 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 test("focus rings survive `all: unset`: shell.css has an !important focus-visible rule for the shell and overlays", () => {
   assert.match(
     read("src/styles/shell.css"),
-    /\.shell-page :focus-visible,\s*\.overlay :focus-visible,\s*\.tour :focus-visible\s*\{[^}]*outline:[^;]*!important/,
+    /\.shell-page :focus-visible,\s*\.overlay :focus-visible\s*\{[^}]*outline:[^;]*!important/,
   );
-});
-
-test("coming-soon pages render the overlays, so the sidebar's Ask / Typing buttons work there", () => {
-  // Every page outside /resume is wrapped in <Shell>, and the shell is what renders the overlays.
-  assert.match(read("src/app/[soon]/page.tsx"), /<Shell>/);
-  assert.match(read("src/components/shell/Shell.tsx"), /<Overlays\b/);
 });
 
 test("no component touches the global localStorage directly (it throws when storage is blocked)", () => {
@@ -31,8 +25,6 @@ test("no component touches the global localStorage directly (it throws when stor
   }
 });
 
-test("the tour doesn't steal focus, and Ask scrolling respects reduced motion", () => {
-  const src = read("src/components/home/Overlays.tsx");
-  assert.doesNotMatch(src, /autoFocus onClick/, "tour button still autofocuses");
-  assert.doesNotMatch(src, /behavior: "smooth"/, "smooth scroll ignores prefers-reduced-motion");
+test("typing-test overlay scrolling respects reduced motion", () => {
+  assert.doesNotMatch(read("src/components/home/Overlays.tsx"), /behavior: "smooth"/, "smooth scroll ignores prefers-reduced-motion");
 });

@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { projects } from "@/content/data/projects";
 import { caseStudies } from "@/content/home/case-studies";
 import { projectSheet, projectSheetSlugs } from "./sheets";
-import { searchItems } from "./search-items";
 
 // Ticket #18 (ADR 0007): Project sheets at /projects/<slug>.
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
@@ -35,12 +34,6 @@ test("unknown slugs 404, and the sheet is wired as an intercepting route", () =>
   assert.ok(existsSync(join(process.cwd(), "src/app/@sheet/default.tsx")), "slot default");
   assert.ok(existsSync(join(process.cwd(), "src/app/@sheet/[...catchAll]/page.tsx")), "slot clears on other routes");
   assert.match(read("src/app/layout.tsx"), /\{sheet\}/);
-});
-
-test("the Ask palette sends project results to their sheets", () => {
-  for (const p of projects) {
-    assert.ok(searchItems().some((i) => i.kind === "project" && i.href === `/projects/${p.slug}`), p.slug);
-  }
 });
 
 test("every project row links to its case study", () => {

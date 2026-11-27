@@ -11,7 +11,7 @@ const jobTitle = "Software Engineer";
 const employer = "Sagility";
 const dayJob = "Workday Transactions Analyst";
 const description =
-  "Software engineer in Metro Manila (UTC+8) who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.";
+  "Software engineer in Metro Manila who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.";
 
 type CredentialLd = {
   "@type": "EducationalOccupationalCredential";

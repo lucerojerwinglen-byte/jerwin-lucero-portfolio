@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Lock, Mail, Sparkles } from "lucide-react";
 import { ReplyForm } from "@/components/web/ReplyForm";
-import { CopyEmail, TourAgain } from "@/components/home/Buttons";
+import { CopyEmail } from "@/components/home/Buttons";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
@@ -57,7 +57,6 @@ export function Identity() {
             target="_blank"
             rel="noreferrer"
             className="btn btn-light"
-            data-tour="resume"
             title="Résumé PDF"
           >
             <FileText size={17} aria-hidden="true" />
@@ -87,7 +86,7 @@ const live = projects.filter((p) => p.liveUrl);
 export function Metrics() {
   return (
     <>
-      <div className="metrics" data-tour="facts">
+      <div className="metrics">
         {stats.map((s) =>
           s.label === "live apps" ? (
             <button type="button" popoverTarget="reach" className="metric stack-v gap-4" key={s.label}>
@@ -286,7 +285,7 @@ export function Work() {
   const selected = projects.filter((p) => p.section === "selected");
   const rest = projects.filter((p) => p.section !== "selected");
   return (
-    <section id="projects" className="stack-v gap-56" data-tour="projects">
+    <section id="projects" className="stack-v gap-56">
       <div className="stack-v gap-16">
         <Head title="Selected work" count={pad(selected.length)} href="/projects" />
         <MoreRows show={3}>{selected.map((p) => <ProjectRow p={p} key={p.slug} highlight />)}</MoreRows>
@@ -361,7 +360,7 @@ export function Certifications() {
   );
 }
 
-/* ---------------------------------------------------------------- writing */
+/* ------------------------------------------------------------------- blog */
 
 /** "Oct 12, 2026", the reference's date style. */
 const postDate = (d: string) =>
@@ -382,12 +381,12 @@ export function PostRow({ p }: { p: PostMeta }) {
   );
 }
 
-export function Writing() {
+export function Blog() {
   const posts = getAllPosts();
   if (posts.length === 0) return null;
   return (
     <section className="stack-v gap-16" id="blog">
-      <Head title="Writing" count={pad(posts.length)} href="/blog" />
+      <Head title="Blog" count={pad(posts.length)} href="/blog" />
       <div className="stack-v">
         {posts.map((p) => (
           <PostRow p={p} key={p.slug} />
@@ -443,7 +442,7 @@ export function SayHello() {
         Say hello
       </h2>
       <p className="lead">
-        {"Building something, hiring, or just want to talk shop? I usually reply within a day (UTC+8). References available on request."}
+        {"Building something, hiring, or just want to talk shop? I usually reply within a day. References available on request."}
       </p>
       <div className="chips" style={{ alignItems: "center" }}>
         <span className="post-meta" style={{ fontSize: "calc(13px * var(--text-scale))", color: "var(--ink-2)" }}>
@@ -475,7 +474,6 @@ export function Footer() {
         <a href={site.resumePdfPath} target="_blank" rel="noreferrer">
           PDF
         </a>
-        <TourAgain />
       </nav>
     </footer>
   );

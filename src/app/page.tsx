@@ -1,6 +1,5 @@
 import { personJsonLd } from "@/lib/home/profile";
 import { Shell } from "@/components/shell/Shell";
-import { Faq } from "@/components/shell/Faq";
 import {
   Certifications,
   Experience,
@@ -13,7 +12,7 @@ import {
   SayHello,
   Stack,
   Work,
-  Writing,
+  Blog,
 } from "@/components/shell/Sections";
 
 // The homepage is a short front page (ADR 0008): who, proof, the one thing to look
@@ -40,9 +39,8 @@ export default function Home() {
       <Method />
       <Stack />
       <Certifications />
-      <Writing />
+      <Blog />
       <GitHubGraph />
-      <Faq />
       <SayHello />
       <Footer />
     </Shell>

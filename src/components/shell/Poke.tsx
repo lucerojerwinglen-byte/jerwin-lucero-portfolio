@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { safeLocalStorage } from "@/lib/home/tour";
+import { safeLocalStorage } from "@/lib/home/storage";
 import { MAX_BATCH } from "@/lib/shell/poke";
 
 const KEY = "pokes";

@@ -59,7 +59,7 @@ export function Inquiry() {
               Tell me what you need
             </h2>
             <p className="inquiry-intro">
-              Building something, hiring, or just want to talk shop? I usually reply within a day (UTC+8).
+              Building something, hiring, or just want to talk shop? I usually reply within a day.
             </p>
           </div>
           <MessageSquareText size={22} aria-hidden="true" />

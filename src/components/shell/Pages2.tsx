@@ -1,16 +1,14 @@
 // Pieces for the pages built on the reference's layouts (ADR 0008): placeholder-aware
-// cards for services, courses, reviews, webinars, products and gear. Data: content/home/pages.ts.
+// cards for services, courses, reviews and gear. Data: content/home/pages.ts.
 // While a list is empty, its slots show: the real component, dashed, reading "… slot".
-import { ArrowUpRight, ChevronRight, HardDrive, Lock, Star } from "lucide-react";
+import { ChevronRight, HardDrive, Lock, Star } from "lucide-react";
 import {
   SLOT_ART,
   SLOTS,
   type Course,
   type GearItem,
-  type Product,
   type Review,
   type Service,
-  type Webinar,
 } from "@/content/home/pages";
 import { ServiceArt } from "./ServiceArt";
 import { GearImage } from "./GearImage";
@@ -120,65 +118,6 @@ export function Reviews({ items }: { items: Review[] }) {
               </div>
             ))}
       </div>
-    </div>
-  );
-}
-
-export function Webinars({ items }: { items: Webinar[] }) {
-  return (
-    <div className="stack-v">
-      {items.length
-        ? items.map((w) => (
-            <div className="row" key={w.title + w.date}>
-              <span className="row-body">
-                <span className="row-title">{w.title}</span>
-                <span className="row-sub">{w.sub}</span>
-              </span>
-              <span className="row-tag">{w.date}</span>
-            </div>
-          ))
-        : slots(SLOTS.webinars).map((i) => (
-            <div className="row slot-row" key={i}>
-              <span className="row-body">
-                <span className="row-title">Webinar slot</span>
-                <span className="row-sub">Coming soon.</span>
-              </span>
-              <span className="row-tag">–</span>
-            </div>
-          ))}
-    </div>
-  );
-}
-
-export function Products({ items }: { items: Product[] }) {
-  return (
-    <div className="card-grid">
-      {items.length
-        ? items.map((p) => (
-            <a className="card product" href={p.href} key={p.title}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- fixed 4:5 cover */}
-              <img className="product-cover" src={p.cover} alt="" />
-              <span className="card-title">{p.title}</span>
-              <span className="card-body">{p.body}</span>
-              <span className="product-foot">
-                <span className="product-price">{p.price}</span>
-                <span className="row-tag">{p.tag}</span>
-              </span>
-            </a>
-          ))
-        : slots(SLOTS.products).map((i) => (
-            <div className="card product slot" key={i}>
-              <span className="product-cover" aria-hidden="true" />
-              <span className="card-title">Item slot</span>
-              <span className="card-body">Coming soon.</span>
-              <span className="product-foot">
-                <span className="product-price">–</span>
-                <span className="row-tag">
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </span>
-              </span>
-            </div>
-          ))}
     </div>
   );
 }
