@@ -14,3 +14,15 @@ test("used-in.ts is gone: nothing imports it since the homepage Stack lost its '
   assert.ok(!exists("src/lib/home/used-in.ts"), "src/lib/home/used-in.ts still exists");
   assert.doesNotMatch(read("src/content/data/skills.ts"), /powers the homepage Stack/, "skills.ts comment still claims the homepage uses usedIn");
 });
+
+/* ------------------------------------------------------------ old links */
+
+test("/consulting (renamed in round 1) redirects to /services; /shop stays deleted", async () => {
+  const { default: config } = await import("../../../next.config");
+  const rules = (await config.redirects?.()) ?? [];
+  const consulting = rules.find((r) => r.source === "/consulting");
+  assert.ok(consulting, "no redirect for /consulting");
+  assert.equal(consulting.destination, "/services");
+  assert.equal(consulting.permanent, true, "a renamed page is a permanent (308) move");
+  assert.ok(!rules.some((r) => r.source === "/shop"), "/shop was deleted, not moved: it must not redirect");
+});

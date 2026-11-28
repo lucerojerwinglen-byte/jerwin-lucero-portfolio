@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
       destination: site.resumePdfPath,
       permanent: false,
     },
+    // Consulting was renamed Services in round 1 (ADR 0010): a permanent (308) move, so old links
+    // and search results land on the new page. /shop was deleted outright and stays a 404.
+    {
+      source: "/consulting",
+      destination: "/services",
+      permanent: true,
+    },
   ],
 };
 
