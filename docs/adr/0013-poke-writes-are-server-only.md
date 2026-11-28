@@ -23,7 +23,9 @@ button swallowed failed saves: the screen kept counting pokes that never arrived
   No secret salt: only the site owner can read the table, and a fresh key per hour means rows
   cannot be linked across hours without guessing the IP.
 - **The button tells the truth** (`shownAfterBatch`): on success or limit it shows the server's
-  total; on failure the lost batch comes off the screen and a warning goes to the console.
+  total; on failure the lost batch comes off the screen and a warning goes to the console; on a
+  503 (writes unavailable, e.g. the secret key is missing) it switches to counting this browser's
+  pokes, keeping the batch.
 
 ## Consequences
 

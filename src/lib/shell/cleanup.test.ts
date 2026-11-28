@@ -74,10 +74,12 @@ test("blog posts open inside the shared shell (Jerwin's pick A), not on the old 
   const page = read("src/app/(shell)/blog/[slug]/page.tsx");
   assert.match(page, /<PageShell[^>]*back=\{\{ href: "\/blog", label: "Blog" \}\}/, "Back should go to Blog");
   assert.match(page, /generateMetadata/, "posts lost their title and description for search and shares");
-  assert.match(page, /className="post-body"/);
+  assert.match(page, /className="post-prose"/, "post text needs its own class: .post-body belongs to the blog list rows");
   assert.doesNotMatch(page, /className="sheet|article-wrap|<style>/, "no paper sheet classes and no inline styles");
   const css = read("src/styles/shell.css");
-  assert.match(css, /\.post-body \{/, "post text styles belong in shell.css");
+  assert.match(css, /\.post-prose \{/, "post text styles belong in shell.css");
+  // Review finding: reusing .post-body pulled every blog list row up 48px.
+  assert.equal((css.match(/^\s*\.post-body \{/gm) ?? []).length, 1, "only the blog list row may define .post-body");
   assert.doesNotMatch(read("src/app/(shell)/layout.tsx"), /except blog posts/, "the layout comment still says posts are outside");
 });
 
@@ -100,8 +102,17 @@ test("the link preview is Mayon at night (Jerwin's pick A): a fixed 1200x630 PNG
 
 /* ------------------------------------------------------------ unused CSS */
 
+/** Matches `c` as a whole class-like word: no letter, digit, _ or - on either side. */
+const wordRe = (c: string) => new RegExp(String.raw`(^|[^\w-])${c}($|[^\w-])`);
+
+test("wordRe needs a whole word: 'card' is not in 'postcards' (review finding)", () => {
+  assert.ok(!wordRe("card").test("postcards"));
+  assert.ok(!wordRe("card").test("card-x"));
+  assert.ok(wordRe("card").test('className="card big"'));
+});
+
 /** Every class a stylesheet's selectors name (values, url()s and comments are skipped). */
-export function selectorClasses(css: string): string[] {
+function selectorClasses(css: string): string[] {
   const bare = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/url\([^)]*\)/g, "").replace(/"[^"]*"|'[^']*'/g, '""');
   const names = new Set<string>();
   for (const m of bare.matchAll(/(?<=^|[{};])\s*([^{};@\s][^{};]*)\{/g))
@@ -127,7 +138,14 @@ test("every class in the stylesheets is used somewhere in the code (no dead CSS)
   })("src").join("\n");
   for (const file of ["src/styles/shell.css", "src/styles/document.css"]) {
     if (!exists(file)) continue;
-    const dead = selectorClasses(read(file)).filter((c) => !new RegExp(`(^|[^\w-])${c}($|[^\w-])`).test(code));
+    const dead = selectorClasses(read(file)).filter((c) => !wordRe(c).test(code));
     assert.deepEqual(dead, [], `${file} styles classes nothing uses`);
   }
+});
+
+test("Poke without a working server (503) drops to counting locally and keeps the batch (review finding, ADR 0013)", async () => {
+  const { shownAfterBatch } = await import("@/lib/shell/poke");
+  // 7 pokes saved in this browser before; 10 sent, 2 clicked meanwhile → the visitor's own 19.
+  assert.equal(shownAfterBatch({ shown: 112, sent: 10, pending: 2, result: { kind: "unavailable", local: 7 } }), 19);
+  assert.match(read("src/components/shell/Poke.tsx"), /r\.status === 503/, "a 503 must switch the button to local mode");
 });

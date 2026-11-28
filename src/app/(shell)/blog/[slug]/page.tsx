@@ -29,7 +29,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       meta={[formatPostDate(post.date), ...post.tags].join(" · ")}
       back={{ href: "/blog", label: "Blog" }}
     >
-      <article className="post-body">
+      <article className="post-prose">
         <MDXRemote source={post.content} />
       </article>
     </PageShell>

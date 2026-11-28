@@ -37,6 +37,8 @@ export function Poke() {
       .then(async (r): Promise<BatchResult> => {
         if (r.ok) return { kind: "ok", count: (await r.json()).count };
         if (r.status === 429) return { kind: "limited", count: (await r.json()).count };
+        // 503: the counter can't take writes (ADR 0013), so fall back to counting in this browser.
+        if (r.status === 503) return { kind: "unavailable", local: Number(safeLocalStorage()?.getItem(KEY)) || 0 };
         throw new Error(`HTTP ${r.status}`);
       })
       .catch((e): BatchResult => {
@@ -44,7 +46,23 @@ export function Poke() {
         return { kind: "failed" };
       })
       // The server's total (or our count minus the lost batch), plus anything clicked meanwhile.
-      .then((result) => setCount((shown) => shownAfterBatch({ shown: shown ?? 0, sent: n, pending: pending.current, result })));
+      .then((result) => {
+        const next = shownAfterBatch({ shown: 0, sent: n, pending: pending.current, result }); // shown only matters for "failed"
+        if (result.kind === "unavailable") {
+          console.warn("[poke] the counter can't save right now; counting this browser's pokes instead");
+          modeRef.current = "local";
+          setMode("local");
+          pending.current = 0;
+          try {
+            safeLocalStorage()?.setItem(KEY, String(next));
+          } catch {
+            /* storage full or blocked: the count just doesn't persist */
+          }
+          setCount(next);
+        } else {
+          setCount((shown) => shownAfterBatch({ shown: shown ?? 0, sent: n, pending: pending.current, result }));
+        }
+      });
   }
 
   useEffect(() => {
