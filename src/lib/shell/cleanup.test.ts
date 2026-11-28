@@ -80,3 +80,20 @@ test("blog posts open inside the shared shell (Jerwin's pick A), not on the old 
   assert.match(css, /\.post-body \{/, "post text styles belong in shell.css");
   assert.doesNotMatch(read("src/app/(shell)/layout.tsx"), /except blog posts/, "the layout comment still says posts are outside");
 });
+
+/* ------------------------------------------------------------ link-preview image */
+
+test("the link preview is Mayon at night (Jerwin's pick A): a fixed 1200x630 PNG, not the résumé sheet", async () => {
+  const png = readFileSync(join(root, "src/app/opengraph-image.png"));
+  assert.equal(png.subarray(1, 4).toString(), "PNG");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], "link previews are 1200x630");
+  assert.ok(png.length < 1_000_000, `keep it light for chat apps (${png.length} bytes)`);
+  const { site } = await import("@/content/data/site");
+  const alt = read("src/app/opengraph-image.alt.txt");
+  assert.ok(alt.includes(site.name), "alt text should name him");
+  assert.doesNotMatch(alt, /résumé/i);
+  assert.ok(!exists("src/app/opengraph-image.tsx"), "the résumé-sheet image code is still there");
+  assert.ok(!exists("src/components/og"), "RoleLine only served the old image");
+  // Wording comes from site.ts, so a new role means: edit site.ts, rerun the script.
+  assert.match(read("scripts/og-image.ts"), /import \{ site \} from/);
+});
