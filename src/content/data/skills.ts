@@ -1,8 +1,8 @@
 import type { SkillGroup } from "@/types/content";
 
-// `usedIn` powers the homepage Stack's "used in" links: entry ids are project slugs or
-// experience ids. Only list a place that genuinely shows the skill; a skill with no entry
-// simply has no link. Checked by src/lib/home/resume-retired.test.ts.
+// `usedIn` lists where each skill genuinely shows: entry ids are project slugs or experience
+// ids. No page reads it right now (the homepage Stack dropped its "used in" links in round 2);
+// it is kept, accurate, for a future link. A skill with no entry simply has none.
 export const skills: SkillGroup[] = [
   {
     category: "Languages",
