@@ -30,7 +30,7 @@ test("the shell lives in one shared layout, so a page change keeps the sidebar a
   for (const p of ["about", "projects", "experience", "certifications", "stack", "services", "collabs", "links", "gear", "resources"])
     assert.ok(exists(`src/app/(shell)/${p}/page.tsx`), `${p} is outside the shared layout`);
   assert.ok(exists("src/app/(shell)/blog/page.tsx"), "the blog list is outside the shared layout");
-  assert.ok(exists("src/app/blog/[slug]/page.tsx"), "blog posts keep their own look, outside the shell");
+  assert.ok(exists("src/app/(shell)/blog/[slug]/page.tsx"), "blog posts are inside the shared layout too (cleanup: Jerwin picked A)");
 });
 
 test("exactly like Mar Wie Ang: one pixel dissolve on the first load, content rising in on every page", () => {

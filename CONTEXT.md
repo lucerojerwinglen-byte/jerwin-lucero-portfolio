@@ -30,7 +30,7 @@ The portfolio page at `/`: the shell plus a short front page (identity with the 
 banner, teasers). Not printed.
 
 **Shell**:
-The frame of every page except blog posts (ADR 0008): floating sidebar card, one 640px column,
+The frame of every page, blog posts included (ADR 0008; posts joined in the cleanup): floating sidebar card, one 640px column,
 background art, Contact popover, overlays. `src/components/shell/`, `src/styles/shell.css`.
 Rendered once by `src/app/(shell)/layout.tsx` (ADR 0012), so a page change swaps only the column.
 

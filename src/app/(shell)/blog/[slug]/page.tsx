@@ -1,9 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
-import { ArrowLeft } from "lucide-react";
 import { formatPostDate, getAllPosts, getPostBySlug } from "@/lib/blog";
+import { PageShell } from "@/components/shell/Pages";
+
+// A blog post, inside the shared shell like every other page (cleanup: Jerwin picked "inside the
+// site frame" over the old paper sheet). Back goes to the blog list, not home.
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -22,18 +24,14 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   if (!post) notFound();
 
   return (
-    <main className="article-wrap">
-      <article className="sheet article">
-        <Link className="back" href="/">
-          <ArrowLeft className="ico" aria-hidden="true" />
-          Back home
-        </Link>
-        <p className="date">{formatPostDate(post.date)}</p>
-        <h1>{post.title}</h1>
-        <div className="prose max-w-none">
-          <MDXRemote source={post.content} />
-        </div>
+    <PageShell
+      title={post.title}
+      meta={[formatPostDate(post.date), ...post.tags].join(" · ")}
+      back={{ href: "/blog", label: "Blog" }}
+    >
+      <article className="post-body">
+        <MDXRemote source={post.content} />
       </article>
-    </main>
+    </PageShell>
   );
 }

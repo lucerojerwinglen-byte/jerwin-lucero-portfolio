@@ -65,3 +65,18 @@ test("Poke writes go through the server's secret key, and failures are reported,
   assert.doesNotMatch(button, /\.catch\(\(\) => \{\}\)/, "a failed save is still swallowed");
   assert.match(button, /shownAfterBatch\(/);
 });
+
+/* ------------------------------------------------------------ blog posts in the shell */
+
+test("blog posts open inside the shared shell (Jerwin's pick A), not on the old paper sheet", () => {
+  assert.ok(exists("src/app/(shell)/blog/[slug]/page.tsx"), "the post page is outside the shared layout");
+  assert.ok(!exists("src/app/blog"), "the old outside-the-shell blog route is still there");
+  const page = read("src/app/(shell)/blog/[slug]/page.tsx");
+  assert.match(page, /<PageShell[^>]*back=\{\{ href: "\/blog", label: "Blog" \}\}/, "Back should go to Blog");
+  assert.match(page, /generateMetadata/, "posts lost their title and description for search and shares");
+  assert.match(page, /className="post-body"/);
+  assert.doesNotMatch(page, /className="sheet|article-wrap|<style>/, "no paper sheet classes and no inline styles");
+  const css = read("src/styles/shell.css");
+  assert.match(css, /\.post-body \{/, "post text styles belong in shell.css");
+  assert.doesNotMatch(read("src/app/(shell)/layout.tsx"), /except blog posts/, "the layout comment still says posts are outside");
+});

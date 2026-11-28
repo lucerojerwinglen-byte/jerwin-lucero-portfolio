@@ -17,11 +17,14 @@ import { Logo } from "@/components/home/Logo";
 export function PageShell({
   title,
   lede,
+  meta,
   back = { href: "/", label: "Home" },
   children,
 }: {
   title: string;
   lede?: string;
+  /** A small muted line under the title, e.g. a post's date and tags. */
+  meta?: string;
   back?: { href: string; label: string };
   children: React.ReactNode;
 }) {
@@ -33,6 +36,7 @@ export function PageShell({
           {back.label}
         </Link>
         <h1 className="page-title">{title}</h1>
+        {meta && <p className="page-meta">{meta}</p>}
         {lede && <p className="lead">{lede}</p>}
       </div>
       {children}
