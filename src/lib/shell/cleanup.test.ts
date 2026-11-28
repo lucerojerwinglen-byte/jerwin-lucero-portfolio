@@ -26,3 +26,42 @@ test("/consulting (renamed in round 1) redirects to /services; /shop stays delet
   assert.equal(consulting.permanent, true, "a renamed page is a permanent (308) move");
   assert.ok(!rules.some((r) => r.source === "/shop"), "/shop was deleted, not moved: it must not redirect");
 });
+
+/* ------------------------------------------------------------ Poke limit (ADR 0013) */
+
+test("the visitor id is a 64-character hash of IP + Manila hour, never the IP itself", async () => {
+  const { visitorId, clientIp } = await import("@/lib/shell/poke-visitor");
+  const at = new Date("2026-11-28T03:15:00Z"); // 11:15 in Manila
+  const id = visitorId("203.0.113.7", at);
+  assert.match(id, /^[0-9a-f]{64}$/);
+  assert.ok(!id.includes("203"), "the id leaks the IP");
+  assert.equal(visitorId("203.0.113.7", new Date("2026-11-28T03:59:00Z")), id, "same visitor, same hour → same id");
+  assert.notEqual(visitorId("203.0.113.7", new Date("2026-11-28T04:00:00Z")), id, "a new hour gets a new id");
+  assert.notEqual(visitorId("203.0.113.8", at), id, "another visitor gets another id");
+
+  assert.equal(clientIp(new Headers({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" })), "203.0.113.7");
+  assert.equal(clientIp(new Headers({ "x-real-ip": "198.51.100.2" })), "198.51.100.2");
+  assert.equal(clientIp(new Headers()), "unknown", "no IP header: everyone unknown shares one bucket");
+});
+
+test("after a batch, the button shows the truth: the server's total, or its own count minus a lost batch", async () => {
+  const { shownAfterBatch } = await import("@/lib/shell/poke");
+  // On screen 110: 100 from the server, 10 just sent; 2 more clicked while the batch was in flight.
+  assert.equal(shownAfterBatch({ shown: 112, sent: 10, pending: 2, result: { kind: "ok", count: 110 } }), 112);
+  assert.equal(shownAfterBatch({ shown: 112, sent: 10, pending: 2, result: { kind: "limited", count: 103 } }), 105, "limited: only the server's total counts");
+  assert.equal(shownAfterBatch({ shown: 112, sent: 10, pending: 2, result: { kind: "failed" } }), 102, "failed: the lost batch comes off the screen");
+});
+
+test("Poke writes go through the server's secret key, and failures are reported, not swallowed", () => {
+  const route = read("src/app/api/poke/route.ts");
+  assert.match(route, /supabaseServer/, "POST must use the server-only (secret key) client");
+  assert.match(route, /add_pokes", \{ n, visitor/);
+  assert.match(route, /status: 429/);
+  const server = read("src/lib/supabase-server.ts");
+  assert.match(server, /process\.env\.SUPABASE_SECRET_KEY/);
+  assert.doesNotMatch(server, /NEXT_PUBLIC_SUPABASE_SECRET/, "the secret key must never be NEXT_PUBLIC_");
+  assert.match(read(".env.example"), /^SUPABASE_SECRET_KEY=/m);
+  const button = read("src/components/shell/Poke.tsx");
+  assert.doesNotMatch(button, /\.catch\(\(\) => \{\}\)/, "a failed save is still swallowed");
+  assert.match(button, /shownAfterBatch\(/);
+});

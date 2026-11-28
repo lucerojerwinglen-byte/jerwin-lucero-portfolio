@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { safeLocalStorage } from "@/lib/home/storage";
-import { MAX_BATCH } from "@/lib/shell/poke";
+import { MAX_BATCH, shownAfterBatch, type BatchResult } from "@/lib/shell/poke";
 
 const KEY = "pokes";
 /** What floats up out of the button: text, or a picture when it starts with "/". */
@@ -34,10 +34,17 @@ export function Poke() {
     if (!n || modeRef.current !== "global") return;
     pending.current = 0;
     fetch("/api/poke", { method: "POST", body: String(n), keepalive: true })
-      .then((r) => (r.ok ? r.json() : null))
-      // The server's total, plus anything clicked while this batch was in flight.
-      .then((d: { count: number } | null) => d && setCount(d.count + pending.current))
-      .catch(() => {});
+      .then(async (r): Promise<BatchResult> => {
+        if (r.ok) return { kind: "ok", count: (await r.json()).count };
+        if (r.status === 429) return { kind: "limited", count: (await r.json()).count };
+        throw new Error(`HTTP ${r.status}`);
+      })
+      .catch((e): BatchResult => {
+        console.warn(`[poke] ${n} pokes were not saved:`, e instanceof Error ? e.message : e);
+        return { kind: "failed" };
+      })
+      // The server's total (or our count minus the lost batch), plus anything clicked meanwhile.
+      .then((result) => setCount((shown) => shownAfterBatch({ shown: shown ?? 0, sent: n, pending: pending.current, result })));
   }
 
   useEffect(() => {

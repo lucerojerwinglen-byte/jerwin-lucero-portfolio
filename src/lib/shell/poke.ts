@@ -15,3 +15,13 @@ export function parseBatch(body: string): number | null {
   const n = Number(body.trim());
   return n >= 1 && n <= MAX_BATCH ? n : null;
 }
+
+/** What the server said about a batch: added (`ok`), cut short by the hourly limit, or lost. */
+export type BatchResult = { kind: "ok" | "limited"; count: number } | { kind: "failed" };
+
+/** The number to show once a batch of `sent` pokes settles, with `pending` clicked meanwhile.
+ *  ok / limited: the server's total (which leaves out any refused pokes) plus `pending`.
+ *  failed: the screen had already counted the batch, so it comes back off. */
+export function shownAfterBatch(a: { shown: number; sent: number; pending: number; result: BatchResult }): number {
+  return a.result.kind === "failed" ? a.shown - a.sent : a.result.count + a.pending;
+}
