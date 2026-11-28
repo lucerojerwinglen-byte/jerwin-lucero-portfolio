@@ -1,8 +1,7 @@
 @import "tailwindcss";
-/* The whole visual system lives in the document stylesheet (ADR 0004).
-   Tailwind stays for its reset, utilities like sr-only, and blog prose. */
+/* document.css holds the base tokens; shell.css is the site's look (ADR 0008).
+   Tailwind stays for its reset and utilities like sr-only. */
 @import "../styles/document.css";
 @import "../styles/shell.css";
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));

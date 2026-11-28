@@ -362,13 +362,6 @@ html:not(.dark) .mayon-veil::after {
   gap: 2px;
   display: flex;
 }
-.nav-label {
-  color: var(--subtle);
-  letter-spacing: 0.01em;
-  padding: 0 12px 6px;
-  font-size: calc(12px * var(--text-scale));
-  font-weight: 500;
-}
 /* "More" (ADR 0012): the rest of the pages, folded. Grid rows animate 0fr to 1fr, so the
    list opens to its natural height with no measuring. */
 .nav-more {
@@ -445,23 +438,6 @@ html:not(.dark) .mayon-veil::after {
   background: 0 0;
   border: 0;
   width: 100%;
-}
-.nav-badge {
-  height: 22px;
-  color: var(--live);
-  background: var(--green-bg);
-  border-radius: 999px;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  padding: 0 8px;
-  font-size: calc(11px * var(--text-scale));
-  font-weight: 600;
-  display: inline-flex;
-}
-.nav-badge .dot {
-  width: 6px;
-  height: 6px;
 }
 .nav-count {
   color: var(--subtle);
@@ -702,12 +678,6 @@ html:not(.dark) .mayon-veil::after {
 .post-body code {
   font: 0.9em var(--font-geist-mono), ui-monospace, monospace;
 }
-/* Fades the bio off instead of cutting it, so "More about me" has a reason. */
-.lead-teaser {
-  max-height: 6.6em;
-  overflow: hidden;
-  mask-image: linear-gradient(#000 calc(100% - 1.65em), #0000);
-}
 .underline {
   border-bottom: 1px solid var(--line-strong);
 }
@@ -811,7 +781,7 @@ html:not(.dark) .mayon-veil::after {
   filter: invert();
 }
 
-/* ---------- chips, metrics ---------- */
+/* ---------- chips ---------- */
 
 .chip {
   border-radius: 999px;
@@ -823,15 +793,6 @@ html:not(.dark) .mayon-veil::after {
   font-weight: 500;
   display: inline-flex;
 }
-.chip-dark {
-  background: var(--ink);
-  color: var(--bg);
-}
-.chip-dark .dot {
-  background: #5fd08a;
-  width: 6px;
-  height: 6px;
-}
 .chip-light {
   border: 1px solid var(--line-strong);
   color: var(--ink-2);
@@ -840,48 +801,6 @@ html:not(.dark) .mayon-veil::after {
   flex-wrap: wrap;
   gap: 8px;
   display: flex;
-}
-
-.metrics {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  display: grid;
-}
-.metrics-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.metric {
-  position: relative;
-}
-button.metric {
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  background: 0 0;
-  border: 0;
-  padding: 0;
-}
-.metric-value {
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  font-size: calc(30px * var(--text-scale));
-  font-weight: 500;
-}
-.metric-label {
-  color: var(--muted);
-  font-size: calc(14px * var(--text-scale));
-}
-.metric > svg {
-  color: var(--faint);
-  transition: color 0.14s, transform 0.14s;
-  position: absolute;
-  top: 2px;
-  right: 0;
-}
-.metric:hover > svg {
-  color: var(--ink);
-  transform: translate(2px, -2px);
 }
 
 /* ---------- hairline rows ---------- */
@@ -942,17 +861,6 @@ button.row {
 }
 a.row-tag:hover {
   color: var(--ink);
-}
-.row-avatar {
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.row-logo {
-  object-fit: contain;
-  flex-shrink: 0;
-}
-.dark .row-logo.mono {
-  filter: invert();
 }
 .thumb {
   object-fit: cover;
@@ -1198,13 +1106,6 @@ a.post-row:hover .post-title {
   text-underline-offset: 3px;
   text-decoration: underline;
 }
-.feature-chip {
-  flex-shrink: 0;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
-  font-size: calc(13px * var(--text-scale));
-}
 
 /* ---------- buttons ---------- */
 
@@ -1323,44 +1224,7 @@ a.post-row:hover .post-title {
   opacity: 1;
 }
 
-/* ---------- expander + prose ---------- */
-
-.expander > summary {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  cursor: pointer;
-  user-select: none;
-  border-radius: 14px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  font-size: calc(14px * var(--text-scale));
-  font-weight: 500;
-  list-style: none;
-  display: flex;
-}
-.expander > summary::-webkit-details-marker {
-  display: none;
-}
-.expander > summary::after {
-  content: "+";
-  color: var(--muted);
-  font-size: calc(18px * var(--text-scale));
-  line-height: 1;
-}
-.expander[open] > summary::after {
-  content: "−";
-}
-.expander > summary:hover {
-  background: var(--hover);
-}
-.expander[open] > summary {
-  border-radius: 14px 14px 0 0;
-}
-.expander .prompt {
-  border-top: 0;
-  border-radius: 0 0 14px 14px;
-}
+/* ---------- prompt ---------- */
 .prompt {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -1454,9 +1318,6 @@ a.post-row:hover .post-title {
       left: 16px;
     }
   }
-}
-.metric[popovertarget="reach"] {
-  anchor-name: --reach;
 }
 .reach {
   --from: translateY(-6px) scale(0.94);
@@ -1644,12 +1505,6 @@ a.post-row:hover .post-title {
   flex-shrink: 0;
   margin-left: 8px;
 }
-.folder-body {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: 16px 18px 20px;
-}
 
 /* ---------- click burst + poke float ---------- */
 
@@ -1731,17 +1586,6 @@ textarea.input {
   padding: 12px 14px;
   line-height: 1.6;
 }
-.form-actions {
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  display: flex;
-}
-.form-msg {
-  color: var(--ink);
-  font-size: calc(14px * var(--text-scale));
-  font-weight: 500;
-}
 .pre {
   white-space: pre-wrap;
 }
@@ -1811,12 +1655,6 @@ textarea.input {
   .post-body {
     margin-top: -24px;
   }
-  .metrics {
-    gap: 12px;
-  }
-  .metrics-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .identity {
     flex-direction: column;
     align-items: flex-start;
@@ -1825,12 +1663,6 @@ textarea.input {
   .identity .avatar {
     width: 196px;
     height: 196px;
-  }
-  .metric-value {
-    font-size: calc(24px * var(--text-scale));
-  }
-  .metric-label {
-    font-size: calc(13px * var(--text-scale));
   }
   .row {
     gap: 14px;
@@ -1867,9 +1699,6 @@ textarea.input {
   }
   .feature-title {
     font-size: calc(16px * var(--text-scale));
-  }
-  .feature-chip {
-    display: none;
   }
 }
 

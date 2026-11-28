@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 // Cleanup and fixing (after round 2): leftovers the review rounds found.
@@ -96,4 +96,38 @@ test("the link preview is Mayon at night (Jerwin's pick A): a fixed 1200x630 PNG
   assert.ok(!exists("src/components/og"), "RoleLine only served the old image");
   // Wording comes from site.ts, so a new role means: edit site.ts, rerun the script.
   assert.match(read("scripts/og-image.ts"), /import \{ site \} from/);
+});
+
+/* ------------------------------------------------------------ unused CSS */
+
+/** Every class a stylesheet's selectors name (values, url()s and comments are skipped). */
+export function selectorClasses(css: string): string[] {
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/url\([^)]*\)/g, "").replace(/"[^"]*"|'[^']*'/g, '""');
+  const names = new Set<string>();
+  for (const m of bare.matchAll(/(?<=^|[{};])\s*([^{};@\s][^{};]*)\{/g))
+    for (const c of m[1].matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) names.add(c[1]);
+  return [...names];
+}
+
+test("selectorClasses reads selectors only", () => {
+  assert.deepEqual(
+    selectorClasses(`/* .old */ .a, .b:hover > .c { margin: 0.5em; background: url(/x.webp) }
+      @media (max-width: 900px) { .d { font: 1.2em "Geist.Mono" } }`).sort(),
+    ["a", "b", "c", "d"],
+  );
+});
+
+test("every class in the stylesheets is used somewhere in the code (no dead CSS)", () => {
+  const code = (function walk(dir: string): string[] {
+    return readdirSync(join(root, dir)).flatMap((n) => {
+      const p = `${dir}/${n}`;
+      if (statSync(join(root, p)).isDirectory()) return walk(p);
+      return /\.(tsx?|mdx?)$/.test(n) && !n.endsWith(".test.ts") ? [read(p)] : [];
+    });
+  })("src").join("\n");
+  for (const file of ["src/styles/shell.css", "src/styles/document.css"]) {
+    if (!exists(file)) continue;
+    const dead = selectorClasses(read(file)).filter((c) => !new RegExp(`(^|[^\w-])${c}($|[^\w-])`).test(code));
+    assert.deepEqual(dead, [], `${file} styles classes nothing uses`);
+  }
 });
