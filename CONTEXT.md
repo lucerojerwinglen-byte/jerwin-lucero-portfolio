@@ -26,11 +26,12 @@ The reply form in "say hello" on the homepage, backed by Resend. Degrades gracef
 Opened with Alt+J on any shell page (`TypingTest.tsx`, snippets in `typing-snippets.ts`).
 
 **Homepage**:
-The portfolio page at `/`: the shell plus a short front page (identity with the bio, Right now,
-banner, teasers). Not printed.
+The portfolio page at `/`: the shell plus a short front page, each section a short version of its
+own page (ADR 0016): identity, services, project coverflow, experience, more work, stack,
+certifications, GitHub graph, let's build it. Not printed.
 
 **Shell**:
-The frame of every page, blog posts included (ADR 0008; posts joined in the cleanup): floating sidebar card, one 640px column,
+The frame of every page (ADR 0008): floating sidebar card, one 640px column,
 background art, Contact popover, overlays. `src/components/shell/`, `src/styles/shell.css`.
 Rendered once by `src/app/(shell)/layout.tsx` (ADR 0012), so a page change swaps only the column.
 
@@ -39,25 +40,15 @@ A row's logos dealt out of its date into a fanned hand of cards on springs, rebu
 jedtan.dev (ADR 0012): `DealList` / `DealRow` in `Deal.tsx`, maths in `src/lib/shell/deal.ts`.
 On Experience and Stack. `--spring` is the same spring as a CSS easing.
 
-**Right now**:
-The three cards under the identity (Building, Day job, Learning) that replaced the stat counters
-(ADR 0012). Edited by hand in `home.ts` (`now`).
-
 **More (sidebar)**:
-The fold under the sidebar's five main links (ADR 0012) holding the other pages; it opens by
-itself on one of them.
+The fold under the sidebar's four main links (ADR 0012) holding the other pages (Experience,
+Stack, Certifications, Links, Resources since ADR 0021); it opens by itself on one of them.
 
 **Dither**:
 Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/lib/shell/`).
 
 **Buddy**:
-Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`): flies into the
-highlighted project row. The sky banner now has Ottie and Tambi instead (ADR 0012).
-
-**Ottie and Tambi**:
-The mascots of Jerwin's two live apps, Lovewin (an otter) and Tambi (a duck with an orange bag).
-They share the homepage banner's "special delivery" scene (`MascotDelivery.tsx`, ADR 0012); art
-copied from each app's sticker set into `public/images/mascots/`.
+Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`).
 
 **Poke**:
 The sidebar button that floats an emoji and adds to a site-wide total per Manila month
@@ -70,53 +61,48 @@ drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8
 cells. Not the banner's clouds (`clouds.ts`), which stay.
 
 **Home content**:
-`src/content/home/home.ts`: section order, hero bio, Right now, banner copy, badges, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
-fingerprint. Every badge and Right now card cites evidence; checked by `home.test.ts`.
-
-**Slot**:
-A placeholder in one of the reference-layout pages (Services, Gear):
-the real component, dashed, reading "… slot · Coming soon". Shown only while that page's list in
-`src/content/home/pages.ts` is empty.
+`src/content/home/home.ts`: hero bio, services (`offerings`), carousel, stack logos, job facts, certificates, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
+fingerprint. Every badge cites evidence; checked by `home.test.ts`.
 
 **Placeholder**:
 A clearly labelled empty slot (e.g. a recommendation card reading "Recommendation slot")
 standing in for real content that doesn't exist yet. Never carries a person's name.
 
-**Collabs**:
-`/collabs`: an open invitation to build or partner together, with a button that opens Contact
-(#26). Not a list of past collaborations.
-
 **Portfolio pages**:
-`/projects`, `/experience`, `/certifications` (ADR 0006): the "see more" pages in the homepage
-style, so visitors stay on the portfolio. Components in `src/components/shell/Pages.tsx`.
+`/projects`, `/experience`, `/stack`, `/certifications`, `/services`, `/links`, `/resources`
+(ADR 0006, 0018-0022): the "see more" pages in the homepage style, so visitors stay on the
+portfolio. Removed: /blog (0020), /gear and /collabs (0021); their old links redirect.
 
 **Logo**:
 A brand mark shown in its own colours next to its name (`<Logo name>`), resolved by
 `src/lib/logos.ts`. A **wordmark** (e.g. Workday) already spells the name and stands alone.
 A **generic** logo is a lucide icon for things that aren't brands (SQL, NLP, AES-GCM).
 
-**Featured cards**:
-The three fanned cards in 02 projects (`featured` in `home.ts`): Lovewin, CPT Tools and a
-"Next app" placeholder.
-
-**Portrait / cap toggle**:
-The hero drawing (`Portrait.tsx`). Two face-aligned drawings (`jerwin-nocap.webp`,
-`jerwin-cap.webp`, made by `scripts/hero-cap-images.mjs` from the originals in the git-ignored
-`assets-source/`); the cap one wipes in, the plain one wipes out along the same line, so the
-hair never shows around the cap.
-
 **Stack (homepage)**:
 The skill groups as rows that deal their logos (see Dealt icons, ADR 0012). The old filter-and-tag
 explorer (`StackExplorer.tsx`) went with the re-skin (ADR 0008).
 
+**Where I used it** (/stack, ADR 0019):
+Picking a tool with a dot lists the projects and jobs it was used in, from `usedIn` in
+`skills.ts` (`StackUsage.tsx`). Tools with nowhere to point stay plain chips.
+
 **Tools I use** (`toolsIUse` in `home.ts`):
-The daily tools (Claude Code, VS Code, Obsidian…) in the scrolling strip and on /experience.
-Homepage-only: not in `skills.ts`, so the résumé and PDF don't change.
+The daily tools (Claude Code, VS Code, Obsidian…): a group on /stack and on /resources, by name.
+Website-only: not in `skills.ts`, so the résumé and PDF don't change.
+
+**Resources files** (ADR 0022):
+Jerwin's own Claude Code skills and playbook files in `public/resources/`, copied from his vault
+by `scripts/copy-resources.ts <vault>` with private details swapped for neutral words; a test
+fails if any reach the folder. Re-run after editing a skill.
 
 **Anthropic certificates** (`anthropicCerts` in `home.ts`):
-Four Anthropic Education certificates (Skilljar), shown on the homepage and under "AI learning"
-on /certifications, each with a verify link and a PDF copy in `public/certificates/`. Website
+Four Anthropic Education certificates (Skilljar), shown on the homepage and as the Anthropic
+group on /certifications, each with a verify link and a PDF copy in `public/certificates/`. Website
 only: not in `credentials.ts`, so the résumé and PDF don't change.
+
+**Certification count** (`certTotal` in `home.ts`, ADR 0019):
+Every certificate, exam and seminar (8): the one number the sidebar, homepage and
+/certifications show.
 
 **CPT Tools**:
 The 8-app internal suite (formerly "Team Operations Suite"). Named, but never shown with the
