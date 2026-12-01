@@ -15,6 +15,11 @@ export const site = {
     "I build, ship and support the tools people rely on every day, from internal systems that move whole teams off spreadsheets to free, accessible apps for real users. I care about clean data, plain-language help and software that works for everyone.",
   social: {
     github: "https://github.com/lucerojerwinglen-byte",
+    // Jerwin's own links (2026-11-29). The share link loses its tracking parameter; X is spelled
+    // as he confirmed (two i's, unlike Instagram). LinkedIn is to follow.
+    facebook: "https://www.facebook.com/share/1MGgH2BQRo/",
+    instagram: "https://www.instagram.com/jerwinthegreat",
+    x: "https://x.com/jerwiinthegreat",
   },
   resumePdfPath: "/jerwin-lucero-resume.pdf",
   resumePdfName: "jerwin-lucero-resume.pdf",

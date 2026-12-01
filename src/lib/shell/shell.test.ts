@@ -188,10 +188,11 @@ test("the homepage portrait is Jerwin's own photo", () => {
   assert.ok(existsSync(join(process.cwd(), "public/images/jerwin-photo.webp")));
 });
 
-test("banner copy comes from the content files, not wording typed into the component", () => {
+// Round 3 (ADR 0015): the banner became the carousel; the same rule holds for its cards.
+test("carousel copy comes from the content files, not wording typed into the component", () => {
   const src = read("src/components/shell/Sections.tsx");
-  const featured = src.slice(src.indexOf("export function Featured"), src.indexOf("/* ------------------------------------------------------------------ method"));
-  for (const k of ["kicker", "title", "text"]) assert.ok(featured.includes(`{banner.${k}}`), k);
+  const carousel = src.slice(src.indexOf("export function ProjectCarousel"), src.indexOf("/* -------------------------------------------------------------- experience"));
+  for (const k of ["title: p.title", "text: p.description", "status: projectStatus(p)"]) assert.ok(carousel.includes(k), k);
 });
 
 /* ------------------------------------------------------------------ method"));

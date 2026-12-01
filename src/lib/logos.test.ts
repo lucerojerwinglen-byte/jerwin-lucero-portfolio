@@ -12,7 +12,7 @@ import { LOGOS, logoFor } from "./logos";
 // ADR 0006: tech shows as logo + name everywhere. Every name the site shows must resolve to a
 // real logo or a deliberately chosen generic icon, never silently to nothing.
 
-const heroPills = [...hero.paragraphs, hero.caption]
+const heroPills = hero.paragraphs
   .flatMap(parseHero)
   .flatMap((t) => (t.kind === "logo" ? [t.name] : t.kind === "stack" ? t.names : []));
 const shown = new Set([...projects.flatMap((p) => p.tags), ...skills.flatMap((g) => g.items.map((i) => i.name)), ...heroPills, "GitHub"]);
@@ -33,9 +33,16 @@ test("every logo file exists in public/", () => {
   assert.deepEqual(bad, []);
 });
 
-test("no employer mark ships: nothing named after Sagility in public/logos", () => {
-  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [e.name]));
-  assert.deepEqual(walk(join(process.cwd(), "public/logos")).filter((f) => /sagility/i.test(f)), []);
+// ADR 0006 kept the Sagility mark off the site; round 4 (ADR 0016, his call on 2026-11-29) allows it
+// in one place only: beside his job on the Experience timeline. Never on CPT Tools.
+test("the employer mark appears only on the Experience timeline, never on CPT Tools", () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+  const files = walk(join(process.cwd(), "public/logos")).filter((f) => /sagility/i.test(f));
+  assert.deepEqual(files.map((f) => f.replace(/\\/g, "/").replace(/^.*public/, "")), ["/logos/companies/sagility.svg"]);
+  const src = walk(join(process.cwd(), "src")).filter((f) => /\.tsx?$/.test(f) && !f.endsWith(".test.ts"));
+  const users = src.filter((f) => readFileSync(f, "utf8").includes("/logos/companies/sagility.svg")).map((f) => f.replace(/\\/g, "/").replace(/^.*\/src\//, "src/"));
+  assert.deepEqual(users, ["src/content/home/home.ts"], "the Sagility mark is used outside the Experience timeline");
+  assert.doesNotMatch(readFileSync(join(process.cwd(), "src/content/home/case-studies.ts"), "utf8"), /sagility\.svg/i);
 });
 
 test("every downloaded logo file has its source recorded", () => {

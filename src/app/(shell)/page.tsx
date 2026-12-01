@@ -1,22 +1,21 @@
 import { personJsonLd } from "@/lib/home/profile";
 import {
+  Blog,
   Certifications,
   Experience,
-  Featured,
   Footer,
   GitHubGraph,
   Identity,
-  Method,
-  RightNow,
-  SayHello,
+  LetsBuild,
+  ProjectCarousel,
+  Services,
   Stack,
   Work,
-  Blog,
 } from "@/components/shell/Sections";
 
-// The homepage is a short front page (ADR 0008): who, proof, the one thing to look
-// at, then teasers. The full lists live on /projects, /experience, /certifications
-// and /blog.
+// The homepage (round 3, ADR 0015; round 5, ADR 0017): who, what I build, the headline projects, then
+// the proof (experience, more work, stack, certificates, writing, GitHub) and a way to start.
+// Nothing here needs hand-updating to stay true: durations and counts are computed.
 export const revalidate = 86400; // the GitHub graph refreshes daily
 
 export default function Home() {
@@ -28,19 +27,18 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()).replace(/</g, "\\u003c") }}
       />
       {/* One block, so its children stagger in together. */}
-      <section className="stack-v gap-40">
+      <section className="stack-v gap-56">
         <Identity />
-        <RightNow />
-        <Featured />
+        <Services />
       </section>
+      <ProjectCarousel />
       <Experience />
       <Work />
-      <Method />
       <Stack />
       <Certifications />
       <Blog />
       <GitHubGraph />
-      <SayHello />
+      <LetsBuild />
       <Footer />
     </>
   );

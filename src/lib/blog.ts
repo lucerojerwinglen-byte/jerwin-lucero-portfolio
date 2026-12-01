@@ -12,6 +12,8 @@ export interface PostMeta {
   tags: string[];
   /** Minutes to read at 200 words a minute, never less than 1. */
   minutes: number;
+  /** A stub (`draft: true` in its frontmatter): listed on /blog, never headlined on the homepage. */
+  draft?: boolean;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -41,10 +43,14 @@ export function getAllPosts(): PostMeta[] {
       date: data.date as string,
       excerpt: data.excerpt as string,
       tags: (data.tags as string[]) ?? [],
+      draft: data.draft === true,
     };
   });
   return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 }
+
+/** The homepage's one featured post (round 3, ADR 0015): the newest that is not a draft. */
+export const featuredPost = (posts: PostMeta[]) => posts.filter((p) => !p.draft).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
 
 export function getPostBySlug(slug: string): Post | null {
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`);

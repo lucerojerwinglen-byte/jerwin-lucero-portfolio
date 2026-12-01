@@ -1,34 +1,45 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Lock, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Lock } from "lucide-react";
 import { Logo, LogoMark } from "@/components/home/Logo";
-import { displayName, requireLogo } from "@/lib/logos";
+import { brandOnly, displayName, requireLogo } from "@/lib/logos";
 import { parseHero } from "@/lib/home/hero";
-import { ReplyForm } from "@/components/web/ReplyForm";
-import { CopyEmail } from "@/components/home/Buttons";
+import { projectStatus, publicLiveUrl } from "@/lib/home/status";
+import { tenure } from "@/lib/home/tenure";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
 import { education } from "@/content/data/education";
 import { credentials } from "@/content/data/credentials";
-import { skills } from "@/content/data/skills";
-import { anthropicCerts, banner, hero, method, now } from "@/content/home/home";
-import { getAllPosts, type PostMeta } from "@/lib/blog";
+import {
+  anthropicCerts,
+  carousel,
+  hero,
+  issuerLogo,
+  jobFacts,
+  offerings,
+  stackRows,
+} from "@/content/home/home";
+import { carouselShots, covers, gallery, highlighted, workProjects } from "@/content/home/gallery";
+import { featuredPost, getAllPosts, type PostMeta } from "@/lib/blog";
 import type { Credential } from "@/types/content";
 import { getContributions } from "@/lib/github";
 import { DitherPortrait } from "./DitherPortrait";
 import { FeatureSky } from "./FeatureSky";
-import { DealList, DealRow, type DealTile } from "./Deal";
-import { MascotDelivery } from "./MascotDelivery";
+import type { DealTile } from "./Deal";
 import { Buddy } from "./Buddy";
-import { gallery, highlighted } from "@/content/home/gallery";
-import { MoreBullets, MoreRows } from "./Reveal";
 import { PixelName } from "./PixelName";
+import { SocialLinks } from "./SocialLinks";
+import { ServicesRail } from "./ServicesRail";
+import { Carousel, type CarouselCard } from "./ProjectCarousel";
+import { HelloForm } from "./HelloForm";
 
 /** A section's header: label on the left, count or "view all" on the right. */
-function Head({ title, count, href }: { title: string; count?: string; href?: string }) {
+function Head({ title, count, href, id }: { title: string; count?: string; href?: string; id?: string }) {
   return (
     <div className="section-head">
-      <h2 className="label">{title}</h2>
+      <h2 className="label" id={id}>
+        {title}
+      </h2>
       {href ? (
         <Link className="count underline" href={href}>
           {count ?? "View all"}
@@ -41,6 +52,9 @@ function Head({ title, count, href }: { title: string; count?: string; href?: st
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+/** A logo name → its decorative mark (server-rendered, so the 8 MB logo set never ships). */
+const mark = (name: string) => <LogoMark spec={requireLogo(name)} label={displayName(name)} />;
 
 /* ---------------------------------------------------------------- identity */
 
@@ -96,25 +110,24 @@ function HeroText({ text }: { text: string }) {
   );
 }
 
+/**
+ * The hero (round 3, ADR 0015, V3Hero2; round 4, ADR 0016): the portrait develops from pixels
+ * into the photo and lines up with the name; the black social buttons sit under the photo; the
+ * résumé is one round icon beside the name.
+ */
 export function Identity() {
   return (
     <div className="identity">
-      <DitherPortrait src="/images/jerwin-photo.webp" alt={site.name} />
-      <div className="stack-v gap-24" style={{ minWidth: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div className="stack-v" style={{ gap: 2 }}>
-            <span className="identity-name">
-              <PixelName text={site.shortName} />
-            </span>
-            <span className="identity-role">By day: {site.title}</span>
-          </div>
-          <a
-            href={site.resumePdfPath}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-light"
-            title="Résumé PDF"
-          >
+      <div className="identity-side">
+        <DitherPortrait src="/images/jerwin-photo.webp" alt={site.name} develop />
+        <SocialLinks />
+      </div>
+      <div className="stack-v gap-16" style={{ minWidth: 0 }}>
+        <div className="identity-head">
+          <h1 className="identity-name">
+            <PixelName text={site.shortName} />
+          </h1>
+          <a className="cv-btn" href={site.resumePdfPath} target="_blank" rel="noreferrer" title="Résumé PDF">
             <FileText size={17} aria-hidden="true" />
             <span className="sr-only">Résumé PDF</span>
           </a>
@@ -125,108 +138,51 @@ export function Identity() {
               <HeroText text={p} />
             </p>
           ))}
-          <Link className="back" href="/about">
-            <ArrowDown size={14} aria-hidden="true" />
+        </div>
+        <span>
+          <Link className="about-pill" href="/about">
+            <ArrowDown size={13} aria-hidden="true" />
             More about me
           </Link>
-        </div>
+        </span>
       </div>
     </div>
   );
 }
 
-/* --------------------------------------------------------------- right now */
+/* --------------------------------------------------------------- services */
 
-/** Three current facts (round 2, ADR 0012), in place of the old stat counters. */
-export function RightNow() {
+/** Services (round 3 replaced "Right now"; round 4, ADR 0016): pixel cards in one swipeable row. */
+export function Services() {
   return (
-    <section className="stack-v gap-16" aria-labelledby="now-h">
-      <h2 className="label" id="now-h">
-        Right now
-      </h2>
-      <div className="now">
-        {now.map((n) => {
-          const body = (
-            <>
-              <span className="now-kicker">
-                {n.kicker === "Building" && <span className="now-dot" aria-hidden="true" />}
-                {n.kicker}
-              </span>
-              <span className="now-title">{n.title}</span>
-              <span className="now-text">{n.text}</span>
-            </>
-          );
-          return n.href.startsWith("http") ? (
-            <a className="now-card" href={n.href} target="_blank" rel="noreferrer" key={n.kicker}>
-              {body}
-            </a>
-          ) : (
-            <Link className="now-card" href={n.href} key={n.kicker}>
-              {body}
-            </Link>
-          );
-        })}
-      </div>
+    <section id="services" aria-labelledby="services-h">
+      <ServicesRail items={offerings} />
     </section>
   );
 }
 
-/* ---------------------------------------------------------------- featured */
+/* --------------------------------------------------------------- carousel */
 
-/**
- * One banner, two live apps (round 2, ADR 0012): Lovewin's Ottie hops in with a gift for
- * Tambi's duck. Each link opens its app.
- */
-export function Featured() {
-  const lovewin = projects.find((p) => p.slug === "lovewin")!;
-  const tambi = projects.find((p) => p.slug === "tambi")!;
+/** The headline projects (round 3, replaced the "Live now" banner; no mascots since round 4). */
+export function ProjectCarousel() {
+  const cards: CarouselCard[] = carousel.map((slug) => {
+    const p = projects.find((x) => x.slug === slug)!;
+    const live = publicLiveUrl(p);
+    return {
+      slug,
+      title: p.title,
+      text: p.description,
+      status: projectStatus(p),
+      shot: carouselShots[slug],
+      live,
+      repo: p.building ? p.repoUrl : undefined,
+      note: p.internal ? "Employer-internal · no code" : p.building ? "Not launched yet" : undefined,
+    };
+  });
   return (
-    <div className="card feature feature-duo">
-      <FeatureSky />
-      <span className="feature-body">
-        <span className="feature-kicker">
-          <Sparkles size={13} aria-hidden="true" />
-          {banner.kicker}
-        </span>
-        <span className="feature-title">{banner.title}</span>
-        <span className="feature-meta">{banner.text}</span>
-        <span className="feature-links">
-          <a href={lovewin.liveUrl} target="_blank" rel="noreferrer">
-            Open Lovewin
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-          <a href={tambi.liveUrl} target="_blank" rel="noreferrer">
-            Open Tambi
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </span>
-      </span>
-      <MascotDelivery />
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ method */
-
-/** How I work (ADR 0007): three steps, each with a link to the work that proves it. */
-export function Method() {
-  return (
-    <section className="stack-v gap-16" id="method">
-      <Head title="How I work" />
-      <div className="stack-v">
-        {method.map((m) => (
-          <div className="kv" key={m.title}>
-            <span>{m.title}</span>
-            <span className="stack-v gap-4">
-              {m.text}
-              <Link className="back" href={m.href}>
-                <ArrowRight size={14} aria-hidden="true" />
-                {m.proof}
-              </Link>
-            </span>
-          </div>
-        ))}
-      </div>
+    <section className="stack-v gap-16" id="projects" aria-labelledby="projects-h">
+      <Head title="Projects" id="projects-h" href="/projects" count={`All ${projects.length} projects`} />
+      <Carousel cards={cards} />
     </section>
   );
 }
@@ -237,42 +193,66 @@ export function Method() {
 export const dealTiles = (names: string[] = []): DealTile[] =>
   names.map((n) => ({ label: displayName(n), mark: <LogoMark spec={requireLogo(n)} label={n} /> }));
 
+/**
+ * Experience (round 4, ADR 0016, pick A "Timeline"): each job is a stop with its employer's own
+ * logo (or a drawn icon, never a letter), its dates and one key point; the rest is on /experience.
+ * Its tools rest as a small grey stack and deal out in colour on hover, like the Stack section.
+ */
 export function Experience() {
   return (
     <section className="stack-v gap-16" id="experience">
-      <Head title="Experience" href="/experience" />
-      <DealList>
+      <Head title="Experience" href="/experience" count="Full history" />
+      <ol className="timeline">
         {experience.map((job) => {
+          const facts = jobFacts[job.id];
           const bullets = job.bullets ?? (job.summary ? [job.summary] : []);
+          const length = job.start ? tenure(job.start) : facts?.label;
+          const tools = brandOnly(job.stack ?? []);
           return (
-            <DealRow className="stack-v gap-8 job-head" tiles={dealTiles(job.stack)} key={job.id}>
-              <div className="section-head">
-                <span className="row-title">
-                  {job.role} <span style={{ color: "var(--muted)" }}>· {job.org}</span>
+            <li className="tl-job" key={job.id} tabIndex={0}>
+              <span className={`tl-stop${facts?.icon ? " tl-icon" : ""}`} aria-hidden="true">
+                {facts?.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- small local logo
+                  <img src={facts.logo} alt="" />
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 7l-5 5 5 5M15 7l5 5-5 5M13.5 4l-3 16" />
+                  </svg>
+                )}
+              </span>
+              <span className="row-title">
+                {job.role} <span className="tl-org">· {job.org}</span>
+              </span>
+              <span className="tl-dates">
+                {job.period.replace("present", "now")}
+                {length && ` · ${length}`}
+              </span>
+              <ul className="bullets">
+                {bullets.slice(0, 1).map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              {tools.length > 0 && (
+                <span className="tl-fan" aria-label={`Tools: ${tools.map(displayName).join(", ")}`}>
+                  {tools.map((n, i) => (
+                    <span className="tl-tool" key={n} style={{ "--i": i } as React.CSSProperties} aria-hidden="true">
+                      {mark(n)}
+                      <b>{displayName(n).replace(/ Workers$/, "")}</b>
+                    </span>
+                  ))}
                 </span>
-                <span className="count" data-deal-origin="">
-                  {job.period}
-                </span>
-              </div>
-              <div className="stack-v deal-text">
-                <ul className="bullets">
-                  <li>{bullets[0]}</li>
-                </ul>
-                <MoreBullets rest={bullets.slice(1)} />
-              </div>
-            </DealRow>
+              )}
+            </li>
           );
         })}
-      </DealList>
+      </ol>
       <div className="stack-v">
         {education.map((e) => (
-          <div className="stack-v gap-8 job-head" key={e.credential}>
-            <div className="section-head">
-              <span className="row-title">
-                {e.credential} <span style={{ color: "var(--muted)" }}>· {e.school}</span>
-              </span>
-              <span className="count">{e.period}</span>
-            </div>
+          <div className="section-head edu" key={e.credential}>
+            <span className="row-title">
+              {e.credential} <span style={{ color: "var(--muted)" }}>· {e.school}</span>
+            </span>
+            <span className="count">{e.period}</span>
           </div>
         ))}
       </div>
@@ -286,9 +266,8 @@ export function Experience() {
 const asSentence = (p: (typeof projects)[number]) =>
   p.section === "also" ? `${p.description[0].toUpperCase()}${p.description.slice(1)}.` : p.description;
 
-/** `highlight`: the homepage gives one row the sky and the flying photo; list pages don't. */
+/** `highlight`: /projects gives one row the sky and the flying photo. */
 export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[number]; highlight?: boolean }) {
-  const tag = p.internal ? "Internal" : p.liveUrl ? "Live" : p.repoUrl ? "Open source" : p.tags[0];
   const shot = gallery[p.slug]?.[0];
   const hl = highlight && p.slug === highlighted;
   return (
@@ -317,23 +296,61 @@ export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[numb
           <Buddy />
         </span>
       )}
-      <span className="row-tag">{tag}</span>
+      <span className="row-tag">{projectStatus(p)}</span>
     </Link>
   );
 }
 
-export function Work() {
-  const selected = projects.filter((p) => p.section === "selected");
-  const rest = projects.filter((p) => p.section !== "selected");
+/** What kind of work a card is, in the cover's corner. */
+const kindOf = (p: (typeof projects)[number]) =>
+  p.section === "research" ? (p.context ? "Thesis" : "School") : p.section === "also" ? "School" : projectStatus(p);
+
+/** One Work card: a dither cover that veils on hover, and a title whose link covers the card. */
+function WorkCard({ p, big = false }: { p: (typeof projects)[number]; big?: boolean }) {
   return (
-    <section id="projects" className="stack-v gap-56">
-      <div className="stack-v gap-16">
-        <Head title="Selected work" count={pad(selected.length)} href="/projects" />
-        <MoreRows show={3}>{selected.map((p) => <ProjectRow p={p} key={p.slug} highlight />)}</MoreRows>
-      </div>
-      <div className="stack-v gap-16">
-        <Head title="More work" count={pad(rest.length)} href="/projects" />
-        <MoreRows show={3}>{rest.map((p) => <ProjectRow p={p} key={p.slug} highlight />)}</MoreRows>
+    <div className={`work-card${big ? " work-wide" : ""}`}>
+      <span className="work-cover">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: must not be resampled or re-compressed */}
+        <img src={covers[p.slug].src} alt={covers[p.slug].alt} loading="lazy" />
+        <span className="work-veil" aria-hidden="true" />
+        <span className="work-kind">{big ? `${kindOf(p)} · Featured` : kindOf(p)}</span>
+        <span className="work-acts" aria-hidden="true">
+          <span className="work-act">Details →</span>
+        </span>
+      </span>
+      <span className="work-text">
+        <Link className="work-title" href={`/projects/${p.slug}`}>
+          {p.title}
+        </Link>
+        <span className="work-sub">{asSentence(p)}</span>
+        <span className="work-tags">
+          {p.tags.slice(0, big ? 3 : 1).map((t) => (
+            <span className="work-tag" key={t}>
+              {t}
+            </span>
+          ))}
+          {big && p.repoUrl && (
+            <a className="work-code underline" href={p.repoUrl} target="_blank" rel="noreferrer">
+              Code ↗
+            </a>
+          )}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** Work (round 3, V2Work1): the projects outside the carousel, the CPT dashboard wide. Hover veils the cover. */
+export function Work() {
+  const [wide, ...rest] = workProjects;
+  return (
+    <section className="stack-v gap-16" id="work">
+      <Head title="More work" href="/projects" count={`${pad(workProjects.length)} · All projects`} />
+      <WorkCard p={wide} big />
+      <div className="work-grid">
+        {rest.map((p) => (
+          <WorkCard p={p} key={p.slug} />
+        ))}
       </div>
     </section>
   );
@@ -341,19 +358,28 @@ export function Work() {
 
 /* ------------------------------------------------------------------ stack */
 
-/** Each group deals its logos when pointed at or scrolled to (round 2, ADR 0012). */
+/** Stack (round 3, V2Stack1): a grey strip of real logos rests on each row and deals out, centred on it, when pointed at. */
 export function Stack() {
   return (
     <section id="stack" className="stack-v gap-16">
       <Head title="Stack" href="/stack" />
-      <DealList>
-        {skills.map((group) => (
-          <DealRow className="kv" tiles={dealTiles(group.items.map((i) => i.name))} key={group.category}>
-            <span data-deal-origin="">{group.category}</span>
-            <span className="deal-text">{group.items.map((i) => displayName(i.name)).join(", ")}</span>
-          </DealRow>
+      <div className="stack-v">
+        {stackRows.map((r) => (
+          <div className="stack-row" tabIndex={0} key={r.category}>
+            <span className="stack-lab">
+              {r.category} <b>{r.items.length}</b>
+            </span>
+            <span className="stack-text">{r.items.map(displayName).join(", ")}</span>
+            <span className="fan" aria-hidden="true" style={{ "--n": r.logos.length } as React.CSSProperties}>
+              {r.logos.map((n, i) => (
+                <span key={n} style={{ "--i": i } as React.CSSProperties}>
+                  {mark(n)}
+                </span>
+              ))}
+            </span>
+          </div>
         ))}
-      </DealList>
+      </div>
     </section>
   );
 }
@@ -388,16 +414,68 @@ export function CredentialRow({ c }: { c: Credential }) {
   );
 }
 
+/** Short names for the Anthropic pills: the full titles are on the certificates themselves. */
+const shortCert = (t: string) => t.replace(/^Introduction to /, "").replace(/^./, (c) => c.toUpperCase());
+
+/** Certifications (round 3, V2Cert1): grouped by issuer; the Anthropic certificates fan out on hover. */
 export function Certifications() {
-  const all = [...credentials.filter((c) => c.kind === "certification"), ...anthropicCerts];
+  const others = [
+    credentials.find((c) => c.issuer === "CSC")!,
+    credentials.find((c) => c.issuer === "BU College of Science")!,
+  ];
+  const fanned = [...anthropicCerts].reverse(); // oldest at the back, newest on top
   return (
     <section className="stack-v gap-16" id="certifications">
-      <Head title="Certifications" count={pad(all.length)} href="/certifications" />
-      <MoreRows show={3}>
-        {all.map((c) => (
-          <CredentialRow c={c} key={c.title} />
-        ))}
-      </MoreRows>
+      <Head
+        title="Certifications"
+        href="/certifications"
+        count={`${pad(anthropicCerts.length + others.length)} · All certifications`}
+      />
+      <div className="cert-group" tabIndex={0}>
+        <div className="section-head">
+          <span className="cert-issuer">
+            <span className="cert-logo">{mark("Anthropic")}</span>
+            <span className="stack-v">
+              <span className="row-title">Anthropic</span>
+              <span className="cert-meta">
+                {anthropicCerts.length} courses · {anthropicCerts[0].date} · verifiable
+              </span>
+            </span>
+          </span>
+        </div>
+        <div className="cert-deck" aria-hidden="true">
+          {fanned.map((c, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- fixed-size thumbnails of local files
+            <img key={c.title} src={c.thumb} alt="" loading="lazy" style={{ "--i": i } as React.CSSProperties} />
+          ))}
+        </div>
+        <div className="chips">
+          {anthropicCerts.map((c) => (
+            <a className="cert-pill" key={c.title} href={c.verifyUrl} target="_blank" rel="noreferrer">
+              {shortCert(c.title)} ↗<span className="sr-only"> (verify the certificate)</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="cert-pair">
+        {others.map((c) => {
+          const logo = issuerLogo(c.issuer);
+          return (
+            <div className="cert-one" key={c.title}>
+              <span className="cert-one-logo">
+                {/* eslint-disable-next-line @next/next/no-img-element -- small local issuer logo */}
+                {logo ? <img src={logo} alt="" /> : c.issuer[0]}
+              </span>
+              <span className="stack-v">
+                <span className="row-title">{c.title}</span>
+                <span className="cert-meta">
+                  {c.issuer} · {c.date}
+                </span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -408,7 +486,7 @@ export function Certifications() {
 const postDate = (d: string) =>
   new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-/** A post: thumbnail tile, date, title, excerpt, reading time. Shared by the homepage and /blog. */
+/** A post: thumbnail tile, date, title, excerpt, reading time. Used by /blog. */
 export function PostRow({ p }: { p: PostMeta }) {
   return (
     <Link className="row post-row" href={`/blog/${p.slug}`}>
@@ -423,17 +501,36 @@ export function PostRow({ p }: { p: PostMeta }) {
   );
 }
 
+/**
+ * Blog (round 3, V2Blog1): one featured post, cover left and story right. Draft stubs never
+ * headline the homepage, so the section stays away until a real post exists.
+ */
 export function Blog() {
-  const posts = getAllPosts();
-  if (posts.length === 0) return null;
+  const p = featuredPost(getAllPosts());
+  if (!p) return null;
   return (
     <section className="stack-v gap-16" id="blog">
-      <Head title="Blog" count={pad(posts.length)} href="/blog" />
-      <div className="stack-v">
-        {posts.map((p) => (
-          <PostRow p={p} key={p.slug} />
-        ))}
-      </div>
+      <Head title="Blog" href="/blog" count="All posts" />
+      <Link className="blog-feature" href={`/blog/${p.slug}`}>
+        <span className="blog-cover">
+          {/* eslint-disable-next-line @next/next/no-img-element -- pixel art cover */}
+          <img src="/images/covers/team-ops-suite.png" alt="" />
+          {p.tags[0] && <span className="work-kind">{p.tags[0]}</span>}
+        </span>
+        <span className="blog-text">
+          <span className="post-meta">
+            {postDate(p.date)} · {p.minutes} min read
+          </span>
+          <span className="blog-title">{p.title}</span>
+          <span className="post-sub">{p.excerpt}</span>
+          <span className="blog-go">
+            Read the story
+            <span aria-hidden="true">
+              <ArrowRight size={14} />
+            </span>
+          </span>
+        </span>
+      </Link>
     </section>
   );
 }
@@ -474,29 +571,31 @@ export async function GitHubGraph() {
   );
 }
 
-/* -------------------------------------------------------------- say hello */
+/* --------------------------------------------------------- let's build it */
 
-/** The way to reach Jerwin from the page itself; the sidebar's Contact opens the same thing as a popover. */
-export function SayHello() {
+/**
+ * Let's build it (round 3, V3Hello1): a form whose fields follow why you're writing, and the same
+ * social deck as the hero. A soft hiring signal only: Jerwin is employed.
+ */
+export function LetsBuild() {
   return (
     <section className="stack-v gap-16 hello" id="hello" aria-labelledby="hello-h">
-      <h2 className="label" id="hello-h">
-        Say hello
-      </h2>
-      <p className="lead">
-        {"Building something, hiring, or just want to talk shop? I usually reply within a day. References available on request."}
-      </p>
-      <div className="chips" style={{ alignItems: "center" }}>
-        <span className="post-meta" style={{ fontSize: "calc(13px * var(--text-scale))", color: "var(--ink-2)" }}>
-          {site.email}
-        </span>
-        <CopyEmail email={site.email} />
-        <a className="btn btn-dark btn-sm" href={`mailto:${site.email}`}>
-          <Mail size={14} aria-hidden="true" />
-          Open mail app
-        </a>
+      <div className="stack-v gap-8">
+        <h2 className="hello-title" id="hello-h">
+          Got a system that should exist?
+        </h2>
+        <p className="lead">Hiring, building, or still figuring it out, tell me about it. I reply within a day.</p>
       </div>
-      <ReplyForm />
+      <HelloForm />
+      <div className="hello-foot">
+        <span className="stack-v gap-4">
+          <span className="row-title">Or find me here</span>
+          <a className="count underline" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </span>
+        <SocialLinks labeled />
+      </div>
     </section>
   );
 }

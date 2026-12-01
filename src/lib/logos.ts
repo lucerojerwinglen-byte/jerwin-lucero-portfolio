@@ -140,6 +140,9 @@ export function logoFor(name: string): LogoSpec | undefined {
   return BY_KEY.get(name.toLowerCase()) ?? BY_KEY.get(displayName(name).toLowerCase());
 }
 
+/** Only the names that have a real brand logo (no generic icon): what a fan of logos deals (ADR 0016). */
+export const brandOnly = (names: string[]) => names.filter((n) => !("generic" in requireLogo(n)));
+
 /** Like logoFor, but a missing logo is a bug: fail loudly so the build catches it. */
 export function requireLogo(name: string): LogoSpec {
   const spec = logoFor(name);

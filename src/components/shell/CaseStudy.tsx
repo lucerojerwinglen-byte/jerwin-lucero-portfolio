@@ -2,6 +2,7 @@
 // site) or as a full page (cold link). Re-skinned by ADR 0008.
 import { ArrowUpRight, Code2, Lock } from "lucide-react";
 import { projectSheet } from "@/lib/home/sheets";
+import { projectStatus, publicLiveUrl } from "@/lib/home/status";
 import { FlowDiagram } from "@/components/home/FlowDiagram";
 import { Logo } from "@/components/home/Logo";
 import { gallery } from "@/content/home/gallery";
@@ -12,7 +13,8 @@ export function CaseStudy({ slug, lede = true }: { slug: string; lede?: boolean 
   const sheet = projectSheet(slug);
   if (!sheet) return null;
   const { project: p, caseStudy } = sheet;
-  const status = p.internal ? "Internal" : p.liveUrl ? "Live" : "Open source";
+  const status = projectStatus(p);
+  const live = publicLiveUrl(p);
 
   return (
     <div className="stack-v gap-24">
@@ -28,8 +30,8 @@ export function CaseStudy({ slug, lede = true }: { slug: string; lede?: boolean 
             {[p.context, p.year].filter(Boolean).join(" · ")}
           </span>
         </span>
-        {p.liveUrl && (
-          <a className="row-tag underline" href={p.liveUrl} target="_blank" rel="noreferrer">
+        {live && (
+          <a className="row-tag underline" href={live} target="_blank" rel="noreferrer">
             Live site ↗
           </a>
         )}
@@ -71,10 +73,10 @@ export function CaseStudy({ slug, lede = true }: { slug: string; lede?: boolean 
         ))}
       </div>
 
-      {(p.liveUrl || p.repoUrl) && (
+      {(live || p.repoUrl) && (
         <div className="chips">
-          {p.liveUrl && (
-            <a className="btn btn-dark btn-sm" href={p.liveUrl} target="_blank" rel="noreferrer">
+          {live && (
+            <a className="btn btn-dark btn-sm" href={live} target="_blank" rel="noreferrer">
               Open it
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

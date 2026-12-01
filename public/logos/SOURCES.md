@@ -13,6 +13,9 @@ are not stored here.
 | certs/csc.svg | Wikimedia Commons, `File:Civil Service Commission.svg` (Civil Service Commission, Philippines) |
 | certs/bicol-university.jpg | Wikimedia Commons, `File:Bicol University Logo.jpg` |
 | projects/lovewin.png | Jerwin's own app, `lovewin/static/icon-192.png` |
+| projects/lovewin-512.png | Jerwin's own app, `lovewin/static/icon-512.png` (carousel cover, round 4) |
+| projects/tambi-512.png | Jerwin's own app, `tambi-promo/appbuildersph/tambi-logo-512.png` (carousel cover, round 4) |
+| companies/sagility.svg | Sagility's own site, `sagility.com/wp-content/uploads/2026/03/Sagility-logo-blue-r.svg` (downloaded 2026-11-29; shapes only, checked for scripts) |
 
 Still needed (cards show initials until added): University of Nueva Caceres (UNC),
 PROXY by The Oriental. Add the file under `certs/`, list it here, and set it in

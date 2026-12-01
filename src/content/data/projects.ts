@@ -36,6 +36,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "offline PWA", "GitHub Actions"],
     repoUrl: "https://github.com/lucerojerwinglen-byte/tipid-hacks",
     liveUrl: "https://barato.pages.dev",
+    building: true,
     details:
       "A weekly pipeline fetches, checksums, parses and validates prices (30% price-jump and item-count checks) before anything is published; a failed check opens an issue instead of shipping bad data. Runs at $0/month.",
     note: "Ask me why the combo meal is so often the worst deal.",

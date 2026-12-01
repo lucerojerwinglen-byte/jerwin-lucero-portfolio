@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
-import { hero, now } from "@/content/home/home";
+import { hero } from "@/content/home/home";
 
 // Round 2 (ADR 0012): Jerwin's second list of improvements, built in one session.
 const root = process.cwd();
@@ -74,7 +74,8 @@ test("sidebar A: five essentials up top in order, everything else under More", (
 test("the bio is the approved hero: an AI-native full-stack developer, typed in a pill, with logo pills", () => {
   assert.equal(
     hero.paragraphs[0],
-    "I’m a {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    // Round 3 (ADR 0015) fixed the article: "an AI-native".
+    "I’m an {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
   );
   assert.equal(hero.paragraphs[1], "Always *curious*, always *learning*, always *believing* in what’s next.");
   const sections = read("src/components/shell/Sections.tsx");
@@ -85,11 +86,9 @@ test("the bio is the approved hero: an AI-native full-stack developer, typed in 
 
 /* ----------------------------------------------------------- icon motion */
 
-test("dealt icons are used in Experience, Stack and the hero's AI logos", () => {
-  const sections = read("src/components/shell/Sections.tsx");
-  assert.match(sections, /<DealList/);
-  assert.match(sections, /function Experience[\s\S]*<DealRow/);
-  assert.match(sections, /function Stack[\s\S]*<DealRow/);
+// Round 3 (ADR 0015): the homepage's Experience became sliding rows and its Stack a CSS fan;
+// /experience keeps the dealt icons.
+test("dealt icons are used on /experience and in the hero's AI logos", () => {
   assert.match(read("src/components/shell/Pages.tsx"), /<DealRow/, "/experience has no dealt icons");
   assert.match(read("src/styles/shell.css"), /\.ai-dot\s*\{[^}]*transition:[^}]*var\(--spring\)/);
   const deal = read("src/components/shell/Deal.tsx");
@@ -101,34 +100,23 @@ test("dealt icons are used in Experience, Stack and the hero's AI logos", () => 
 
 /* ------------------------------------------------------------- right now */
 
-test("the stats row is gone; 'Right now' shows three current facts", () => {
+// Round 3 (ADR 0015): "Right now" went stale by hand, so Services replaced it (round-3.test.ts).
+test("the stats row stays gone, and so does the hand-kept 'Right now'", () => {
   const sections = read("src/components/shell/Sections.tsx");
-  assert.doesNotMatch(sections, /function Metrics|stats\.map/);
-  assert.match(sections, /export function RightNow/);
-  assert.deepEqual(
-    now.map((n) => n.kicker),
-    ["Building", "Day job", "Learning"],
-  );
-  assert.doesNotMatch(read("src/app/(shell)/page.tsx"), /<Metrics \/>/);
-  assert.match(read("src/app/(shell)/page.tsx"), /<RightNow \/>/);
+  assert.doesNotMatch(sections, /function Metrics|stats\.map|function RightNow/);
+  assert.doesNotMatch(read("src/app/(shell)/page.tsx"), /<Metrics \/>|<RightNow \/>/);
 });
 
 /* --------------------------------------------------------- mascot banner */
 
-test("one banner: Ottie brings Tambi a gift, linking to both live apps", () => {
+// Round 3 (ADR 0015): the banner duplicated the project list, so the carousel replaced it.
+// Round 4 (ADR 0016) took Ottie and Tambi off the cards too.
+test("the banner is gone, the mascots with it, and Tambi's live link stays", () => {
   const src = read("src/components/shell/Sections.tsx");
-  const featured = /export function Featured\(\)[\s\S]*?\n\}/.exec(src)?.[0] ?? "";
-  assert.match(featured, /<MascotDelivery \/>/);
-  assert.doesNotMatch(featured, /barato/, "Barato is still a banner");
+  assert.doesNotMatch(src, /export function Featured|MascotDelivery/);
   const tambi = projects.find((p) => p.slug === "tambi");
   assert.equal(tambi?.liveUrl, "https://tambiapp.vercel.app");
-  assert.match(featured, /lovewin\.liveUrl/);
-  assert.match(featured, /tambi\.liveUrl/);
-  for (const f of ["public/images/mascots/ottie-gift.webp", "public/images/mascots/ottie-laugh.webp", "public/images/mascots/tambi-happy.webp", "public/images/mascots/tambi-love.webp"])
-    assert.ok(exists(f), `${f} missing`);
-  const css = read("src/styles/shell.css");
-  assert.match(css, /@keyframes delivery-hop/);
-  assert.match(css, /:root\[data-motion="reduce"\][^{]*\.delivery/, "the scene ignores the site's own Reduce motion setting");
+  assert.doesNotMatch(read("src/styles/shell.css"), /\.mascot\b|\.delivery\b/, "mascot styles are still around");
 });
 
 /* --------------------------------------------------------------- content */

@@ -32,7 +32,9 @@ for (const f of FILES) {
   });
 }
 
+// Round 3 (ADR 0015): Say hello became "Let's build it", whose form changes with the reason.
 test("the reply form lives on the homepage", () => {
-  assert.match(read("src/components/shell/Sections.tsx"), /export function SayHello[\s\S]*<ReplyForm\s*\/>/);
-  assert.match(read("src/app/(shell)/page.tsx"), /<SayHello \/>/);
+  assert.match(read("src/components/shell/Sections.tsx"), /export function LetsBuild[\s\S]*<HelloForm\s*\/>/);
+  assert.match(read("src/components/shell/HelloForm.tsx"), /fetch\("\/api\/contact"/);
+  assert.match(read("src/app/(shell)/page.tsx"), /<LetsBuild \/>/);
 });

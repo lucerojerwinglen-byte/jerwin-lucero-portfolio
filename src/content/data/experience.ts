@@ -8,6 +8,7 @@ export const experience: ExperienceItem[] = [
     org: "Sagility",
     role: "Workday Transactions Analyst",
     period: "Aug 2025 — present",
+    start: "2025-08",
     location: "Quezon City (hybrid)",
     bullets: [
       "System owner, CPT Tools: led my team’s move from Excel trackers to eight connected apps I built (case tracking, attendance, scoring, quality audits, forecasting) on one login and one database, now used daily by 10+ users across two regions, documented with 58 recorded design decisions.",

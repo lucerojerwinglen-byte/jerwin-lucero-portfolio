@@ -73,8 +73,11 @@ export function ditherFrom(src: string, canvas: HTMLCanvasElement, dot = DOT): (
  * the dither, and comes back to colour on hover (CSS owns both crossfades). The
  * dithered copy is generated in the browser from the same file, so there is no
  * second asset to keep in sync.
+ *
+ * `develop` (homepage hero, round 3, ADR 0015) runs it the other way, once: the pixels develop
+ * into the photo behind a scan line, and pointing at it flips it back to pixels.
  */
-export function DitherPortrait({ src, alt }: { src: string; alt: string }) {
+export function DitherPortrait({ src, alt, develop = false }: { src: string; alt: string; develop?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -84,10 +87,11 @@ export function DitherPortrait({ src, alt }: { src: string; alt: string }) {
   }, [src]);
 
   return (
-    <span className="avatar">
+    <span className={`avatar${develop ? " develop" : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- paired with a canvas that must match it pixel for pixel */}
       <img className="avatar-color" src={src} alt={alt} />
       <canvas ref={canvas} aria-hidden="true" />
+      {develop && <span className="avatar-scan" aria-hidden="true" />}
     </span>
   );
 }
