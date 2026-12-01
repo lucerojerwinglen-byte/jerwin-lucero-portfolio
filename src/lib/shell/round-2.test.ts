@@ -56,17 +56,22 @@ test("/courses is gone, with nothing linking to it", () => {
 
 /* --------------------------------------------------------------- sidebar */
 
-test("sidebar A: the essentials up top in order, everything else under More", () => {
+// ADR 0023 replaced "Main + More" with three labelled groups, every page always visible.
+test("sidebar: three labelled groups (Me, Work, Toolkit) list every page, with no More fold", () => {
   const src = read("src/components/shell/Sidebar.tsx");
-  const main = /const MAIN: Item\[\] = \[([\s\S]*?)\];/.exec(src)?.[1] ?? "";
-  const more = /const MORE: Item\[\] = \[([\s\S]*?)\];/.exec(src)?.[1] ?? "";
-  const labels = (s: string) => [...s.matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
-  // Blog left the sidebar in ADR 0020.
-  assert.deepEqual(labels(main), ["Home", "Projects", "About me", "Services"]);
-  // Collabs and Gear left in ADR 0021.
-  assert.deepEqual(labels(more), ["Experience", "Stack", "Certifications", "Links", "Resources"]);
-  assert.match(src, /aria-expanded=\{moreOpen\}/, "the More toggle must say whether it is open");
-  assert.match(src, /aria-controls="nav-more"/);
+  const groups = /const GROUPS: Group\[\] = \[([\s\S]*?)\n\];/.exec(src)?.[1] ?? "";
+  const names = [...groups.matchAll(/title: "([^"]+)"/g)].map((m) => m[1]);
+  const labels = [...groups.matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(names, ["Me", "Work", "Toolkit"]);
+  // Blog left in ADR 0020; Collabs and Gear in ADR 0021.
+  assert.deepEqual(labels, [
+    "Home", "About me", "Links",
+    "Projects", "Experience", "Services",
+    "Stack", "Certifications", "Resources",
+  ]);
+  assert.doesNotMatch(src, /moreOpen|nav-more|const MORE/, "the More fold is gone");
+  assert.doesNotMatch(read("src/styles/shell.css"), /\.nav-more/, "the More styles are gone");
+  assert.match(src, /className="nav-label"/, "each group shows its label");
 });
 
 /* ------------------------------------------------------------------ hero */

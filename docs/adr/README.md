@@ -27,3 +27,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0020](0020-the-blog-is-removed.md) — The blog is removed: pages, posts, sidebar link, homepage section, sitemap and llms.txt entries; old /blog links redirect home (307) — **active** (supersedes the blog parts of 0012, 0014, 0015)
 - [0021](0021-gear-and-collabs-removed-links-show-real-logos.md) — Gear (empty slots) and Collabs removed; /gear → home (307), /collabs → /services (308); Links shows real social logos — **active** (amends 0008)
 - [0022](0022-resources-tools-skills-setup.md) — /resources: tools by name, his own Claude Code skills as .md downloads, his setup files in the viewer; files copied from the vault with private details swapped out — **active** (amends 0008)
+- [0023](0023-sidebar-three-labelled-groups.md) — Sidebar lists all nine pages in three labelled groups (Me, Work, Toolkit); the "More" fold is gone — **active** (amends 0012)

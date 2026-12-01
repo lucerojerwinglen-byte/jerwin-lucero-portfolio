@@ -41,9 +41,10 @@ jedtan.dev (ADR 0012): `DealList` / `DealRow` in `Deal.tsx`, maths in `src/lib/s
 Only on /experience's job rows now: the homepage Experience timeline has its own grey stack (ADR 0016)
 and Stack no longer deals (ADR 0019). `--spring` is the same spring as a CSS easing.
 
-**More (sidebar)**:
-The fold under the sidebar's four main links (ADR 0012) holding the other pages (Experience,
-Stack, Certifications, Links, Resources since ADR 0021); it opens by itself on one of them.
+**Nav groups (sidebar)**:
+The sidebar's three labelled groups (ADR 0023): Me (Home, About me, Links), Work (Projects,
+Experience, Services), Toolkit (Stack, Certifications, Resources). All nine pages always show;
+the old "More" fold (ADR 0012) is gone.
 
 **Dither**:
 Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/lib/shell/`).

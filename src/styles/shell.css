@@ -362,48 +362,14 @@ html:not(.dark) .mayon-veil::after {
   gap: 2px;
   display: flex;
 }
-/* "More" (ADR 0012): the rest of the pages, folded. Grid rows animate 0fr to 1fr, so the
-   list opens to its natural height with no measuring. */
-.nav-more {
-  color: var(--muted);
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  background: 0 0;
-  border: 0;
-  border-radius: 10px;
-  justify-content: space-between;
-  align-items: center;
-  height: 32px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: calc(12px * var(--text-scale));
-  font-weight: 500;
-  display: flex;
-}
-.nav-more:hover {
-  color: var(--ink);
-  background: var(--hover);
-}
-.nav-more svg {
-  transition: rotate 0.7s var(--spring);
-}
-.nav-more[aria-expanded="true"] svg {
-  rotate: 180deg;
-}
-.nav-more-list {
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  display: grid;
-}
-.nav-more-list[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.nav-more-list > div {
-  min-height: 0;
-  flex-direction: column;
-  gap: 2px;
-  display: flex;
-  overflow: hidden;
+/* Group labels (ADR 0023): small caps above each of the three groups. */
+.nav-label {
+  color: var(--faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 12px 6px;
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 600;
 }
 .nav-link {
   height: 40px;
