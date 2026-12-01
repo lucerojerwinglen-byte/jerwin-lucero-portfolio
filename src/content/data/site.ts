@@ -12,7 +12,7 @@ export const site = {
   location: "Metro Manila, PH · open to remote",
   email: "lucerojerwinglen@gmail.com",
   summary:
-    "I build the systems people rely on every day, then roll them out, train the people who use them and keep them running. From internal tools for whole teams to free, accessible apps for the public, I care about clean data, plain-language help and software that works for everyone.",
+    "Full-stack developer with a Computer Science background in AI: explainable-AI research on bias in face classification, an LLM-powered question-answering chatbot, and NLP data mining. Today I apply generative AI and agentic coding tools to ship production systems end to end, from database design and deployment to rollout and user training.",
   social: {
     github: "https://github.com/lucerojerwinglen-byte",
     // Jerwin's own links (2026-11-29). The share link loses its tracking parameter; X is spelled
