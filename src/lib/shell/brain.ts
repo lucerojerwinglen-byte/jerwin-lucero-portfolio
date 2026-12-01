@@ -12,6 +12,12 @@ export interface BrainFile {
 const ROOT_FILES = ["CLAUDE.md", "AGENTS.md", "CONTEXT.md", "DESIGN.md", "PRODUCT.md", "README.md"];
 const DIRS = ["docs/adr", "docs/agents"];
 
+/** One of the setup files copied to public/resources/setup/ (ADR 0022), for the same viewer. */
+export function setupFile(file: string, root = process.cwd()): BrainFile {
+  const full = join(root, "public/resources/setup", file);
+  return { path: file, content: readFileSync(full, "utf8"), bytes: statSync(full).size };
+}
+
 export function brainFiles(root = process.cwd()): BrainFile[] {
   const paths = [
     ...ROOT_FILES,

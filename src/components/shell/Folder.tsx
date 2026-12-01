@@ -36,7 +36,8 @@ const size = (b: number) => (b < 1024 ? `${b} B` : `${(b / 1024).toFixed(1)} KB`
  * chosen file on the right. Native dialog, so Escape, focus trapping and the backdrop
  * are the browser's job.
  */
-export function Folder({ title, sub, files }: { title: string; sub: string; files: BrainFile[] }) {
+/** `action`: the row's button label ("Browse" for a folder, "View file" for a single file). */
+export function Folder({ title, sub, files, action = "Browse" }: { title: string; sub: string; files: BrainFile[]; action?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const tree = useMemo(() => toTree(files.map((f) => f.path)), [files]);
   const [current, setCurrent] = useState(files[0]?.path);
@@ -80,7 +81,7 @@ export function Folder({ title, sub, files }: { title: string; sub: string; file
           <span className="row-title">{title}</span>
           <span className="row-sub">{sub}</span>
         </span>
-        <span className="row-tag">Browse</span>
+        <span className="row-tag">{action}</span>
       </button>
       <dialog
         ref={dialog}

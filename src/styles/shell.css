@@ -2508,18 +2508,23 @@ button.folder-node[aria-current="true"] {
   }
 }
 
-/* Resources: tool rows carry a larger logo, like the reference's 28px app icons. */
-.tool-row .lg {
-  gap: 14px;
-  font-size: calc(16px * var(--text-scale));
-  font-weight: 500;
-}
-.tool-row .lg-mark {
-  width: 28px;
-  height: 28px;
-}
-.tool-row .lg img.lg-mark.lg-wordmark {
+/* Resources (ADR 0022): each tool's logo in the row's tile, skills as commands. */
+.res-logo .lg-mark {
+  width: 22px;
   height: 22px;
+}
+.res-logo img.lg-mark.lg-wordmark {
+  width: 30px;
+  height: auto;
+}
+.res-cmd {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: calc(14.5px * var(--text-scale));
+}
+.res-act {
+  align-items: center;
+  gap: 5px;
+  display: inline-flex;
 }
 
 /* Tailwind's reset zeroes every margin, which cancels the browser's own centring of modal
