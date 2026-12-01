@@ -1,18 +1,8 @@
-// Content for the pages built on the reference's layouts (ADR 0008): Services and
-// Gear. Every list starts EMPTY on purpose: nothing here may be invented
-// (PRODUCT.md, "never fabricate"). While a list is empty its page shows clearly labelled
-// placeholder slots ("Service slot · Coming soon"). Add a real item and its slot disappears.
-
-/** The pattern drawn in a service card's dithered header. */
-export type ArtKind = "waves" | "orbit" | "grid" | "rings";
-
-export interface Service {
-  title: string;
-  /** As you want it shown, e.g. "From ₱20,000" or "Custom pricing". */
-  price: string;
-  body: string;
-  art: ArtKind;
-}
+// Content for the pages built on the reference's layouts (ADR 0008): Gear. (Services lists
+// the homepage's seven services since 2026-12-01; see content/home/home.ts `offerings`.)
+// Every list starts EMPTY on purpose: nothing here may be invented (PRODUCT.md, "never
+// fabricate"). While a list is empty its page shows clearly labelled placeholder slots
+// ("Gear slot"). Add a real item and its slot disappears.
 
 export interface GearItem {
   name: string;
@@ -21,11 +11,8 @@ export interface GearItem {
   image?: string;
 }
 
-export const services: Service[] = [];
 export const gear: GearItem[] = [];
 
 /** How many placeholder slots each empty list shows, matching the reference's layouts. */
-export const SLOTS = { services: 4, gear: 6 } as const;
+export const SLOTS = { gear: 6 } as const;
 
-/** Art for the placeholder service slots, so all four patterns show. */
-export const SLOT_ART: ArtKind[] = ["waves", "orbit", "grid", "rings"];

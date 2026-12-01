@@ -202,20 +202,22 @@ test("carousel copy comes from the content files, not wording typed into the com
 
 /* -------------------------------------- the reference's content pages, as placeholders */
 
+// Services left this rule on 2026-12-01: /services now lists the seven services Jerwin approved
+// for the homepage (home.ts `offerings`), checked in services-page.test.ts.
 test("every content list starts empty: nothing on these pages is invented", async () => {
   const pages = await import("@/content/home/pages");
-  for (const k of ["services", "gear"] as const) {
+  for (const k of ["gear"] as const) {
     assert.deepEqual(pages[k], [], `${k} must stay empty until Jerwin supplies real items`);
   }
 });
 
 test("slots are labelled as slots and only render while their list is empty", () => {
   const src = read("src/components/shell/Pages2.tsx");
-  for (const label of ["Service slot", "Gear slot"]) {
+  for (const label of ["Gear slot"]) {
     assert.ok(src.includes(label), label);
   }
   // Each list renders its real items when it has any, and slots only otherwise (Courses and Reviews went in round 2).
-  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 2);
+  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 1);
 });
 
 test("the inquiry form posts to /api/contact without tripping its honeypot, and fits its limit", () => {

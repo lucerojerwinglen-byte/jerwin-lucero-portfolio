@@ -993,31 +993,8 @@ a.post-row:hover .post-title {
   text-decoration: underline;
 }
 
-/* ---------- cards ---------- */
+/* ---------- placeholders ---------- */
 
-.card-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  display: grid;
-}
-.card {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 14px;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  display: flex;
-}
-.card-title {
-  font-size: calc(16px * var(--text-scale));
-  font-weight: 500;
-}
-.card-body {
-  color: var(--muted);
-  font-size: calc(14px * var(--text-scale));
-  line-height: 1.55;
-}
 .placeholder {
   border: 1px dashed var(--line-strong);
   text-align: center;
@@ -1682,9 +1659,6 @@ textarea.input {
   .kv {
     grid-template-columns: 1fr;
     gap: 4px;
-  }
-  .card-grid {
-    grid-template-columns: 1fr;
   }
   .page-title {
     font-size: calc(28px * var(--text-scale));
@@ -2364,45 +2338,6 @@ canvas.thumb {
 
 /* Placeholder slots look exactly like real cards; their "… slot · Coming soon" text marks them. */
 
-/* ---------- service cards ---------- */
-
-.card-price {
-  color: var(--ink-2);
-  font-size: calc(14px * var(--text-scale));
-  font-weight: 500;
-}
-.service {
-  background: var(--grain), var(--surface);
-  padding: 0 0 20px;
-  transition: border-color 0.14s, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s;
-  overflow: hidden;
-}
-.service:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px #11111314;
-}
-.service > span {
-  padding-inline: 20px;
-}
-.service-art {
-  border-bottom: 1px solid var(--line);
-  background: #f8f8f6;
-  height: 112px;
-  margin-bottom: 8px;
-  overflow: hidden;
-}
-.dark .service-art {
-  background: #141417;
-}
-.service-art canvas {
-  image-rendering: pixelated;
-  display: block;
-}
-.dark .service-art canvas {
-  filter: invert();
-}
-
 /* ---------- inquiry form ---------- */
 
 .inquiry {
@@ -2712,14 +2647,6 @@ button.folder-node[aria-current="true"] {
   outline: 0 !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .service {
-    transition: none;
-  }
-  .service:hover {
-    transform: none;
-  }
-}
 @media (max-width: 700px) {
   .folder-tree-body {
     grid-template-rows: minmax(0, 36%) minmax(0, 1fr);
@@ -4032,6 +3959,15 @@ html:not(.dark) img[src^="/images/covers/"] {
   box-shadow: 0 0 0 1px var(--line);
   transition: box-shadow 0.25s;
 }
+/* /services: the same cards, all seven at once, two per row; the odd last one runs full width. */
+.svc-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  display: grid;
+}
+.svc-grid > .svc-card:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
 .svc-card.hot {
   box-shadow: 0 0 0 1px var(--line-strong), 0 14px 26px -16px #0000005c;
 }
@@ -4242,6 +4178,12 @@ html:not(.dark) img[src^="/images/covers/"] {
   }
   .rail {
     grid-auto-columns: 78%;
+  }
+  .svc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-grid > .svc-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
   .timeline {
     padding-left: 64px;
