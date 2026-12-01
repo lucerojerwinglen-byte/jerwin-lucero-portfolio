@@ -3624,6 +3624,131 @@ html:not(.dark) img[src^="/images/covers/"] {
   width: 42px;
   height: 42px;
 }
+/* /certifications (ADR 0019): the Anthropic group lists each course with verify and pdf links;
+   issuers without a logo show the award icon; each card says what kind it is. */
+.cert-list {
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.cert-list li {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: calc(14px * var(--text-scale));
+  display: flex;
+}
+.cert-one-icon {
+  background: var(--tile);
+  color: var(--muted);
+}
+.cert-kind {
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 2px 7px;
+  font-size: calc(10.5px * var(--text-scale));
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+h2.row-title {
+  margin: 0;
+}
+
+/* ---------- /stack: where I used it (ADR 0019) ---------- */
+
+.su-row {
+  border-top: 1px solid var(--line);
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 10px 16px;
+  padding: 14px 0;
+  display: grid;
+}
+.su-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.su-lab {
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 600;
+  display: flex;
+}
+.su-lab b {
+  color: var(--muted);
+  border-radius: 5px;
+  padding: 0 5px;
+  font-size: calc(11.5px * var(--text-scale));
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.su-chips {
+  flex-wrap: wrap;
+  gap: 6px;
+  display: flex;
+}
+.su-chip {
+  background: var(--surface);
+  color: var(--ink);
+  border: 0;
+  border-radius: 9px;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px 0 9px;
+  font: inherit;
+  font-size: calc(13.5px * var(--text-scale));
+  display: inline-flex;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.su-pick {
+  cursor: pointer;
+  transition: translate 0.45s var(--spring), box-shadow 0.2s;
+}
+.su-pick:hover {
+  translate: 0 -2px;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 8px 16px -10px #0006;
+}
+.su-pick[aria-pressed="true"] {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.su-dot {
+  background: var(--faint);
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+}
+.su-used {
+  color: var(--ink-body);
+  grid-column: 2;
+  margin: 0;
+  font-size: calc(13px * var(--text-scale));
+}
+.su-used:empty {
+  display: none;
+}
+.su-used b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.su-used a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+.su-used a:hover {
+  text-decoration-color: var(--ink);
+}
 
 /* ---------- blog (V2Blog1) ---------- */
 
@@ -4182,6 +4307,12 @@ html:not(.dark) img[src^="/images/covers/"] {
   .svc-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .su-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .su-used {
+    grid-column: 1;
+  }
   .svc-grid > .svc-card:last-child:nth-child(odd) {
     grid-column: auto;
   }
@@ -4266,7 +4397,8 @@ html:not(.dark) img[src^="/images/covers/"] {
     display: none;
   }
   .tl-tool,
-  .soc {
+  .soc,
+  .su-pick {
     transition: none;
   }
 }

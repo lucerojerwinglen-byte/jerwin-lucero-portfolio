@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Lock } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Award, FileText, Lock } from "lucide-react";
 import { Logo, LogoMark } from "@/components/home/Logo";
 import { brandOnly, displayName, requireLogo } from "@/lib/logos";
 import { parseHero } from "@/lib/home/hero";
@@ -13,6 +13,7 @@ import { credentials } from "@/content/data/credentials";
 import {
   anthropicCerts,
   carousel,
+  certTotal,
   hero,
   issuerLogo,
   jobFacts,
@@ -21,7 +22,6 @@ import {
 } from "@/content/home/home";
 import { carouselShots, covers, gallery, highlighted, workProjects } from "@/content/home/gallery";
 import { featuredPost, getAllPosts, type PostMeta } from "@/lib/blog";
-import type { Credential } from "@/types/content";
 import { getContributions } from "@/lib/github";
 import { DitherPortrait } from "./DitherPortrait";
 import { FeatureSky } from "./FeatureSky";
@@ -386,34 +386,6 @@ export function Stack() {
 
 /* --------------------------------------------------------- certifications */
 
-/** One credential: what, who and when, with "verify ↗" and "pdf ↗" when they exist. */
-export function CredentialRow({ c }: { c: Credential }) {
-  return (
-    <div className="row">
-      <div className="row-body">
-        <span className="row-title">{c.title}</span>
-        <span className="row-sub">
-          {c.issuer} · {c.date}
-        </span>
-      </div>
-      {(c.verifyUrl || c.pdfPath) && (
-        <span className="row-links">
-          {c.verifyUrl && (
-            <a className="row-tag underline" href={c.verifyUrl} target="_blank" rel="noreferrer">
-              verify ↗
-            </a>
-          )}
-          {c.pdfPath && (
-            <a className="row-tag underline" href={c.pdfPath} target="_blank" rel="noreferrer">
-              pdf ↗
-            </a>
-          )}
-        </span>
-      )}
-    </div>
-  );
-}
-
 /** Short names for the Anthropic pills: the full titles are on the certificates themselves. */
 const shortCert = (t: string) => t.replace(/^Introduction to /, "").replace(/^./, (c) => c.toUpperCase());
 
@@ -429,7 +401,7 @@ export function Certifications() {
       <Head
         title="Certifications"
         href="/certifications"
-        count={`${pad(anthropicCerts.length + others.length)} · All certifications`}
+        count={`${pad(certTotal)} · All certifications`}
       />
       <div className="cert-group" tabIndex={0}>
         <div className="section-head">
@@ -464,7 +436,7 @@ export function Certifications() {
             <div className="cert-one" key={c.title}>
               <span className="cert-one-logo">
                 {/* eslint-disable-next-line @next/next/no-img-element -- small local issuer logo */}
-                {logo ? <img src={logo} alt="" /> : c.issuer[0]}
+                {logo ? <img src={logo} alt="" /> : <Award size={20} aria-hidden="true" />}
               </span>
               <span className="stack-v">
                 <span className="row-title">{c.title}</span>

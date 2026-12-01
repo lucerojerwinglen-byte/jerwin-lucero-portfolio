@@ -123,9 +123,7 @@ export const LOGOS: Record<string, LogoSpec> = {
   // Concepts on project tags
   "AES-GCM": g("lock"),
   "offline PWA": g("wifi-off"),
-  // Spoken languages & hero
-  English: g("languages"),
-  Filipino: g("languages"),
+  // Hero
   web: g("monitor"),
   mobile: g("smartphone"),
 };

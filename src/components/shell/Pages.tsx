@@ -6,11 +6,10 @@ import { ArrowLeft } from "lucide-react";
 import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
 import { education } from "@/content/data/education";
-import { credentials } from "@/content/data/credentials";
 import { skills } from "@/content/data/skills";
-import { anthropicCerts, toolsIUse } from "@/content/home/home";
+import { toolsIUse } from "@/content/home/home";
 import type { ProjectSection } from "@/types/content";
-import { CredentialRow, Footer, ProjectRow, dealTiles } from "./Sections";
+import { Footer, ProjectRow, dealTiles } from "./Sections";
 import { DealList, DealRow } from "./Deal";
 import { Logo } from "@/components/home/Logo";
 
@@ -166,39 +165,3 @@ export function ExperienceList() {
   );
 }
 
-/* --------------------------------------------------------- certifications */
-
-function CredentialRows({ list }: { list: typeof credentials }) {
-  return (
-    <div className="stack-v">
-      {list.map((c) => (
-        <CredentialRow c={c} key={c.title} />
-      ))}
-    </div>
-  );
-}
-
-export function CertificationsList() {
-  return (
-    <>
-      <section className="stack-v gap-16" aria-labelledby="ai-learning">
-        <div className="section-head">
-          <h2 className="label" id="ai-learning">
-            AI learning
-          </h2>
-          <span className="count">{String(anthropicCerts.length).padStart(2, "0")}</span>
-        </div>
-        <CredentialRows list={anthropicCerts} />
-      </section>
-      <section className="stack-v gap-16" aria-labelledby="certs-seminars">
-        <div className="section-head">
-          <h2 className="label" id="certs-seminars">
-            Certifications &amp; seminars
-          </h2>
-          <span className="count">{String(credentials.length).padStart(2, "0")}</span>
-        </div>
-        <CredentialRows list={credentials} />
-      </section>
-    </>
-  );
-}

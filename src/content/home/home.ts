@@ -1,4 +1,5 @@
 import { skills } from "@/content/data/skills";
+import { credentials } from "@/content/data/credentials";
 import type { Credential } from "@/types/content";
 
 // Homepage-only content (ADR 0005, 0006). Kept outside src/content/data/, which holds the
@@ -97,11 +98,17 @@ export const anthropicCerts: Credential[] = [
   thumb: `/certificates/thumbs/${code}.png`,
 }));
 
-/** Certification issuer → logo file in public/, or null to show initials (no logo source yet). */
+/**
+ * Every certificate, exam and seminar: the one count the sidebar, the homepage and
+ * /certifications all show (2026-12-01; they used to say 5, 06 and 8).
+ */
+export const certTotal = anthropicCerts.length + credentials.length;
+
+/** Certification issuer → logo file in public/, or null for the award icon (no logo source yet). */
 export const issuerLogos: Record<string, string | null> = {
   CSC: "/logos/certs/csc.svg",
   "BU College of Science": "/logos/certs/bicol-university.jpg",
-  // shortcut: initials until Jerwin supplies the files (no public source could be downloaded).
+  // shortcut: the award icon until Jerwin supplies the files (no public source could be downloaded).
   // Upgrade: save them under public/logos/certs/, list them in SOURCES.md, set the paths here.
   UNC: null,
   "PROXY by The Oriental": null,

@@ -28,8 +28,7 @@ import {
 } from "lucide-react";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
-import { credentials } from "@/content/data/credentials";
-import { anthropicCerts, toolsIUse } from "@/content/home/home";
+import { certTotal, toolsIUse } from "@/content/home/home";
 import { skills } from "@/content/data/skills";
 import { gear } from "@/content/home/pages";
 import { linkCount } from "@/content/home/links";
@@ -54,9 +53,6 @@ function GithubMark() {
   );
 }
 
-const certCount =
-  credentials.filter((c) => c.kind === "certification").length +
-  anthropicCerts.length;
 
 interface Item {
   href: string;
@@ -83,7 +79,7 @@ const MAIN: Item[] = [
 const MORE: Item[] = [
   { href: "/experience", label: "Experience", Icon: Briefcase },
   { href: "/stack", label: "Stack", Icon: Layers, count: stackCount },
-  { href: "/certifications", label: "Certifications", Icon: Award, count: certCount },
+  { href: "/certifications", label: "Certifications", Icon: Award, count: certTotal },
   { href: "/collabs", label: "Collabs", Icon: Users },
   { href: "/links", label: "Links", Icon: Link2, count: linkCount },
   { href: "/gear", label: "Gear", Icon: Laptop, count: gear.length || undefined },

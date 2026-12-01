@@ -63,8 +63,4 @@ export const skills: SkillGroup[] = [
       { name: "MS Office" },
     ],
   },
-  {
-    category: "Spoken",
-    items: [{ name: "English" }, { name: "Filipino" }],
-  },
 ];
