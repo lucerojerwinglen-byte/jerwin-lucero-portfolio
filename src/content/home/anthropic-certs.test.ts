@@ -40,10 +40,11 @@ test("certificates stay off the résumé: its credentials list is unchanged", ()
   assert.ok(!credentials.some((c) => c.issuer === "Anthropic"));
 });
 
-test("/certifications groups them as 'AI learning'; the homepage shows them with links that say verify and pdf", () => {
-  const pages = readFileSync("src/components/home/PortfolioPages.tsx", "utf8");
-  const sections = readFileSync("src/components/home/Sections.tsx", "utf8");
-  assert.match(pages, /AI learning/);
-  assert.match(sections, /verify ↗/);
-  assert.match(sections, /pdf ↗/);
+// 2026-12-01 (ADR 0019): the "AI learning" list became the Anthropic group (his pick
+// "Issuer groups"); the verify and pdf links moved with it. See stack-certs-pages.test.ts.
+test("/certifications groups them under Anthropic, each with links that say verify and pdf", () => {
+  const groups = readFileSync("src/components/shell/CertificationGroups.tsx", "utf8");
+  assert.match(groups, /id="cert-anthropic"[\s\S]*Anthropic/);
+  assert.match(groups, /verify ↗/);
+  assert.match(groups, /pdf ↗/);
 });

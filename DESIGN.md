@@ -61,40 +61,26 @@ Sheets settle in (0.7s, ease-out quint) and details expand by height. The progre
 driven by scroll alone, and tooltips appear after 250ms. Everything is off under
 `prefers-reduced-motion`.
 
-## Homepage (ADR 0005)
+## The shell: every page except /resume (ADR 0008)
 
-- **Layout:** fixed 224px sidebar (pages, section jumps, Alt+K / Alt+J hints, viewer count,
-  system/light/dark switch, email) and one centered 624px column. At ≤900px the sidebar
-  becomes a top bar with a menu.
-- **Colour:** the page is neutrals only: white page, near-black ink, greys. Live green and
-  error red stay status-only. **Logos keep their brand colours** (ADR 0006): tech, AI tools,
-  project icons and certification issuers, always logo + name (wordmarks stand alone);
-  black marks (GitHub, OpenAI, Vercel) turn white in dark mode; wordmarks (Workday) sit on a
-  small light plate in dark mode. Tokens override the résumé's names on `html:has(.home)` so
-  reused components (typing test) follow; checked by `palette.test.ts`.
-- **Type:** Geist Pixel Square (from the `geist` package) for the name, card titles and
-  "say hello"; Geist body; Geist Mono for data, labels and section numbers.
-- **Decoration:** halftone only: a faded dot grid in corners and between blocks. The hero
-  portrait is Jerwin's drawing in its own colours, background cut out (no frame), bottom faded;
-  a "+ cap" chip wipes the face-aligned cap drawing on and off (`Portrait.tsx`). It does not
-  follow the cursor (tried, removed).
-- **Sections:** `NN — title` headers over a dashed rule, renumbered when one is hidden.
-  Projects are a fanned stack of three cards (Lovewin, CPT Tools, a "Next app" placeholder); GitHub contributions are drawn as dots sized
-  0–4 by activity.
-- **Motion:** card fan 0.5s ease-out quint; overlays fade/rise in about 0.2s; the hero's
-  "software engineer" types in a loop; cap wipe 0.6s; stack filter highlight slides 0.35s and
-  tags ease in 22ms apart; the "Tools I use" strip scrolls slowly and pauses on hover/focus; all
-  off under `prefers-reduced-motion` (the strip becomes a still wrapped row).
-- **Hover (playful):** `src/styles/hover.css`. Anything you can point at lifts, tilts and
-  overshoots (`--spring`), text links draw their underline, fan side cards come forward, dots
-  swell. Only for `hover: hover` + `pointer: fine` and `prefers-reduced-motion: no-preference`;
-  press feedback (scale 0.94) on buttons and chips. Uses `translate`/`rotate`/`scale`, never
-  `transform`, so it stacks on the fan's own transform. Lifted elements carry a hidden strip
-  below them (`--lift-gap`) so entering from below doesn't flicker. Guarded by `hover.test.ts`.
-  Not applied to `/resume` (its stylesheet is part of the PDF fingerprint).
-- **Tab:** the icon (`icon.png`, `apple-icon.png`, `favicon.ico`, from `scripts/make-icons.mjs`) is
-  the drawing on a round paper background; the title is just "Jerwin Lucero".
-- **Logos:** `src/lib/logos.ts` maps every shown name to an Iconify logo, a file in
-  `public/logos/` (sources in `SOURCES.md`) or a generic lucide icon; checked by `logos.test.ts`.
-- **Portfolio pages:** `/projects`, `/experience`, `/certifications` share the homepage shell.
-  Only links that say "résumé" or "pdf" lead to `/resume` (checked by `links.test.ts`).
+Source of truth: `src/styles/shell.css`; decision and its deliberate differences from the
+reference site: [ADR 0008](docs/adr/0008-mar-wie-ang-baseline-shell.md).
+
+- **Layout:** floating 260px sidebar card (26px radius, inset grain panel) + one 640px column.
+  ≤900px: top bar, the card becomes a drawer over a scrim.
+- **Colour:** neutrals only (light `#fcfcfb`, dark `#0f0f11`); six grey steps, the reference's exact values; the lightest two
+  (`--faint`, `--subtle`) are below AA by choice (ADR 0008). Status green and error red only. The Lovewin banner is the one colour field
+  (sky blue, pinned light in both themes). Brand logos keep their colours (ADR 0006).
+  Tokens live on `html:has(.shell-page)` so `/resume` is never repainted.
+- **Type:** Figtree for everything, Newsreader italic for asides, Geist Mono for dates.
+  Every size goes through `--text-scale` (Accessibility panel, "Larger text").
+- **Art:** ordered (4x4 Bayer) dithering at 3px blocks: page-load dissolve, theme-switch
+  dissolve (view transition), pixel name, dithered portrait (colour on hover). Behind every
+  page: **Mayon over a sea of clouds** (ADR 0009, `mayon.ts`): 8x8 Bayer at 4px cells, a
+  moonlit cone with the crater ember (the scene's only colour), Legazpi's lights, moon, Milky
+  Way and stars at night, three tiers of drifting pixel cumulus. A fade behind the reading
+  column keeps text at its plain-page contrast (by day a solid band; tested). All pure maths
+  in `src/lib/shell/` (tested); all still under reduced motion.
+- **Motion:** sections rise in (0.56s, `cubic-bezier(.22,1,.36,1)`, staggered); popovers and
+  dialogs pop (`cubic-bezier(.2,.9,.3,1.25)`); reveals animate `grid-template-rows`.
+  Click burst on mouse clicks; Poke floats an emoji.

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { applyDisplay, loadDisplay, saveDisplay, type Display } from "@/lib/home/display";
-import { safeLocalStorage } from "@/lib/home/tour";
+import { safeLocalStorage } from "@/lib/home/storage";
 
 const options: [keyof Display, string][] = [
   ["largerText", "Larger text"],

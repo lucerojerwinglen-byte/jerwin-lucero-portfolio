@@ -4,6 +4,13 @@ import { resend } from "@/lib/resend";
 
 export const runtime = "nodejs";
 
+/** Visitor text goes into an HTML email: escape it so nobody can inject markup or links. */
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** The smart form's reason (ADR 0015), as the subject line says it. */
+const SUBJECT = { hiring: "Hiring enquiry", project: "Project brief", hi: "Message" } as const;
+
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = contactFormSchema.safeParse(body);
@@ -29,14 +36,21 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, message } = parsed.data;
+  const { name, email, message, reason = "hi", org, role, timeline } = parsed.data;
+  const extra = [
+    org && `<p><strong>Company:</strong> ${escapeHtml(org)}</p>`,
+    role && `<p><strong>Role:</strong> ${escapeHtml(role)}</p>`,
+    timeline && `<p><strong>When:</strong> ${escapeHtml(timeline)}</p>`,
+  ]
+    .filter(Boolean)
+    .join("");
 
   const { error } = await resend.emails.send({
     from: "Portfolio Contact <onboarding@resend.dev>",
     to: toEmail,
     replyTo: email,
-    subject: `New portfolio message from ${name}`,
-    html: `<p><strong>From:</strong> ${name} (${email})</p><p>${message.replace(/\n/g, "<br />")}</p>`,
+    subject: `${SUBJECT[reason]} from ${name}`,
+    html: `<p><strong>From:</strong> ${escapeHtml(name)} (${escapeHtml(email)})</p>${extra}<p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>`,
   });
 
   if (error) {

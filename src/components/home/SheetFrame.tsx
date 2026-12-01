@@ -15,7 +15,7 @@ export function SheetFrame({ title, children }: { title: string; children: React
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
-    const behind = [...document.querySelectorAll<HTMLElement>(".topbar, .side, .main, .ask-pill")];
+    const behind = [...document.querySelectorAll<HTMLElement>(".mobile-bar, .sidebar, .main")];
     behind.forEach((el) => (el.inert = true));
     panel.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && router.back();
@@ -32,7 +32,7 @@ export function SheetFrame({ title, children }: { title: string; children: React
     <div className="sheet-backdrop" onMouseDown={(e) => e.target === e.currentTarget && router.back()}>
       <div
         ref={panel}
-        className="sheet home"
+        className="sheet-panel"
         role="dialog"
         aria-modal="true"
         aria-labelledby="sheet-title"
@@ -41,7 +41,7 @@ export function SheetFrame({ title, children }: { title: string; children: React
         <header className="sheet-bar">
           <h2 id="sheet-title">{title}</h2>
           <button type="button" className="sheet-close" aria-label="Close" onClick={() => router.back()}>
-            <X className="ico" aria-hidden="true" />
+            <X size={18} aria-hidden="true" />
           </button>
         </header>
         {children}

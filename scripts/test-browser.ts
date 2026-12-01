@@ -95,6 +95,43 @@ async function flowDiagram(base: string, browser: Awaited<ReturnType<typeof chro
   check("with reduced motion, GSAP is never downloaded", !(await loadsGsap(calm, `${base}/projects/team-ops-suite`)));
 }
 
+async function poke(base: string, browser: Awaited<ReturnType<typeof chromium.launch>>) {
+  // Global mode, with the counter faked at the network edge (the SQL itself is tested in
+  // supabase/tests/pokes.sql against real Postgres).
+  const page = await freshPage(browser);
+  const posts: string[] = [];
+  let total = 3694;
+  await page.route("**/api/poke", async (route) => {
+    const req = route.request();
+    if (req.method() === "POST") {
+      posts.push(req.postData() ?? "");
+      total += Number(req.postData());
+    }
+    await route.fulfill({ json: { count: total } });
+  });
+  await page.goto(base, { waitUntil: "load" });
+  const label = page.locator(".poke .sidebar-foot-text span").first();
+  const count = page.locator(".poke .sidebar-foot-place");
+  await page.waitForFunction(() => document.querySelector(".poke .sidebar-foot-place")?.textContent !== "–");
+  check("a configured counter is labelled 'Pokes this month'", (await label.textContent()) === "Pokes this month");
+  check("it shows the server's total", (await count.textContent()) === "3,694");
+  const button = page.getByRole("button", { name: "Poke" });
+  for (let i = 0; i < 3; i++) await button.click();
+  check("clicks count on screen straight away", (await count.textContent()) === "3,697");
+  await page.waitForTimeout(1400);
+  check("three quick clicks are sent as one batch of 3", posts.length === 1 && posts[0] === "3", JSON.stringify(posts));
+
+  // Not set up yet: the visitor's own count, labelled as theirs; never called a total.
+  const local = await freshPage(browser);
+  await local.route("**/api/poke", (route) => route.fulfill({ json: { count: null } }));
+  await local.goto(base, { waitUntil: "load" });
+  await local.waitForFunction(() => document.querySelector(".poke .sidebar-foot-place")?.textContent !== "–");
+  check(
+    "an unconfigured counter says 'Your pokes'",
+    (await local.locator(".poke .sidebar-foot-text span").first().textContent()) === "Your pokes",
+  );
+}
+
 async function main() {
   let server: ChildProcess | undefined;
   try {
@@ -110,6 +147,7 @@ async function main() {
     try {
       await projectSheets(base, browser);
       await flowDiagram(base, browser);
+      await poke(base, browser);
     } finally {
       await browser.close();
     }

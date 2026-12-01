@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { faq, numberSections, recommendations, sections } from "./home";
+import { numberSections, recommendations, sections } from "./home";
 
 // Ticket #20 (ADR 0007, amends 0005): no empty recommendation cards on the live site.
 
@@ -19,9 +19,9 @@ test("one real quote is enough to bring the section back (hidden follows the dat
   assert.match(readFileSync(join(process.cwd(), "src/content/home/home.ts"), "utf8"), /hidden: !recommendations\.some\(\(r\) => r\.kind === "real"\)/);
 });
 
-test("references are offered in the FAQ (sixth question) and in say hello", () => {
-  assert.equal(faq.length, 6);
-  assert.deepEqual([faq[5].q, faq[5].a], ["Can I talk to your references?", "Yes, on request."]);
-  const sections = readFileSync(join(process.cwd(), "src/components/home/Sections.tsx"), "utf8");
-  assert.match(sections, /I usually reply within a day \(UTC\+8\)\. References available on request\./);
+// Round 3 (ADR 0015): the approved "Let's build it" wording dropped the line, so it moved to the
+// Hiring tab, the one place a reference is asked for.
+test("references are offered when someone is hiring", () => {
+  const form = readFileSync(join(process.cwd(), "src/components/shell/HelloForm.tsx"), "utf8");
+  assert.match(form, /reason\.id === "hiring"[\s\S]*References available on request\./);
 });

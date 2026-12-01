@@ -71,17 +71,20 @@ export const LOGOS: Record<string, LogoSpec> = {
   SvelteKit: i("svelte-icon"),
   Hono: i("hono"),
   "Tailwind CSS": i("tailwindcss-icon"),
+  "HTML/CSS": i("html-5"),
   // Testing
   pytest: { file: "/logos/tech/pytest.svg" },
   Vitest: i("vitest"),
   Playwright: i("playwright"),
   "unit & integration testing": g("flask"),
-  "manual QA": g("clipboard-check"),
+  "manual testing": g("clipboard-check"),
   // Cloud & data
   "Cloudflare Workers": i("cloudflare-workers-icon"),
   "Cloudflare D1": i("cloudflare-icon"),
   "Cloudflare Workers, D1 & KV": i("cloudflare-icon"),
   Supabase: i("supabase-icon"),
+  "PostgreSQL (Supabase)": i("postgresql"),
+  PostgreSQL: i("postgresql"),
   "Drizzle ORM": i("drizzle-icon"),
   "GitHub Actions": i("github-actions"),
   Vercel: i("vercel-icon", true),
@@ -94,6 +97,7 @@ export const LOGOS: Record<string, LogoSpec> = {
   "explainable AI": g("eye"),
   NLP: g("languages"),
   LLMs: g("brain-circuit"),
+  "generative AI & LLMs": g("brain-circuit"),
   "computer vision": g("scan-eye"),
   "AI-assisted development": g("bot"),
   "data mining": g("pickaxe"),
@@ -119,9 +123,7 @@ export const LOGOS: Record<string, LogoSpec> = {
   // Concepts on project tags
   "AES-GCM": g("lock"),
   "offline PWA": g("wifi-off"),
-  // Spoken languages & hero
-  English: g("languages"),
-  Filipino: g("languages"),
+  // Hero
   web: g("monitor"),
   mobile: g("smartphone"),
 };
@@ -135,6 +137,9 @@ const BY_KEY = new Map(Object.entries(LOGOS).map(([k, v]) => [k.toLowerCase(), v
 export function logoFor(name: string): LogoSpec | undefined {
   return BY_KEY.get(name.toLowerCase()) ?? BY_KEY.get(displayName(name).toLowerCase());
 }
+
+/** Only the names that have a real brand logo (no generic icon): what a fan of logos deals (ADR 0016). */
+export const brandOnly = (names: string[]) => names.filter((n) => !("generic" in requireLogo(n)));
 
 /** Like logoFor, but a missing logo is a bug: fail loudly so the build catches it. */
 export function requireLogo(name: string): LogoSpec {

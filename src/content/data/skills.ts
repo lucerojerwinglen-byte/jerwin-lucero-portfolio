@@ -1,8 +1,8 @@
 import type { SkillGroup } from "@/types/content";
 
-// `usedIn` powers the web-only "show me the evidence" trace: entry ids are project slugs
-// or experience ids. Only list a place that genuinely shows the skill; a skill with no
-// entry on the page simply has no trace. Checked by src/lib/document/document.test.ts.
+// `usedIn` lists where each skill genuinely shows: entry ids are project slugs or experience
+// ids. No page reads it right now (the homepage Stack dropped its "used in" links in round 2);
+// it is kept, accurate, for a future link. A skill with no entry simply has none.
 export const skills: SkillGroup[] = [
   {
     category: "Languages",
@@ -15,20 +15,20 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    category: "Testing & QA",
+    category: "Testing",
     items: [
       { name: "pytest" },
       { name: "Vitest", usedIn: ["lovewin", "team-ops-suite"] },
       { name: "Playwright (end-to-end)", usedIn: ["lovewin", "team-ops-suite"] },
       { name: "unit & integration testing", usedIn: ["lovewin", "team-ops-suite"] },
-      { name: "manual QA", usedIn: ["bu-nlp"] },
+      { name: "manual testing", usedIn: ["bu-nlp"] },
     ],
   },
   {
     category: "Web",
     items: [
       { name: "React", usedIn: ["barato", "team-ops-suite"] },
-      { name: "Next.js" },
+      { name: "Next.js", usedIn: ["tambi"] },
       { name: "SvelteKit", usedIn: ["lovewin"] },
       { name: "Hono", usedIn: ["team-ops-suite"] },
       { name: "Tailwind CSS" },
@@ -38,7 +38,7 @@ export const skills: SkillGroup[] = [
     category: "Data & cloud",
     items: [
       { name: "Cloudflare Workers, D1 & KV", usedIn: ["lovewin", "team-ops-suite"] },
-      { name: "Supabase" },
+      { name: "Supabase", usedIn: ["tambi"] },
       { name: "Drizzle ORM" },
       { name: "GitHub Actions", usedIn: ["barato"] },
       { name: "Vercel" },
@@ -47,6 +47,7 @@ export const skills: SkillGroup[] = [
   {
     category: "AI / ML",
     items: [
+      { name: "generative AI & LLMs", usedIn: ["disaster-preparedness-chatbot"] },
       { name: "Prompt engineering", usedIn: ["disaster-preparedness-chatbot"] },
       { name: "explainable AI", usedIn: ["biasx"] },
       { name: "NLP", usedIn: ["filipino-cuisine-association-analysis", "bu-nlp"] },
@@ -61,9 +62,5 @@ export const skills: SkillGroup[] = [
       { name: "WordPress", usedIn: ["bu-nlp"] },
       { name: "MS Office" },
     ],
-  },
-  {
-    category: "Spoken",
-    items: [{ name: "English" }, { name: "Filipino" }],
   },
 ];

@@ -2,14 +2,12 @@
 
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
-import { resetTour, safeLocalStorage } from "@/lib/home/tour";
-import { openOverlay } from "./events";
 
 export function CopyEmail({ email }: { email: string }) {
   return (
     <button
       type="button"
-      className="hbtn"
+      className="btn btn-light btn-sm"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(email);
@@ -19,22 +17,8 @@ export function CopyEmail({ email }: { email: string }) {
         }
       }}
     >
-      <Copy className="ico" aria-hidden="true" />
+      <Copy size={14} aria-hidden="true" />
       Copy
-    </button>
-  );
-}
-
-export function TourAgain() {
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        resetTour(safeLocalStorage());
-        openOverlay("tour");
-      }}
-    >
-      take the tour again
     </button>
   );
 }

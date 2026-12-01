@@ -1,6 +1,6 @@
 /**
  * The hero's tiny markup (src/content/home/home.ts):
- *   {software engineer}             typed + highlighted title
+ *   {AI-native full-stack developer} typed + highlighted title
  *   [web]                           pill with that name's logo (src/lib/logos.ts)
  *   *curious*                       highlighted word, no logo
  *   [Claude+ChatGPT+Gemini|label]   stacked logos followed by a label

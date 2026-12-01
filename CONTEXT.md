@@ -3,119 +3,106 @@
 Personal portfolio site for Jerwin Glen A. Lucero (Workday Transactions Analyst at Sagility,
 with a Computer Science background). Next.js (App Router) + TypeScript + Tailwind CSS,
 deployed on Vercel with auto-deploy on push to `main`. Visual direction lives in
-[DESIGN.md](DESIGN.md). The homepage is a portfolio page (ADR 0005); the résumé lives at `/resume` (ADR 0004). `plans/` holds animation tickets for components that ADR 0004 removed.
+[DESIGN.md](DESIGN.md). The homepage is a portfolio page (ADR 0005); the résumé is a frozen PDF, and `/resume` redirects to it (ADR 0011). `plans/` holds animation tickets for components that ADR 0004 removed.
 
 ## Language
 
 **Content layer**:
 The typed data files in `src/content/data/` (site, projects, experience, education, skills,
-credentials). The single source for the page and therefore the PDF.
-
-**Document**:
-The 2-page A4 résumé at `/resume` (`src/components/doc/`, `src/styles/document.css`).
-Everything in it is printed. See ADR 0004.
-
-**Sheet**:
-One A4 page of the document (`.sheet[data-page]`); the web-only sheet is `data-page="A"`.
+credentials). The single source for every page. (Since ADR 0011 it no longer feeds the PDF.)
 
 **Résumé PDF**:
-`public/jerwin-lucero-resume.pdf`, printed from the page by `npm run pdf` (headless Edge) and
-committed. Guarded by `src/lib/document/resume-pdf.test.ts`.
-
-**Resume lock**:
-`src/content/resume-lock.json`: revision number, date and fingerprint of the last generated PDF.
-Source of the "Rev. N" stamp.
-
-**Fingerprint**:
-Hash of every file that shapes the printed page (`src/lib/document/fingerprint.ts`).
-
-**Footnote**:
-Numbered link reference on a linked project; prints as a real URL at the sheet's foot.
-
-**Margin note**:
-Pen-blue aside in the desk gutter on wide screens. Web only; toggled with N.
-
-**Evidence trace**:
-Clicking a skill highlights the entries that prove it (`Skill.usedIn` → `data-entry`).
-
-**Viewer bar**:
-The fixed top bar: file name, page counter, reader count, Find, Notes, reading lamp, Print, PDF.
-
-**Find**:
-Find-in-document (Ctrl K or /), painted with the CSS Custom Highlight API.
-
-**Reading lamp**:
-Dark mode.
+`public/jerwin-lucero-resume.pdf`: the general CV (ADR 0012), printed by Edge from
+`application/source/cv-general.html` (untracked). Nothing in the repo regenerates it (ADR 0011):
+reprint and replace the file by hand when the CV changes. No phone number. `/resume` redirects here.
 
 **Presence indicator**:
-The live "N reading" count in the viewer bar, via Supabase Realtime. Hidden if unconfigured.
+The live "N reading" count in the sidebar foot, via Supabase Realtime. Hidden if unconfigured.
 
 **Contact form**:
-The "Reply" form on the web-only sheet, backed by Resend. Degrades gracefully if keys are missing.
+The reply form in "say hello" on the homepage, backed by Resend. Degrades gracefully if keys are missing.
 
 **Typing test**:
-Appendix A on the web-only sheet (`TypingTest.tsx`, snippets in `typing-snippets.ts`).
+Opened with Alt+J on any shell page (`TypingTest.tsx`, snippets in `typing-snippets.ts`).
 
 **Homepage**:
-The portfolio page at `/` (ADR 0005): sidebar plus one column of numbered sections, neutrals
-only. Not printed. Styles in `src/styles/home.css`, components in `src/components/home/`.
+The portfolio page at `/`: the shell plus a short front page, each section a short version of its
+own page (ADR 0016): identity, services, project coverflow, experience, more work, stack,
+certifications, GitHub graph, let's build it. Not printed.
+
+**Shell**:
+The frame of every page (ADR 0008): floating sidebar card, one 640px column,
+background art, Contact popover, overlays. `src/components/shell/`, `src/styles/shell.css`.
+Rendered once by `src/app/(shell)/layout.tsx` (ADR 0012), so a page change swaps only the column.
+
+**Dealt icons**:
+A row's logos dealt out of its date into a fanned hand of cards on springs, rebuilt from
+jedtan.dev (ADR 0012): `DealList` / `DealRow` in `Deal.tsx`, maths in `src/lib/shell/deal.ts`.
+On Experience and Stack. `--spring` is the same spring as a CSS easing.
+
+**More (sidebar)**:
+The fold under the sidebar's four main links (ADR 0012) holding the other pages (Experience,
+Stack, Certifications, Links, Resources since ADR 0021); it opens by itself on one of them.
+
+**Dither**:
+Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/lib/shell/`).
+
+**Buddy**:
+Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`).
+
+**Poke**:
+The sidebar button that floats an emoji and adds to a site-wide total per Manila month
+(`/api/poke`, Supabase `add_pokes`, 1-50 per call). Without Supabase configured it counts only
+the visitor's own pokes and says "Your pokes".
+
+**Mayon**:
+The page background behind every shell page (ADR 0009): Mayon at night above a sea of clouds,
+drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8x8 Bayer at 4px
+cells. Not the banner's clouds (`clouds.ts`), which stay.
 
 **Home content**:
-`src/content/home/home.ts`: section order, badges, stats, recommendations, affiliations,
-coming-soon pages. Outside the content layer on purpose, so it never changes the PDF
-fingerprint. Every badge and stat cites evidence; checked by `home.test.ts`.
+`src/content/home/home.ts`: hero bio, services (`offerings`), carousel, stack logos, job facts, certificates, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
+fingerprint. Every badge cites evidence; checked by `home.test.ts`.
 
 **Placeholder**:
 A clearly labelled empty slot (e.g. a recommendation card reading "Recommendation slot")
 standing in for real content that doesn't exist yet. Never carries a person's name.
 
-**Ask palette**:
-The Alt+K (or Ctrl K) search box on the homepage. Searches sections, pages, projects and
-posts by title and keywords (`src/lib/home/search.ts`). Not AI.
-
-**Tour**:
-The first-visit walkthrough on the homepage; remembered in localStorage, replayed from the
-footer's "take the tour again".
-
-**Coming-soon page**:
-`/shop`, `/gear`, `/resources`, `/collabs`, `/consulting`: one route (`src/app/[soon]`),
-listed in `soonPages`. Any other slug is a 404.
-
 **Portfolio pages**:
-`/projects`, `/experience`, `/certifications` (ADR 0006): the "see more" pages in the homepage
-style, so visitors stay on the portfolio. Components in `src/components/home/PortfolioPages.tsx`.
+`/projects`, `/experience`, `/stack`, `/certifications`, `/services`, `/links`, `/resources`
+(ADR 0006, 0018-0022): the "see more" pages in the homepage style, so visitors stay on the
+portfolio. Removed: /blog (0020), /gear and /collabs (0021); their old links redirect.
 
 **Logo**:
 A brand mark shown in its own colours next to its name (`<Logo name>`), resolved by
 `src/lib/logos.ts`. A **wordmark** (e.g. Workday) already spells the name and stands alone.
 A **generic** logo is a lucide icon for things that aren't brands (SQL, NLP, AES-GCM).
 
-**Featured cards**:
-The three fanned cards in 02 projects (`featured` in `home.ts`): Lovewin, CPT Tools and a
-"Next app" placeholder.
+**Stack (homepage)**:
+The skill groups as rows that deal their logos (see Dealt icons, ADR 0012). The old filter-and-tag
+explorer (`StackExplorer.tsx`) went with the re-skin (ADR 0008).
 
-**Portrait / cap toggle**:
-The hero drawing (`Portrait.tsx`). Two face-aligned drawings (`jerwin-nocap.webp`,
-`jerwin-cap.webp`, made by `scripts/hero-cap-images.mjs` from the originals in the git-ignored
-`assets-source/`); the cap one wipes in, the plain one wipes out along the same line, so the
-hair never shows around the cap.
-
-**Stack explorer / "used in"**:
-The homepage stack (`StackExplorer.tsx`): filter buttons plus tags that open a "used in" card
-linking to the projects or jobs listed in a skill's `usedIn` (`src/lib/home/used-in.ts`).
+**Where I used it** (/stack, ADR 0019):
+Picking a tool with a dot lists the projects and jobs it was used in, from `usedIn` in
+`skills.ts` (`StackUsage.tsx`). Tools with nowhere to point stay plain chips.
 
 **Tools I use** (`toolsIUse` in `home.ts`):
-The daily tools (Claude Code, VS Code, Obsidian…) in the scrolling strip and on /experience.
-Homepage-only: not in `skills.ts`, so the résumé and PDF don't change.
+The daily tools (Claude Code, VS Code, Obsidian…): a group on /stack and on /resources, by name.
+Website-only: not in `skills.ts`, so the résumé and PDF don't change.
+
+**Resources files** (ADR 0022):
+Jerwin's own Claude Code skills and playbook files in `public/resources/`, copied from his vault
+by `scripts/copy-resources.ts <vault>` with private details swapped for neutral words; a test
+fails if any reach the folder. Re-run after editing a skill.
 
 **Anthropic certificates** (`anthropicCerts` in `home.ts`):
-Four Anthropic Education certificates (Skilljar), shown on the homepage and under "AI learning"
-on /certifications, each with a verify link and a PDF copy in `public/certificates/`. Website
+Four Anthropic Education certificates (Skilljar), shown on the homepage and as the Anthropic
+group on /certifications, each with a verify link and a PDF copy in `public/certificates/`. Website
 only: not in `credentials.ts`, so the résumé and PDF don't change.
 
-**Hover system**:
-`src/styles/hover.css`, the playful cursor effects on every component (DESIGN.md, Hover). Mouse
-only, off for touch and reduced motion.
+**Certification count** (`certTotal` in `home.ts`, ADR 0019):
+Every certificate, exam and seminar (8): the one number the sidebar, homepage and
+/certifications show.
 
 **CPT Tools**:
 The 8-app internal suite (formerly "Team Operations Suite"). Named, but never shown with the
@@ -125,20 +112,12 @@ employer's logo, links or screenshots.
 The schema.org Person JSON-LD on the homepage, plus `llms.txt` generated from the content files
 (ADR 0007). What search engines and AI tools read about Jerwin. _Avoid_: SEO tags, structured data.
 
-**Ask pill**:
-The floating "Ask" button, bottom-right, that opens the Ask palette (ADR 0007). Not a chat.
-_Avoid_: chat bot, assistant.
-
 **Accessibility panel**:
 The `Aa` button beside the theme switch with Larger text, Reduce motion and Readable font,
 remembered per visitor (ADR 0007). Larger text works through `--text-scale`.
 
 **Method**:
 The "Ask. Prove. Ship." section, "how I work", right after projects (ADR 0007).
-
-**FAQ**:
-The accordion of recruiter questions above the reply form in "say hello". Answers are Jerwin's
-own words, never drafted for him.
 
 **Project sheet**:
 A project's case study at `/projects/<slug>`: a sheet over the page when clicked, a full page

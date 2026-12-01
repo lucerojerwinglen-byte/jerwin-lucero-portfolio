@@ -16,6 +16,19 @@ export const projects: Project[] = [
     year: 2026,
   },
   {
+    slug: "tambi",
+    title: "Tambi",
+    description:
+      "An installable app that gathers what you want to buy from Shopee, Lazada and TikTok Shop into one shopping plan; 100/100 Lighthouse accessibility on every main screen.",
+    tags: ["Next.js", "Supabase"],
+    liveUrl: "https://tambiapp.vercel.app",
+    details:
+      "Save an item by sharing a shop link, and it sorts itself into piles. Buy or Bye swipes, Picks boards, a payday budget, price watch and friends who vote Buy or Skip. Launched publicly in Nov 2026 after a soft launch with test users, a guided tour, Taglish help and a security review.",
+    note: "The duck holding the orange bag is Tambi.",
+    section: "selected",
+    year: 2026,
+  },
+  {
     slug: "barato",
     title: "Barato",
     description:
@@ -23,6 +36,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "offline PWA", "GitHub Actions"],
     repoUrl: "https://github.com/lucerojerwinglen-byte/tipid-hacks",
     liveUrl: "https://barato.pages.dev",
+    building: true,
     details:
       "A weekly pipeline fetches, checksums, parses and validates prices (30% price-jump and item-count checks) before anything is published; a failed check opens an issue instead of shipping bad data. Runs at $0/month.",
     note: "Ask me why the combo meal is so often the worst deal.",
@@ -33,7 +47,7 @@ export const projects: Project[] = [
     slug: "team-ops-suite",
     title: "CPT Tools",
     description:
-      "Eight connected apps for a two-region operations team (case tracking, attendance, scoring, quality audits, forecasting) on one login and database, in production; 58 recorded architecture decisions.",
+      "Eight connected apps for a two-region operations team (case tracking, attendance, scoring, quality audits, forecasting) on one login and database, used daily by 10+ people; 58 recorded architecture decisions.",
     tags: ["React", "Hono", "Cloudflare D1", "Playwright"],
     internal: true,
     note: "Built for my own team. No code or screenshots here: it’s my employer’s.",

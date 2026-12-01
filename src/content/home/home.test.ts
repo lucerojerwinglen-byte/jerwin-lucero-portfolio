@@ -5,7 +5,8 @@ import { education } from "@/content/data/education";
 import { credentials } from "@/content/data/credentials";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { affiliations, badges, featured, issuerLogo, issuerLogos, numberSections, recommendations, stats } from "./home";
+import { affiliations, badges, featured, issuerLogo, issuerLogos, jobFacts, numberSections, recommendations } from "./home";
+import { experience } from "@/content/data/experience";
 
 // ADR 0005 + PRODUCT.md: every claim on the homepage is checkable, nothing is invented.
 
@@ -24,19 +25,15 @@ test("sections are numbered 01, 02, … in order, skipping hidden ones", () => {
   );
 });
 
-test("every stat is backed by text in the project it cites", () => {
-  assert.ok(stats.length >= 3);
-  for (const s of stats) {
-    const p = projects.find((x) => x.slug === s.evidence.slug);
-    assert.ok(p, `stat "${s.label}" cites unknown project ${s.evidence.slug}`);
-    assert.ok(p.description.includes(s.evidence.text), `"${s.evidence.text}" is not in ${p.slug}'s description`);
+// Round 4 (ADR 0016) dropped round 3's figure chips; every timeline stop is a real job with a
+// real logo file or a drawn icon, never a letter placeholder.
+test("every Experience stop names a real job and shows a logo file or a drawn icon", () => {
+  for (const job of experience) {
+    const facts = jobFacts[job.id];
+    assert.ok(facts, `${job.id} has no timeline stop`);
+    assert.ok(facts.icon || (facts.logo && existsSync(join(process.cwd(), "public", facts.logo))), `${job.id} has no logo or icon`);
+    assert.ok(job.start || facts.label, `${job.id} shows neither a duration nor a label`);
   }
-});
-
-test("the live-apps stat counts projects with a live link", () => {
-  const live = stats.find((s) => s.label === "live apps");
-  assert.ok(live);
-  assert.equal(live.value, String(projects.filter((p) => p.liveUrl).length));
 });
 
 test("every badge points at a real entry in the content layer", () => {

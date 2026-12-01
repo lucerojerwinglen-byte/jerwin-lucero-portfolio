@@ -7,7 +7,7 @@ import { hero } from "./home";
 // decision): his own words, "software engineer" typed and highlighted, more highlighted words,
 // the AI tools as stacked logos, the day job visible.
 const tokens = hero.paragraphs.flatMap(parseHero);
-const all = [...hero.paragraphs, hero.caption].join(" ");
+const all = hero.paragraphs.join(" ");
 
 test("parser: text, {typed}, [logo], *word* and [A+B|label] stacks", () => {
   assert.deepEqual(parseHero("I’m a {software engineer} into [web], *ideas* and [Claude+Gemini|generative AI]."), [
@@ -23,8 +23,8 @@ test("parser: text, {typed}, [logo], *word* and [A+B|label] stacks", () => {
   ]);
 });
 
-test("hero types and highlights exactly one title: software engineer", () => {
-  assert.deepEqual(tokens.filter((t) => t.kind === "typed"), [{ kind: "typed", text: "software engineer" }]);
+test("hero types and highlights exactly one title: AI-native full-stack developer (round 2)", () => {
+  assert.deepEqual(tokens.filter((t) => t.kind === "typed"), [{ kind: "typed", text: "AI-native full-stack developer" }]);
 });
 
 test("hero shows Claude, ChatGPT and Gemini as stacked logos for generative AI", () => {
@@ -36,8 +36,10 @@ test("hero highlights more words: ideas, web, mobile, curious, learning, believi
   for (const w of ["ideas", "web", "mobile", "curious", "learning", "believing"]) assert.ok(lit.includes(w), `${w} is not highlighted`);
 });
 
-test("hero keeps the Workday job as a caption", () => {
-  assert.match(hero.caption, /^By day: .*Workday.* Transactions Analyst at Sagility\.$/);
+// Round 3 (ADR 0015) reverses ADR 0006's caption: no line under the name; the job is in Experience.
+test("hero has no caption under the name; the Workday job lives in Experience", () => {
+  assert.equal("caption" in hero, false);
+  assert.doesNotMatch(all, /By day|Workday/);
 });
 
 test("hero uses none of bryllim.com's wording", () => {

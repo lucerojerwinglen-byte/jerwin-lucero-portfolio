@@ -1,5 +1,5 @@
-// Project sheet case studies (ADR 0007). Homepage-only: kept out of src/content/data/ so the
-// résumé PDF fingerprint doesn't change. Never fabricate: every sentence restates a fact already
+// Project sheet case studies (ADR 0007). Homepage-only, so kept out of src/content/data/.
+// Never fabricate: every sentence restates a fact already
 // in that project's entry in src/content/data/projects.ts (description, details, tags, note).
 
 export interface CaseStudy {

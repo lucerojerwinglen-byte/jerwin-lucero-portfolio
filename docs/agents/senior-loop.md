@@ -58,9 +58,10 @@ below still applies, and the feature is still exactly one ticket on the tracker.
 - **Size check.** Stop and slice into tickets (or write an ADR first) if the work changes
   the schema or adds a migration, touches auth/login/roster/shared code, spans more than
   ~8 files or a diff too long to read carefully, or hinges on an undecided design question.
-- **Git inside the sitting.** Each step's check is seen failing, then passing. In this repo
-  the human runs commit, push and merge (see Version control): propose one commit message
-  per step and the PR text. Deploying is never covered.
+- **Git inside the sitting.** Local commits on the ticket branch, one per step, each after
+  its check was seen failing and then passing; then a plain push of that branch and
+  opening the PR, per the allowed list under Version control. Merging stays with the
+  human, and deploying is never covered.
 - **Same ending as any ticket:** `/code-review`, plain-English diff explanation, named
   trade-offs, then stop.
 
@@ -161,10 +162,11 @@ diff-reading surface — do not bypass it to save a step.
 
 Operational rules:
 
-- **Repo rule (stricter than the master playbook, matches Jerwin's global CLAUDE.md):**
-  read-only git (`status`, `diff`, `log`) and creating the ticket branch are fine. Propose
-  commit messages, branch names and PR text; do not run `git commit`, `git push`, opening
-  a PR, or `git merge` unless Jerwin asks in that moment.
+- **Allowed without asking, on the ticket branch only:** `git status`, `diff`, `log`,
+  `switch -c ticket-<n>-<slug>`, `add` (never staging data files or secrets, see above),
+  `commit`, `git push -u origin ticket-<n>-<slug>` (plain push, no force), and opening a
+  pull request for that branch with `Closes #<n>`. Show the commit message and PR text
+  in chat as you go.
 - **Ask first, every time:** `git merge` or merging a PR, `git pull`/`rebase` onto the
   ticket branch when it would rewrite commits, `git stash`, `git reset`, `git checkout --`
   or anything that discards uncommitted work, deleting any branch (local or remote), and

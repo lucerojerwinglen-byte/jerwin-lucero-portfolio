@@ -7,7 +7,7 @@ import { join } from "node:path";
 // colours that actually ship, in both themes.
 
 const css = readFileSync(join(process.cwd(), "src/styles/document.css"), "utf8");
-const homeCss = readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8");
+const homeCss = readFileSync(join(process.cwd(), "src/styles/shell.css"), "utf8");
 
 function block(selector: string, source = css): Record<string, string> {
   const escaped = selector.replace(/[.():]/g, (c) => `\\${c}`);
@@ -80,22 +80,37 @@ for (const [theme, selector] of [
   });
 }
 
-// ADR 0005: the homepage is neutrals only. Its tokens override the résumé's on
-// html:has(.home), so components reused from the résumé (typing test, reply form) follow.
+// ADR 0005/0008: the shell is neutrals only. Its tokens override the résumé's on
+// html:has(.shell-page), so components reused from the résumé (typing test, reply form) follow,
+// and blog posts (still on document.css) are never touched.
+// --faint and --subtle are left out on purpose: see the exception test below.
 const HOME_PAIRS: [string, string][] = [
   ["ink", "page"],
   ["muted", "page"],
-  ["faint", "page"], // section numbers, dates, small caps labels
-  ["pen", "page"], // links: same as ink on the homepage
+  ["pen", "page"], // links: same as ink in the shell
   ["live", "page"],
   ["error", "page"],
-  ["ink", "canvas"],
+  ["ink", "canvas"], // canvas = the card surface
   ["muted", "canvas"],
-  ["on-ink", "ink"], // the dark pill badges
+  ["on-ink", "ink"], // the dark pill buttons
 ];
 
-test("homepage: no accent, only status colours (live, error)", () => {
-  const p = block("html:has(.home)", homeCss);
+// The one AA exception (ADR 0008). On 2026-11-27 Jerwin chose the reference site's exact
+// --faint and --subtle (dates, row tags, counts, nav labels) over the 4.5:1 floor; they
+// measure about 2.7-4.1:1. Pinned, so they can't drift lighter (or quietly change) unnoticed.
+test("shell: --faint and --subtle are exactly the reference's greys (a recorded AA exception)", () => {
+  assert.deepEqual(
+    (({ faint, subtle }) => ({ faint, subtle }))(block("html:has(.shell-page)", homeCss)),
+    { faint: "#8a8a8f", subtle: "#9a9a9e" },
+  );
+  assert.deepEqual(
+    (({ faint, subtle }) => ({ faint, subtle }))(block("html.dark:has(.shell-page)", homeCss)),
+    { faint: "#737379", subtle: "#66666c" },
+  );
+});
+
+test("shell: no accent, only status colours (live, error)", () => {
+  const p = block("html:has(.shell-page)", homeCss);
   const chromatic = Object.entries(p)
     .filter(([, hex]) => saturation(hex) > 24)
     .map(([k]) => k)
@@ -104,8 +119,8 @@ test("homepage: no accent, only status colours (live, error)", () => {
 });
 
 for (const [theme, selector] of [
-  ["homepage light", "html:has(.home)"],
-  ["homepage dark", "html.dark:has(.home)"],
+  ["shell light", "html:has(.shell-page)"],
+  ["shell dark", "html.dark:has(.shell-page)"],
 ] as const) {
   test(`${theme}: every text/background pair meets WCAG AA (4.5:1)`, () => {
     const p = block(selector, homeCss);

@@ -6,12 +6,12 @@ import { credentials } from "@/content/data/credentials";
 import { education } from "@/content/data/education";
 import { anthropicCerts } from "@/content/home/home";
 
-/** Homepage identity (ADR 0006): software engineer; the day job is where he works now. */
-const jobTitle = "Software Engineer";
+/** Homepage identity (ADR 0012): the bio's title; the day job is where he works now. */
+const jobTitle = "AI-native full-stack developer";
 const employer = "Sagility";
 const dayJob = "Workday Transactions Analyst";
 const description =
-  "Software engineer in Metro Manila (UTC+8) who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.";
+  "AI-native full-stack developer in Metro Manila who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.";
 
 type CredentialLd = {
   "@type": "EducationalOccupationalCredential";
@@ -58,8 +58,8 @@ export function personJsonLd() {
   };
 }
 
-/** /llms.txt (llmstxt.org format). Posts are passed in so this stays a pure function. */
-export function llmsText(posts: { slug: string; title: string }[]): string {
+/** /llms.txt (llmstxt.org format). The blog and its posts left with the blog (ADR 0020). */
+export function llmsText(): string {
   const u = site.url;
   const link = (title: string, path: string, note?: string) => `- [${title}](${u}${path})${note ? `: ${note}` : ""}`;
   return [
@@ -75,16 +75,11 @@ export function llmsText(posts: { slug: string; title: string }[]): string {
     link("Projects", "/projects", "everything built, with links"),
     link("Experience", "/experience", "jobs and the tech stack"),
     link("Certifications", "/certifications", "credentials, with verify links"),
-    link("Résumé", "/resume", "two-page résumé, also as a PDF"),
-    link("Blog", "/blog"),
+    link("Résumé PDF", site.resumePdfPath, "two-page résumé"),
     "",
     "## Projects",
     "",
     ...projects.map((p) => link(p.title, `/projects/${p.slug}`, p.description)),
-    "",
-    "## Posts",
-    "",
-    ...posts.map((p) => link(p.title, `/blog/${p.slug}`)),
     "",
   ].join("\n");
 }

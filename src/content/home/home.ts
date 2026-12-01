@@ -1,12 +1,12 @@
-import { projects } from "@/content/data/projects";
+import { skills } from "@/content/data/skills";
+import { credentials } from "@/content/data/credentials";
 import type { Credential } from "@/types/content";
 
-// Homepage-only content (ADR 0005, 0006). Kept outside src/content/data/ on purpose: that folder
-// is part of the résumé PDF fingerprint, and nothing here is printed.
+// Homepage-only content (ADR 0005, 0006). Kept outside src/content/data/, which holds the
+// facts about Jerwin; this file holds how the homepage presents them.
 // Rule (PRODUCT.md): never fabricate. Every badge and stat cites its evidence; checked by home.test.ts.
 
 export type SectionId =
-  | "blog"
   | "projects"
   | "method"
   | "experience"
@@ -31,16 +31,16 @@ export function numberSections<T extends { hidden?: boolean }>(sections: T[]): (
 }
 
 /**
- * The hero (ADR 0006, shortened 2026-11-05): Jerwin's own words. Markup is parsed by
+ * The hero (ADR 0006, shortened 2026-11-05): Jerwin's own words. Round 3 (ADR 0015): "an", and no
+ * caption under the name (the "By day: Workday…" line is gone). Markup is parsed by
  * src/lib/home/hero.ts: {typed title}, [logo pill], *highlighted word*, [A+B+C|stacked logos].
  * Checked by hero.test.ts.
  */
 export const hero = {
   paragraphs: [
-    "I’m a {software engineer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    "I’m an {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
     "Always *curious*, always *learning*, always *believing* in what’s next.",
   ],
-  caption: "By day: [Workday] Transactions Analyst at Sagility.",
 };
 
 /** Badge row under the hero. `evidence` must appear verbatim in the content layer. */
@@ -48,121 +48,6 @@ export const badges = [
   { title: "Cum Laude", sub: "BS Computer Science", evidence: "BS Computer Science, Cum Laude" },
   { title: "Civil Service", sub: "Professional level", evidence: "Civil Service Exam, Professional Level" },
   { title: "App Builders PH", sub: "Lovewin · listed", evidence: "Listed on App Builders PH" },
-];
-
-export interface Stat {
-  value: string;
-  label: string;
-  href: string;
-  evidence: { slug: string; text: string };
-}
-
-// shortcut: "8" and "58" are typed by hand; the test only checks their evidence text exists.
-// Upgrade when the suite changes size: derive them from a field on the project instead.
-export const stats: Stat[] = [
-  {
-    value: "8",
-    label: "apps in production",
-    href: "/projects#team-ops-suite",
-    evidence: { slug: "team-ops-suite", text: "Eight connected apps" },
-  },
-  {
-    value: String(projects.filter((p) => p.liveUrl).length),
-    label: "live apps",
-    href: "#projects",
-    evidence: { slug: "lovewin", text: "end-to-end-encrypted" },
-  },
-  {
-    value: "58",
-    label: "recorded decisions",
-    href: "/projects#team-ops-suite",
-    evidence: { slug: "team-ops-suite", text: "58 recorded architecture decisions" },
-  },
-];
-
-export interface MethodStep {
-  title: string;
-  text: string;
-  /** What the evidence link says, e.g. "58 recorded decisions in CPT Tools". */
-  proof: string;
-  href: string;
-  /** `text` must appear in that project's description or details (method.test.ts). */
-  evidence: { slug: string; text: string };
-}
-
-const liveUrl = (slug: string) => projects.find((p) => p.slug === slug)?.liveUrl ?? `/projects#${slug}`;
-
-/** Method (ADR 0007): how Jerwin works, in the words agreed in the grilling session. */
-export const method: MethodStep[] = [
-  {
-    title: "Ask",
-    text: "Ask why until the decision is clear, then write it down.",
-    proof: "58 recorded decisions in CPT Tools",
-    href: "/projects#team-ops-suite",
-    evidence: { slug: "team-ops-suite", text: "58 recorded architecture decisions" },
-  },
-  {
-    title: "Prove",
-    text: "Write the check that proves it before the code.",
-    proof: "Barato checks every price before it ships",
-    href: "/projects#barato",
-    evidence: { slug: "barato", text: "validates prices" },
-  },
-  {
-    title: "Ship",
-    text: "Ship one small piece and watch it work.",
-    proof: "Lovewin, live",
-    href: liveUrl("lovewin"),
-    evidence: { slug: "lovewin", text: "end-to-end-encrypted" },
-  },
-];
-
-export interface FaqItem {
-  id: string;
-  q: string;
-  a: string;
-  /** Extra words the Ask palette matches on. */
-  keywords: string;
-}
-
-/** FAQ (ADR 0007). Jerwin's own answers from the grilling session; pinned by faq.test.ts. */
-export const faq: FaqItem[] = [
-  {
-    id: "faq-roles",
-    q: "What roles are you looking for?",
-    a: "Software engineering, QA, data and AI roles. Anywhere I can build and test real apps.",
-    keywords: "jobs hiring position software engineer qa data ai",
-  },
-  {
-    id: "faq-setup",
-    q: "On-site, hybrid or remote?",
-    a: "Hybrid in Metro Manila, or remote with hours that overlap UTC+8.",
-    keywords: "remote hybrid onsite office location manila timezone work setup",
-  },
-  {
-    id: "faq-start",
-    q: "When can you start?",
-    a: "30 days after an offer.",
-    keywords: "notice period availability start date",
-  },
-  {
-    id: "faq-code",
-    q: "Can I see your code?",
-    a: "Barato's code is public on GitHub. Lovewin is private, and I'm happy to walk you through it on a call. CPT Tools runs inside my employer, so I can explain how it works but can't share code, screenshots or links.",
-    keywords: "github source repository private walkthrough",
-  },
-  {
-    id: "faq-freelance",
-    q: "Do you take freelance or side projects?",
-    a: "Yes. Write to me below with what you need.",
-    keywords: "freelance contract side project consulting collab",
-  },
-  {
-    id: "faq-references",
-    q: "Can I talk to your references?",
-    a: "Yes, on request.",
-    keywords: "references recommendations referee vouch",
-  },
 ];
 
 export type Recommendation =
@@ -209,13 +94,20 @@ export const anthropicCerts: Credential[] = [
   kind: "certification" as const,
   verifyUrl: `https://verify.skilljar.com/c/${code}`,
   pdfPath: `/certificates/${file}`,
+  thumb: `/certificates/thumbs/${code}.png`,
 }));
 
-/** Certification issuer → logo file in public/, or null to show initials (no logo source yet). */
+/**
+ * Every certificate, exam and seminar: the one count the sidebar, the homepage and
+ * /certifications all show (2026-12-01; they used to say 5, 06 and 8).
+ */
+export const certTotal = anthropicCerts.length + credentials.length;
+
+/** Certification issuer → logo file in public/, or null for the award icon (no logo source yet). */
 export const issuerLogos: Record<string, string | null> = {
   CSC: "/logos/certs/csc.svg",
   "BU College of Science": "/logos/certs/bicol-university.jpg",
-  // shortcut: initials until Jerwin supplies the files (no public source could be downloaded).
+  // shortcut: the award icon until Jerwin supplies the files (no public source could be downloaded).
   // Upgrade: save them under public/logos/certs/, list them in SOURCES.md, set the paths here.
   UNC: null,
   "PROXY by The Oriental": null,
@@ -249,23 +141,12 @@ export const toolsIUse = [
 ] as const;
 
 /** Stack filter groups on the homepage (skills.ts categories); generic skills are left out. */
-export const stackFilterGroups = ["Languages", "Testing & QA", "Web", "Data & cloud"] as const;
+export const stackFilterGroups = ["Languages", "Testing", "Web", "Data & cloud"] as const;
 
 /** Organisations Jerwin is a member of. Empty until there is a real one with a public source. */
 export const affiliations: { name: string; role: string; source: string }[] = [];
 
-/** Sidebar pages that exist only as "coming soon" for now. */
-export const soonPages = [
-  { slug: "shop", title: "Shop" },
-  { slug: "gear", title: "Gear" },
-  { slug: "resources", title: "Resources" },
-  { slug: "collabs", title: "Collabs" },
-  { slug: "consulting", title: "Consulting" },
-] as const;
-export type SoonSlug = (typeof soonPages)[number]["slug"];
-
 export const sections: Section[] = [
-  { id: "blog", title: "blog", more: { label: "All posts", href: "/blog" } },
   { id: "projects", title: "projects", more: { label: "All projects", href: "/projects" } },
   { id: "method", title: "how I work" },
   { id: "experience", title: "experience", more: { label: "Full history", href: "/experience" } },
@@ -275,3 +156,56 @@ export const sections: Section[] = [
   { id: "affiliations", title: "affiliations", hidden: affiliations.length === 0 },
   { id: "github", title: "github" },
 ];
+
+/* ------------------------------------------------------------------ round 3 (ADR 0015) */
+
+export type OfferingKind = "app" | "web" | "tool" | "auto" | "ai" | "video" | "team";
+
+/**
+ * Services (round 3, replaces "Right now"): a numbered list with one picture panel (pick B,
+ * 2026-11-29). Jerwin asked for plain descriptions of each service: no project or client names
+ * here (round-3.test.ts). The proof lives in the carousel and Work sections below. Every line
+ * approved by Jerwin on 2026-11-29 (the AI one in his chosen short form).
+ */
+export const offerings: { kind: OfferingKind; title: string; body: string }[] = [
+  { kind: "app", title: "Web & mobile apps", body: "Installable apps that work on any phone or laptop, taken from the first idea to launch day: designed, built and tested on real devices." },
+  { kind: "web", title: "Business websites", body: "A fast, mobile-friendly website built from your own brand, photos and words, so customers can find you, trust you and get in touch." },
+  { kind: "tool", title: "Internal tools", body: "A team’s spreadsheets turned into one simple system with one login and one source of truth, so work stops getting lost between files." },
+  { kind: "auto", title: "Automation & data", body: "Reports that build themselves from the exports you already have, and dashboards that show the numbers your team checks every day." },
+  { kind: "ai", title: "AI workflows", body: "AI put to work for your team, set up simply and safely." },
+  { kind: "video", title: "Promo videos", body: "Short videos that show an app or a service in action, made in code so they are quick to update when the product changes." },
+  { kind: "team", title: "Rollout & training", body: "I stay after launch: demos for the team, short how-to guides, and quick fixes and changes as people start using it." },
+];
+
+/** The project carousel (round 3, replaces the "Live now" banner), front card first. */
+export const carousel = ["lovewin", "tambi", "barato", "team-ops-suite"];
+
+/**
+ * Brand logos each Stack row fans out (round 3 fixes round 2's generic icons: only real logos,
+ * checked by round-3.test.ts). The row's text still comes from skills.ts.
+ */
+const STACK_LOGOS: Record<string, string[]> = {
+  Languages: ["Python", "TypeScript", "Java", "C"],
+  Testing: ["pytest", "Vitest", "Playwright"],
+  Web: ["React", "Next.js", "SvelteKit", "Hono", "Tailwind CSS"],
+  "Data & cloud": ["Cloudflare Workers", "Supabase", "Drizzle ORM", "GitHub Actions", "Vercel"],
+  "AI / ML": ["Claude", "ChatGPT", "Gemini"],
+  Tools: ["Workday", "Git & GitHub", "GitHub", "WordPress", "MS Office"],
+};
+
+/** The homepage Stack rows: every skills.ts group that has logos (Spoken stays on /stack). */
+export const stackRows = skills
+  .filter((g) => STACK_LOGOS[g.category])
+  .map((g) => ({ category: g.category, items: g.items.map((i) => i.name), logos: STACK_LOGOS[g.category] }));
+
+/**
+ * The Experience timeline's stops (round 4, ADR 0016). `logo`: the employer's own logo file in
+ * public/ (Sagility's from its website, BU's from public/logos/certs); `icon`: a drawn icon for
+ * work that has no employer logo (never a letter placeholder, his rule). `label` stands in for a
+ * duration when a job has no start month.
+ */
+export const jobFacts: Record<string, { label?: string; logo?: string; icon?: "code" }> = {
+  sagility: { logo: "/logos/companies/sagility.svg" },
+  independent: { label: "side work", icon: "code" },
+  "bu-nlp": { label: "internship", logo: "/logos/certs/bicol-university.jpg" },
+};

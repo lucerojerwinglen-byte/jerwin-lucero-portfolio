@@ -6,12 +6,13 @@ import { join } from "node:path";
 // ADR 0006: the portfolio keeps visitors on the portfolio. A link may lead to /resume or the
 // PDF only when its own text says so ("résumé" / "pdf").
 const FILES = [
-  "src/components/home/Sections.tsx",
-  "src/components/home/Sidebar.tsx",
-  "src/components/home/PortfolioPages.tsx",
-  "src/app/projects/page.tsx",
-  "src/app/experience/page.tsx",
-  "src/app/certifications/page.tsx",
+  "src/components/shell/Sections.tsx",
+  "src/components/shell/Sidebar.tsx",
+  "src/components/shell/Pages.tsx",
+  "src/components/shell/CaseStudy.tsx",
+  "src/app/(shell)/projects/page.tsx",
+  "src/app/(shell)/experience/page.tsx",
+  "src/app/(shell)/certifications/page.tsx",
 ];
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
@@ -31,6 +32,9 @@ for (const f of FILES) {
   });
 }
 
+// Round 3 (ADR 0015): Say hello became "Let's build it", whose form changes with the reason.
 test("the reply form lives on the homepage", () => {
-  assert.match(read("src/components/home/Sections.tsx"), /<ReplyForm\s*\/>/);
+  assert.match(read("src/components/shell/Sections.tsx"), /export function LetsBuild[\s\S]*<HelloForm\s*\/>/);
+  assert.match(read("src/components/shell/HelloForm.tsx"), /fetch\("\/api\/contact"/);
+  assert.match(read("src/app/(shell)/page.tsx"), /<LetsBuild \/>/);
 });

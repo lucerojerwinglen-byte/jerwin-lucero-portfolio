@@ -1,16 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/data/site";
-import { getAllPosts } from "@/lib/blog";
 
+// The blog's pages left the sitemap with the blog (ADR 0020).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts().map((post) => ({
-    url: `${site.url}/blog/${post.slug}`,
-    lastModified: post.date,
-  }));
-
-  return [
-    { url: site.url, lastModified: new Date() },
-    { url: `${site.url}/blog`, lastModified: new Date() },
-    ...posts,
-  ];
+  return [{ url: site.url, lastModified: new Date() }];
 }

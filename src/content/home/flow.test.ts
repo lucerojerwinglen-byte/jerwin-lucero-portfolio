@@ -27,7 +27,14 @@ test("the hub, store and tech labels are public facts too", () => {
 test("GSAP loads only inside the diagram, only when motion is allowed", () => {
   const src = read("src/components/home/FlowDiagram.tsx");
   assert.match(src, /if \(prefersReducedMotion\(\)\) return;[\s\S]*await import\("gsap"\)/);
-  for (const f of ["src/components/home/Sections.tsx", "src/components/home/Overlays.tsx", "src/app/page.tsx", "src/app/layout.tsx"]) {
+  for (const f of [
+    "src/components/shell/Sections.tsx",
+    "src/components/shell/Shell.tsx",
+    "src/components/shell/CaseStudy.tsx",
+    "src/components/home/Overlays.tsx",
+    "src/app/(shell)/page.tsx",
+    "src/app/layout.tsx",
+  ]) {
     assert.doesNotMatch(read(f), /from "gsap"|import\("gsap"\)/, `${f} pulls GSAP into every page`);
   }
 });
@@ -36,5 +43,5 @@ test("the diagram has a text alternative and appears only in the CPT Tools case 
   const src = read("src/components/home/FlowDiagram.tsx");
   assert.match(src, /<figure[\s\S]*<figcaption/);
   assert.match(src, /<svg[^>]*aria-hidden="true"/);
-  assert.match(read("src/components/home/ProjectSheet.tsx"), /slug === "team-ops-suite" && <FlowDiagram \/>/);
+  assert.match(read("src/components/shell/CaseStudy.tsx"), /slug === "team-ops-suite" && <FlowDiagram \/>/);
 });

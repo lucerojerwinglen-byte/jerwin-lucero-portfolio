@@ -15,6 +15,8 @@ export interface Project {
   liveUrl?: string;
   /** Built for an employer: no code or link can be shown. */
   internal?: boolean;
+  /** Not launched yet: shown as "Building", and its live link stays hidden until launch (ADR 0015). */
+  building?: boolean;
   /** Small grey qualifier after the title, e.g. "undergraduate thesis". */
   context?: string;
   /** Web-only "Details" expansion; never printed. */
@@ -31,10 +33,14 @@ export interface ExperienceItem {
   org: string;
   role: string;
   period: string;
+  /** "2025-08": the homepage counts the duration from it, so it never goes stale (ADR 0015). */
+  start?: string;
   location?: string;
   /** Either bullets or a one-line summary. */
   bullets?: string[];
   summary?: string;
+  /** Logo names (src/lib/logos.ts) dealt out of the row's date on the homepage and /experience. */
+  stack?: string[];
   note?: string;
 }
 
@@ -53,6 +59,8 @@ export interface Credential {
   verifyUrl?: string;
   /** A copy of the certificate in public/ (homepage only). */
   pdfPath?: string;
+  /** A picture of the certificate in public/ (homepage fan, ADR 0015). */
+  thumb?: string;
 }
 
 export interface Skill {
