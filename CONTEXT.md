@@ -38,7 +38,8 @@ Rendered once by `src/app/(shell)/layout.tsx` (ADR 0012), so a page change swaps
 **Dealt icons**:
 A row's logos dealt out of its date into a fanned hand of cards on springs, rebuilt from
 jedtan.dev (ADR 0012): `DealList` / `DealRow` in `Deal.tsx`, maths in `src/lib/shell/deal.ts`.
-On Experience and Stack. `--spring` is the same spring as a CSS easing.
+Only on /experience's job rows now: the homepage Experience timeline has its own grey stack (ADR 0016)
+and Stack no longer deals (ADR 0019). `--spring` is the same spring as a CSS easing.
 
 **More (sidebar)**:
 The fold under the sidebar's four main links (ADR 0012) holding the other pages (Experience,
@@ -78,9 +79,10 @@ A brand mark shown in its own colours next to its name (`<Logo name>`), resolved
 `src/lib/logos.ts`. A **wordmark** (e.g. Workday) already spells the name and stands alone.
 A **generic** logo is a lucide icon for things that aren't brands (SQL, NLP, AES-GCM).
 
-**Stack (homepage)**:
-The skill groups as rows that deal their logos (see Dealt icons, ADR 0012). The old filter-and-tag
-explorer (`StackExplorer.tsx`) went with the re-skin (ADR 0008).
+**Stack**:
+No longer a homepage section. The tools live on /stack (see Where I used it, ADR 0019) and as
+plain chip rows under /experience. The old filter-and-tag explorer (`StackExplorer.tsx`) went
+with the re-skin (ADR 0008).
 
 **Where I used it** (/stack, ADR 0019):
 Picking a tool with a dot lists the projects and jobs it was used in, from `usedIn` in

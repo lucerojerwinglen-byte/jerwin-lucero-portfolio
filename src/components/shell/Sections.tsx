@@ -195,7 +195,7 @@ export const dealTiles = (names: string[] = []): DealTile[] =>
 /**
  * Experience (round 4, ADR 0016, pick A "Timeline"): each job is a stop with its employer's own
  * logo (or a drawn icon, never a letter), its dates and one key point; the rest is on /experience.
- * Its tools rest as a small grey stack and deal out in colour on hover, like the Stack section.
+ * Its tools rest as a small grey stack and deal out in colour on hover.
  */
 export function Experience() {
   return (
