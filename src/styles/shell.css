@@ -594,9 +594,6 @@ html:not(.dark) .mayon-veil::after {
 .gap-24 {
   gap: 24px;
 }
-.gap-40 {
-  gap: 40px;
-}
 .gap-56 {
   gap: 56px;
 }
@@ -907,38 +904,6 @@ a.row-tag:hover {
   font-size: calc(14px * var(--text-scale));
 }
 
-/* The feature banner: a card that is its own little weather system. */
-.feature {
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-  isolation: isolate;
-  /* Pinned light: the sky art only reads on a pale card. */
-  --bg: #fcfcfb;
-  --surface: #ffffff;
-  --ink: #111113;
-  --ink-2: #3a3a3f;
-  --ink-body: #4a4a4f;
-  --muted: #6e6e73;
-  --faint: #8a8a8f;
-  --line: #ebebea;
-  --line-strong: #dcdcda;
-  color: var(--ink);
-  background: #d2e8fa;
-  position: relative;
-  overflow: hidden;
-}
-/* A halftone dot field in the top corner, fading across the card. */
-.feature::before {
-  content: "";
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(circle, #11111326 1.1px, #0000 1.5px) 0 0 / 9px 9px;
-  mask-image: linear-gradient(250deg, #000 0%, #0000 55%);
-  position: absolute;
-  inset: 0;
-}
 .feature-sky {
   z-index: -1;
   opacity: 0.85;
@@ -947,40 +912,6 @@ a.row-tag:hover {
   position: absolute;
   bottom: -26px;
   left: 0;
-}
-.feature > svg {
-  color: var(--faint);
-  flex-shrink: 0;
-}
-.feature-body {
-  flex-direction: column;
-  flex: 1;
-  gap: 6px;
-  min-width: 0;
-  display: flex;
-}
-.feature-kicker {
-  color: var(--faint);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  align-items: center;
-  gap: 6px;
-  font-size: calc(12px * var(--text-scale));
-  font-weight: 700;
-  display: flex;
-}
-.feature-title {
-  font-size: calc(17px * var(--text-scale));
-  font-weight: 500;
-}
-.feature-meta {
-  color: var(--muted);
-  font-size: calc(14px * var(--text-scale));
-  line-height: 1.5;
-}
-.feature:hover .feature-title {
-  text-underline-offset: 3px;
-  text-decoration: underline;
 }
 
 /* ---------- buttons ---------- */
@@ -1063,42 +994,6 @@ a.row-tag:hover {
 }
 
 /* ---------- "soon" pill with a tooltip ---------- */
-
-.soon {
-  color: var(--ink-2);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  border-radius: 999px;
-  margin-left: 8px;
-  padding: 2px 8px;
-  font-size: calc(11px * var(--text-scale));
-  font-weight: 600;
-  display: inline-flex;
-  position: relative;
-}
-.soon[tabindex] {
-  cursor: help;
-}
-.soon .tip {
-  z-index: 10;
-  border-radius: var(--radius);
-  background: var(--ink);
-  width: 240px;
-  color: var(--bg);
-  opacity: 0;
-  pointer-events: none;
-  padding: 8px 10px;
-  font-size: calc(12px * var(--text-scale));
-  font-weight: 400;
-  line-height: 1.5;
-  transition: opacity 0.14s;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-}
-.soon:hover .tip,
-.soon:focus .tip {
-  opacity: 1;
-}
 
 /* ---------- prompt ---------- */
 .prompt {
@@ -1559,13 +1454,6 @@ textarea.input {
   .page-title {
     font-size: calc(28px * var(--text-scale));
   }
-  .feature {
-    gap: 16px;
-    padding: 18px;
-  }
-  .feature-title {
-    font-size: calc(16px * var(--text-scale));
-  }
 }
 
 /* ---------- reduced motion ---------- */
@@ -1582,8 +1470,7 @@ textarea.input {
   .contact-sent,
   .contact-sent *,
   .avatar img,
-  .avatar canvas,
-  .feature::before {
+  .avatar canvas {
     animation: none;
   }
   .pop,
@@ -2143,31 +2030,6 @@ canvas.thumb {
   font-size: calc(13px * var(--text-scale));
 }
 
-/* ---------- /stack: two columns of short scrolling lists ---------- */
-
-.stack-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 40px 32px;
-  display: grid;
-}
-.stack-list {
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
-  max-height: 265px;
-  overflow-y: auto;
-}
-/* Long lists fade out at the bottom, but the scrollbar strip stays crisp. */
-.stack-list:has(.row:nth-child(6)) {
-  mask: linear-gradient(#000 calc(100% - 72px), #0000 calc(100% - 6px)),
-    linear-gradient(#000 0 0) 100% / 12px 100% no-repeat;
-}
-.stack-list .row {
-  padding: 14px 0;
-  line-height: 24px;
-}
-
 /* ---------- /links ---------- */
 
 .link-tile {
@@ -2204,9 +2066,6 @@ canvas.thumb {
     --w: 200px;
     --h: 250px;
     --step: 34px;
-  }
-  .stack-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -2561,13 +2420,6 @@ button.folder-node[aria-current="true"] {
   object-fit: cover;
   display: block;
 }
-/* In a banner it bobs gently, and waves (a little tilt) when the banner is hovered. */
-.feature .buddy {
-  animation: 2.4s ease-in-out infinite buddy-bob;
-}
-.feature:hover .buddy {
-  animation: 0.9s ease-in-out infinite buddy-wave;
-}
 /* In the highlighted row it flies in from the right, leans into the stop, then floats. */
 .row-mascot {
   align-self: center;
@@ -2579,26 +2431,8 @@ button.folder-node[aria-current="true"] {
     1.1s ease-in-out 0.7s backwards mascot-lean,
     2.4s ease-in-out 1.8s infinite mascot-float;
 }
-@keyframes buddy-bob {
-  50% {
-    transform: translateY(-3px);
-  }
-}
-@keyframes buddy-wave {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-8deg);
-  }
-  75% {
-    transform: rotate(8deg);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .buddy,
-  .feature:hover .buddy {
+  .buddy {
     animation: none !important;
   }
 }

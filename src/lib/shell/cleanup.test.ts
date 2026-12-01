@@ -96,7 +96,8 @@ test("wordRe needs a whole word: 'card' is not in 'postcards' (review finding)",
 
 /** Every class a stylesheet's selectors name (values, url()s and comments are skipped). */
 function selectorClasses(css: string): string[] {
-  const bare = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/url\([^)]*\)/g, "").replace(/"[^"]*"|'[^']*'/g, '""');
+  // Strings before url(): a quoted url() can hold another url(), and cutting at its ")" left a stray quote.
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"[^"]*"|'[^']*'/g, '""').replace(/url\([^)]*\)/g, "");
   const names = new Set<string>();
   for (const m of bare.matchAll(/(?<=^|[{};])\s*([^{};@\s][^{};]*)\{/g))
     for (const c of m[1].matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) names.add(c[1]);
@@ -111,6 +112,26 @@ test("selectorClasses reads selectors only", () => {
   );
 });
 
+test("selectorClasses survives a url() inside a quoted url(), like the grain image (follow-up bug)", () => {
+  const css = `:root { --g: url("data:image/svg+xml,<rect filter='url(%23n)' opacity='.05'/>"); }
+    .after { color: red } .last:hover { content: "" }`;
+  assert.deepEqual(selectorClasses(css).sort(), ["after", "last"]);
+});
+
+test("the scanner sees the whole of shell.css, not just its top", () => {
+  const css = read("src/styles/shell.css");
+  const found = new Set(selectorClasses(css));
+  const all = new Set([...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/^\s*\.([a-zA-Z_][\w-]*)[^{;]*\{/gm)].map((m) => m[1]));
+  const missed = [...all].filter((c) => !found.has(c));
+  assert.deepEqual(missed, [], "classes that start a rule but the scanner never saw");
+});
+
+/** Classes the code builds from a variable, so no source line spells them out. */
+const BUILT = [
+  "cc-front", "cc-left", "cc-right", "cc-back", // ProjectCarousel: `cc-${pos}`
+  "cc-live", "cc-building", // ProjectCarousel: `cc-${status}` from projectStatus()
+];
+
 test("every class in the stylesheets is used somewhere in the code (no dead CSS)", () => {
   const code = (function walk(dir: string): string[] {
     return readdirSync(join(root, dir)).flatMap((n) => {
@@ -121,7 +142,7 @@ test("every class in the stylesheets is used somewhere in the code (no dead CSS)
   })("src").join("\n");
   for (const file of ["src/styles/shell.css", "src/styles/document.css"]) {
     if (!exists(file)) continue;
-    const dead = selectorClasses(read(file)).filter((c) => !wordRe(c).test(code));
+    const dead = selectorClasses(read(file)).filter((c) => !BUILT.includes(c) && !wordRe(c).test(code));
     assert.deepEqual(dead, [], `${file} styles classes nothing uses`);
   }
 });
