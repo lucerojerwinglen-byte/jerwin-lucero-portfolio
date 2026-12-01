@@ -15,10 +15,16 @@ export default function LinksPage() {
             <span className="count">{String(g.items.length).padStart(2, "0")}</span>
           </div>
           <div className="stack-v">
-            {g.items.map(({ label, sub, href, Icon }) => (
+            {g.items.map(({ label, sub, href, Icon, brand }) => (
               <a className="row" href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" key={href}>
-                <span className="link-tile" aria-hidden="true">
-                  <Icon size={18} />
+                <span className={`link-tile${brand ? " link-brand" : ""}`} aria-hidden="true">
+                  {brand ? (
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d={brand.path} />
+                    </svg>
+                  ) : (
+                    <Icon size={18} />
+                  )}
                 </span>
                 <span className="row-body">
                   <span className="row-title">{label}</span>

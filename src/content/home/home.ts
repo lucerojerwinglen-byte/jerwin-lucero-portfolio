@@ -7,7 +7,6 @@ import type { Credential } from "@/types/content";
 // Rule (PRODUCT.md): never fabricate. Every badge and stat cites its evidence; checked by home.test.ts.
 
 export type SectionId =
-  | "blog"
   | "projects"
   | "method"
   | "experience"
@@ -148,7 +147,6 @@ export const stackFilterGroups = ["Languages", "Testing", "Web", "Data & cloud"]
 export const affiliations: { name: string; role: string; source: string }[] = [];
 
 export const sections: Section[] = [
-  { id: "blog", title: "blog", more: { label: "All posts", href: "/blog" } },
   { id: "projects", title: "projects", more: { label: "All projects", href: "/projects" } },
   { id: "method", title: "how I work" },
   { id: "experience", title: "experience", more: { label: "Full history", href: "/experience" } },

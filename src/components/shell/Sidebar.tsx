@@ -13,24 +13,20 @@ import {
   Contrast,
   FileText,
   House,
-  Laptop,
   Layers,
   LayoutGrid,
   Link2,
   Mail,
   Menu,
-  Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
   User,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
 import { certTotal, toolsIUse } from "@/content/home/home";
 import { skills } from "@/content/data/skills";
-import { gear } from "@/content/home/pages";
 import { linkCount } from "@/content/home/links";
 import { usePresence } from "@/components/web/usePresence";
 import { DisplayPanel } from "@/components/home/DisplayPanel";
@@ -72,7 +68,6 @@ const MAIN: Item[] = [
   { href: "/", label: "Home", Icon: House },
   { href: "/projects", label: "Projects", Icon: LayoutGrid, count: projects.length },
   { href: "/about", label: "About me", Icon: User },
-  { href: "/blog", label: "Blog", Icon: Newspaper },
   { href: "/services", label: "Services", Icon: BriefcaseBusiness },
 ];
 
@@ -80,9 +75,7 @@ const MORE: Item[] = [
   { href: "/experience", label: "Experience", Icon: Briefcase },
   { href: "/stack", label: "Stack", Icon: Layers, count: stackCount },
   { href: "/certifications", label: "Certifications", Icon: Award, count: certTotal },
-  { href: "/collabs", label: "Collabs", Icon: Users },
   { href: "/links", label: "Links", Icon: Link2, count: linkCount },
-  { href: "/gear", label: "Gear", Icon: Laptop, count: gear.length || undefined },
   { href: "/resources", label: "Resources", Icon: FileText },
 ];
 

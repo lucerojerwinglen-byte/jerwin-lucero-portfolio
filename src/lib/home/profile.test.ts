@@ -40,14 +40,14 @@ test("Person data: every Anthropic certificate carries its verify link", () => {
 });
 
 test("llms.txt lists every project, every portfolio page and the contact email", () => {
-  const txt = llmsText([{ slug: "a-post", title: "A Post" }]);
+  const txt = llmsText();
   assert.match(txt, /^# Jerwin Glen A\. Lucero\n/);
   // Each project points at its Project sheet (#18), which is a real page for crawlers.
   for (const p of projects) assert.ok(txt.includes(`[${p.title}](${site.url}/projects/${p.slug})`), `missing ${p.title}`);
-  for (const page of ["/projects", "/experience", "/certifications", site.resumePdfPath, "/blog"]) {
+  for (const page of ["/projects", "/experience", "/certifications", site.resumePdfPath]) {
     assert.ok(txt.includes(`(${site.url}${page})`), `missing ${page}`);
   }
-  assert.ok(txt.includes(`[A Post](${site.url}/blog/a-post)`));
+  assert.doesNotMatch(txt, /\/blog/, "the blog is off the site (ADR 0020)");
   assert.ok(txt.includes(site.email));
   assert.ok(txt.includes("AI-native full-stack developer"));
 });

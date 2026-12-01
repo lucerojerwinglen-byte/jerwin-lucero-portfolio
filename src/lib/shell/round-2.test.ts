@@ -27,10 +27,8 @@ test("the shell lives in one shared layout, so a page change keeps the sidebar a
   assert.match(read("src/app/(shell)/layout.tsx"), /<Shell>\{children\}<\/Shell>/);
   assert.doesNotMatch(read("src/components/shell/Pages.tsx"), /<Shell>/, "PageShell still builds its own shell");
   assert.doesNotMatch(read("src/app/(shell)/page.tsx"), /<Shell>/, "the homepage still builds its own shell");
-  for (const p of ["about", "projects", "experience", "certifications", "stack", "services", "collabs", "links", "gear", "resources"])
+  for (const p of ["about", "projects", "experience", "certifications", "stack", "services", "links", "resources"])
     assert.ok(exists(`src/app/(shell)/${p}/page.tsx`), `${p} is outside the shared layout`);
-  assert.ok(exists("src/app/(shell)/blog/page.tsx"), "the blog list is outside the shared layout");
-  assert.ok(exists("src/app/(shell)/blog/[slug]/page.tsx"), "blog posts are inside the shared layout too (cleanup: Jerwin picked A)");
 });
 
 test("exactly like Mar Wie Ang: one pixel dissolve on the first load, content rising in on every page", () => {
@@ -58,13 +56,15 @@ test("/courses is gone, with nothing linking to it", () => {
 
 /* --------------------------------------------------------------- sidebar */
 
-test("sidebar A: five essentials up top in order, everything else under More", () => {
+test("sidebar A: the essentials up top in order, everything else under More", () => {
   const src = read("src/components/shell/Sidebar.tsx");
   const main = /const MAIN: Item\[\] = \[([\s\S]*?)\];/.exec(src)?.[1] ?? "";
   const more = /const MORE: Item\[\] = \[([\s\S]*?)\];/.exec(src)?.[1] ?? "";
   const labels = (s: string) => [...s.matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(labels(main), ["Home", "Projects", "About me", "Blog", "Services"]);
-  assert.deepEqual(labels(more), ["Experience", "Stack", "Certifications", "Collabs", "Links", "Gear", "Resources"]);
+  // Blog left the sidebar in ADR 0020.
+  assert.deepEqual(labels(main), ["Home", "Projects", "About me", "Services"]);
+  // Collabs and Gear left in ADR 0021.
+  assert.deepEqual(labels(more), ["Experience", "Stack", "Certifications", "Links", "Resources"]);
   assert.match(src, /aria-expanded=\{moreOpen\}/, "the More toggle must say whether it is open");
   assert.match(src, /aria-controls="nav-more"/);
 });

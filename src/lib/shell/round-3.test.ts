@@ -9,7 +9,6 @@ import { anthropicCerts, carousel, hero, offerings, stackRows } from "@/content/
 import { covers, workProjects } from "@/content/home/gallery";
 import { tenure } from "@/lib/home/tenure";
 import { projectStatus, publicLiveUrl } from "@/lib/home/status";
-import { featuredPost } from "@/lib/blog";
 import { logoFor } from "@/lib/logos";
 import { contactFormSchema } from "@/lib/validation";
 
@@ -23,9 +22,10 @@ const fn = (src: string, name: string) => new RegExp(`export (?:async )?function
 /* ------------------------------------------------------------------ order */
 
 // Round 5 (ADR 0017) removed the workflow section between the carousel and Experience.
-test("homepage order: hero, services, carousel, experience, work, stack, certs, blog, GitHub, let's build it", () => {
+// The blog left in ADR 0020.
+test("homepage order: hero, services, carousel, experience, work, stack, certs, GitHub, let's build it", () => {
   const page = read("src/app/(shell)/page.tsx");
-  const order = ["Identity", "Services", "ProjectCarousel", "Experience", "Work", "Stack", "Certifications", "Blog", "GitHubGraph", "LetsBuild", "Footer"];
+  const order = ["Identity", "Services", "ProjectCarousel", "Experience", "Work", "Stack", "Certifications", "GitHubGraph", "LetsBuild", "Footer"];
   const at = order.map((c) => page.indexOf(`<${c} />`));
   at.forEach((i, n) => assert.ok(i > 0, `<${order[n]} /> is missing`));
   assert.deepEqual([...at].sort((a, b) => a - b), at, "sections are out of order");
@@ -140,14 +140,6 @@ test("stack fans only real brand logos (the round-2 bug showed generic icons)", 
 test("certifications: Anthropic group with four real certificate thumbnails", () => {
   assert.equal(anthropicCerts.length, 4);
   for (const c of anthropicCerts) assert.ok(c.thumb && exists(c.thumb), `${c.title} has no thumbnail`);
-});
-
-/* ------------------------------------------------------------------- blog */
-
-test("blog: draft stubs never headline the homepage", () => {
-  const post = (slug: string, draft: boolean, date: string) => ({ slug, title: slug, date, excerpt: "", tags: [], minutes: 1, draft });
-  assert.equal(featuredPost([post("a", true, "2026-08-14"), post("b", true, "2026-08-10")]), undefined);
-  assert.equal(featuredPost([post("a", true, "2026-08-14"), post("b", false, "2026-08-10")])?.slug, "b");
 });
 
 /* --------------------------------------------------------- let's build it */

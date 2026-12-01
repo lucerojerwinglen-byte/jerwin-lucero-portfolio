@@ -18,6 +18,30 @@ const nextConfig: NextConfig = {
       destination: "/services",
       permanent: true,
     },
+    // Gear (six empty slots) and Collabs were removed in ADR 0021. Gear's old links go home,
+    // temporarily, so the page can return with real gear; Collabs merged into Services for good.
+    {
+      source: "/gear",
+      destination: "/",
+      permanent: false,
+    },
+    {
+      source: "/collabs",
+      destination: "/services",
+      permanent: true,
+    },
+    // The blog is off the site (ADR 0020). Old links land on the homepage; temporary (307), like
+    // /resume, so /blog can come back one day without browsers remembering the move forever.
+    {
+      source: "/blog",
+      destination: "/",
+      permanent: false,
+    },
+    {
+      source: "/blog/:slug*",
+      destination: "/",
+      permanent: false,
+    },
   ],
 };
 

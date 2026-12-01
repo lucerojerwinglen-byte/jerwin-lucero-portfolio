@@ -48,20 +48,6 @@ test("Webinars and Shop are gone; Consulting is now Services at /services", () =
   assert.match(read("src/app/(shell)/services/page.tsx"), /title="Services"/);
 });
 
-test("Writing is called Blog everywhere on the shell", () => {
-  assert.match(read("src/components/shell/Sidebar.tsx"), /href: "\/blog", label: "Blog"/);
-  assert.match(read("src/app/(shell)/blog/page.tsx"), /title="Blog"/);
-  assert.match(read("src/components/shell/Sections.tsx"), /<Head title="Blog"/);
-});
-
-test("Collabs is a real page with the approved pitch and a button that opens Contact", () => {
-  assert.ok(!exists("src/app/[soon]"), "the coming-soon route should be gone");
-  const src = read("src/app/(shell)/collabs/page.tsx");
-  assert.ok(src.includes("Your idea + my keyboard = something fun."));
-  assert.ok(src.includes("Want to build, partner or collab? Slide into my inbox and let’s make it happen."));
-  assert.match(src, /popoverTarget="contact"[\s\S]*Send me a message/);
-});
-
 test("the FAQ is gone from the homepage", () => {
   assert.ok(!exists("src/components/shell/Faq.tsx"), "Faq.tsx still exists");
   assert.doesNotMatch(read("src/app/(shell)/page.tsx"), /Faq/);

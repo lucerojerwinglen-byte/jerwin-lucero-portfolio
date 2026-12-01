@@ -202,24 +202,6 @@ test("carousel copy comes from the content files, not wording typed into the com
 
 /* -------------------------------------- the reference's content pages, as placeholders */
 
-// Services left this rule on 2026-12-01: /services now lists the seven services Jerwin approved
-// for the homepage (home.ts `offerings`), checked in services-page.test.ts.
-test("every content list starts empty: nothing on these pages is invented", async () => {
-  const pages = await import("@/content/home/pages");
-  for (const k of ["gear"] as const) {
-    assert.deepEqual(pages[k], [], `${k} must stay empty until Jerwin supplies real items`);
-  }
-});
-
-test("slots are labelled as slots and only render while their list is empty", () => {
-  const src = read("src/components/shell/Pages2.tsx");
-  for (const label of ["Gear slot"]) {
-    assert.ok(src.includes(label), label);
-  }
-  // Each list renders its real items when it has any, and slots only otherwise (Courses and Reviews went in round 2).
-  assert.equal((src.match(/items\.length\s*\?\s*items\.map/g) ?? []).length, 1);
-});
-
 test("the inquiry form posts to /api/contact without tripping its honeypot, and fits its limit", () => {
   const src = read("src/components/shell/Inquiry.tsx");
   assert.match(src, /fetch\("\/api\/contact"/);
@@ -254,13 +236,6 @@ test("the folder tree puts folders before files, each alphabetical", async () =>
   const tree = toTree(["b.md", "docs/z.md", "a.md", "docs/adr/1.md"]);
   assert.deepEqual(tree.map((n) => n.name), ["docs", "a.md", "b.md"]);
   assert.deepEqual(tree[0].children!.map((n) => n.name), ["adr", "z.md"]);
-});
-
-test("reading time is words / 200, rounded up, at least one minute", async () => {
-  const { readingMinutes } = await import("@/lib/blog");
-  assert.equal(readingMinutes(""), 1);
-  assert.equal(readingMinutes("word ".repeat(200)), 1);
-  assert.equal(readingMinutes("word ".repeat(201)), 2);
 });
 
 test("on phones only the homepage has the top bar; inner pages hide the sidebar and lead with Home", () => {

@@ -6,7 +6,6 @@ import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
 import { skills } from "@/content/data/skills";
 import { site } from "@/content/data/site";
-import { formatPostDate } from "@/lib/blog";
 
 // #27 (ADR 0011): the /resume page is retired. The PDF stays as a frozen file.
 const root = process.cwd();
@@ -52,11 +51,6 @@ test("nothing on the site links to /resume any more", () => {
     .flatMap(files)
     .filter((p) => /\.(tsx?|txt)$/.test(p) && !p.endsWith(".test.ts"));
   for (const f of src) assert.doesNotMatch(read(f), /["'`]\/resume["'`#]/, f);
-});
-
-test("blog dates print as '4 Nov 2026', with no timezone drift", () => {
-  assert.equal(formatPostDate("2026-11-04"), "4 Nov 2026");
-  assert.equal(formatPostDate("2027-01-31"), "31 Jan 2027");
 });
 
 test("every skill's evidence points at a project or job that exists", () => {

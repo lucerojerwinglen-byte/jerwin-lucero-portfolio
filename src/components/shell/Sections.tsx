@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, FileText, Lock } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Award, FileText, Lock } from "lucide-react";
 import { Logo, LogoMark } from "@/components/home/Logo";
 import { brandOnly, displayName, requireLogo } from "@/lib/logos";
 import { parseHero } from "@/lib/home/hero";
@@ -21,7 +21,6 @@ import {
   stackRows,
 } from "@/content/home/home";
 import { carouselShots, covers, gallery, highlighted, workProjects } from "@/content/home/gallery";
-import { featuredPost, getAllPosts, type PostMeta } from "@/lib/blog";
 import { getContributions } from "@/lib/github";
 import { DitherPortrait } from "./DitherPortrait";
 import { FeatureSky } from "./FeatureSky";
@@ -448,61 +447,6 @@ export function Certifications() {
           );
         })}
       </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------- blog */
-
-/** "Oct 12, 2026", the reference's date style. */
-const postDate = (d: string) =>
-  new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-
-/** A post: thumbnail tile, date, title, excerpt, reading time. Used by /blog. */
-export function PostRow({ p }: { p: PostMeta }) {
-  return (
-    <Link className="row post-row" href={`/blog/${p.slug}`}>
-      <span className="thumb" aria-hidden="true" />
-      <div className="post-body">
-        <span className="post-meta">{postDate(p.date)}</span>
-        <span className="post-title">{p.title}</span>
-        <span className="post-sub">{p.excerpt}</span>
-        <span className="post-meta">Read · {p.minutes} min</span>
-      </div>
-    </Link>
-  );
-}
-
-/**
- * Blog (round 3, V2Blog1): one featured post, cover left and story right. Draft stubs never
- * headline the homepage, so the section stays away until a real post exists.
- */
-export function Blog() {
-  const p = featuredPost(getAllPosts());
-  if (!p) return null;
-  return (
-    <section className="stack-v gap-16" id="blog">
-      <Head title="Blog" href="/blog" count="All posts" />
-      <Link className="blog-feature" href={`/blog/${p.slug}`}>
-        <span className="blog-cover">
-          {/* eslint-disable-next-line @next/next/no-img-element -- pixel art cover */}
-          <img src="/images/covers/team-ops-suite.png" alt="" />
-          {p.tags[0] && <span className="work-kind">{p.tags[0]}</span>}
-        </span>
-        <span className="blog-text">
-          <span className="post-meta">
-            {postDate(p.date)} · {p.minutes} min read
-          </span>
-          <span className="blog-title">{p.title}</span>
-          <span className="post-sub">{p.excerpt}</span>
-          <span className="blog-go">
-            Read the story
-            <span aria-hidden="true">
-              <ArrowRight size={14} />
-            </span>
-          </span>
-        </span>
-      </Link>
     </section>
   );
 }

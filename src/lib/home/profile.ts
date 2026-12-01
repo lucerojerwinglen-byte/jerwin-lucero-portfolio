@@ -58,8 +58,8 @@ export function personJsonLd() {
   };
 }
 
-/** /llms.txt (llmstxt.org format). Posts are passed in so this stays a pure function. */
-export function llmsText(posts: { slug: string; title: string }[]): string {
+/** /llms.txt (llmstxt.org format). The blog and its posts left with the blog (ADR 0020). */
+export function llmsText(): string {
   const u = site.url;
   const link = (title: string, path: string, note?: string) => `- [${title}](${u}${path})${note ? `: ${note}` : ""}`;
   return [
@@ -76,15 +76,10 @@ export function llmsText(posts: { slug: string; title: string }[]): string {
     link("Experience", "/experience", "jobs and the tech stack"),
     link("Certifications", "/certifications", "credentials, with verify links"),
     link("Résumé PDF", site.resumePdfPath, "two-page résumé"),
-    link("Blog", "/blog"),
     "",
     "## Projects",
     "",
     ...projects.map((p) => link(p.title, `/projects/${p.slug}`, p.description)),
-    "",
-    "## Posts",
-    "",
-    ...posts.map((p) => link(p.title, `/blog/${p.slug}`)),
     "",
   ].join("\n");
 }

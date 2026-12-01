@@ -66,23 +66,6 @@ test("Poke writes go through the server's secret key, and failures are reported,
   assert.match(button, /shownAfterBatch\(/);
 });
 
-/* ------------------------------------------------------------ blog posts in the shell */
-
-test("blog posts open inside the shared shell (Jerwin's pick A), not on the old paper sheet", () => {
-  assert.ok(exists("src/app/(shell)/blog/[slug]/page.tsx"), "the post page is outside the shared layout");
-  assert.ok(!exists("src/app/blog"), "the old outside-the-shell blog route is still there");
-  const page = read("src/app/(shell)/blog/[slug]/page.tsx");
-  assert.match(page, /<PageShell[^>]*back=\{\{ href: "\/blog", label: "Blog" \}\}/, "Back should go to Blog");
-  assert.match(page, /generateMetadata/, "posts lost their title and description for search and shares");
-  assert.match(page, /className="post-prose"/, "post text needs its own class: .post-body belongs to the blog list rows");
-  assert.doesNotMatch(page, /className="sheet|article-wrap|<style>/, "no paper sheet classes and no inline styles");
-  const css = read("src/styles/shell.css");
-  assert.match(css, /\.post-prose \{/, "post text styles belong in shell.css");
-  // Review finding: reusing .post-body pulled every blog list row up 48px.
-  assert.equal((css.match(/^\s*\.post-body \{/gm) ?? []).length, 1, "only the blog list row may define .post-body");
-  assert.doesNotMatch(read("src/app/(shell)/layout.tsx"), /except blog posts/, "the layout comment still says posts are outside");
-});
-
 /* ------------------------------------------------------------ link-preview image */
 
 test("the link preview is Mayon at night (Jerwin's pick A): a fixed 1200x630 PNG, not the résumé sheet", async () => {

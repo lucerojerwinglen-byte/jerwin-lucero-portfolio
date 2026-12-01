@@ -19,7 +19,7 @@ const luma = (r: number, g: number, b: number) => (0.2126 * r + 0.7152 * g + 0.0
 /**
  * Redraw `img` into `canvas` as ordered-dithered greys, `dot` CSS pixels per dot,
  * fitted inside the canvas's parent box (like object-fit: contain). Transparent source
- * pixels stay transparent, so a cut-out keeps its edge. Shared by the portrait and gear.
+ * pixels stay transparent, so a cut-out keeps its edge. Used by the portrait.
  */
 export function ditherImage(img: HTMLImageElement, canvas: HTMLCanvasElement, dot = DOT) {
   const box = canvas.parentElement?.getBoundingClientRect();

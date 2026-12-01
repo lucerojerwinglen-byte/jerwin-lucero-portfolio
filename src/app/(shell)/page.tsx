@@ -1,6 +1,5 @@
 import { personJsonLd } from "@/lib/home/profile";
 import {
-  Blog,
   Certifications,
   Experience,
   Footer,
@@ -14,7 +13,7 @@ import {
 } from "@/components/shell/Sections";
 
 // The homepage (round 3, ADR 0015; round 5, ADR 0017): who, what I build, the headline projects, then
-// the proof (experience, more work, stack, certificates, writing, GitHub) and a way to start.
+// the proof (experience, more work, stack, certificates, GitHub) and a way to start.
 // Nothing here needs hand-updating to stay true: durations and counts are computed.
 export const revalidate = 86400; // the GitHub graph refreshes daily
 
@@ -36,7 +35,6 @@ export default function Home() {
       <Work />
       <Stack />
       <Certifications />
-      <Blog />
       <GitHubGraph />
       <LetsBuild />
       <Footer />

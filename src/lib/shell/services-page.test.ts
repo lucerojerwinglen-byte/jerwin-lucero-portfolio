@@ -22,8 +22,11 @@ test("/services shows the seven homepage services as pixel cards, then the inqui
 test("/services has no placeholders, prices or extras", () => {
   const src = page();
   assert.doesNotMatch(src, /Service slot|Coming soon|Quoted per project|₱|How it works|Questions/);
-  const pages = read("src/content/home/pages.ts");
-  assert.doesNotMatch(pages, /export const services\b|interface Service\b|services: \d/, "the old empty price list is still there");
-  assert.doesNotMatch(read("src/components/shell/Pages2.tsx"), /export function Services\b/);
+  // pages.ts and Pages2.tsx went with Gear (ADR 0021); while they exist, the old list must not.
+  const gone = (f: string, re: RegExp, why: string) => {
+    if (existsSync(join(process.cwd(), f))) assert.doesNotMatch(read(f), re, why);
+  };
+  gone("src/content/home/pages.ts", /export const services\b|interface Service\b|services: \d/, "the old empty price list is still there");
+  gone("src/components/shell/Pages2.tsx", /export function Services\b/, "the old services grid is still there");
   assert.ok(!existsSync(join(process.cwd(), "src/components/shell/ServiceArt.tsx")), "the slot art is unused");
 });
