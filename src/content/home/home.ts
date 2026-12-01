@@ -62,20 +62,6 @@ export const recommendations: Recommendation[] = [
   { kind: "placeholder", quote: "Recommendation slot. References available on request." },
 ];
 
-export type FeaturedCard =
-  | { kind: "project"; slug: string; icon: { file: string } | { generic: "layers" } }
-  | { kind: "placeholder"; title: string; text: string };
-
-/**
- * The fanned cards in 02 projects (ADR 0006). Barato is off the cards but stays in the content
- * layer (résumé, /projects). CPT Tools gets a generic icon: its real icon is the employer's mark.
- */
-export const featured: FeaturedCard[] = [
-  { kind: "project", slug: "lovewin", icon: { file: "/logos/projects/lovewin.png" } },
-  { kind: "project", slug: "team-ops-suite", icon: { generic: "layers" } },
-  { kind: "placeholder", title: "Next app", text: "Something new is in the works. Check back soon." },
-];
-
 /**
  * Anthropic Education certificates (Skilljar), newest first. Website only: the résumé's credentials
  * list and PDF are unchanged. Each has a verify page and a PDF copy in public/certificates/.

@@ -5,7 +5,7 @@ import { education } from "@/content/data/education";
 import { credentials } from "@/content/data/credentials";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { affiliations, badges, featured, issuerLogo, issuerLogos, jobFacts, numberSections, recommendations } from "./home";
+import { affiliations, badges, issuerLogo, issuerLogos, jobFacts, numberSections, recommendations } from "./home";
 import { experience } from "@/content/data/experience";
 
 // ADR 0005 + PRODUCT.md: every claim on the homepage is checkable, nothing is invented.
@@ -59,19 +59,10 @@ test("affiliations, if any, each have a source link", () => {
 
 // ── ADR 0006 ──
 
-test("homepage cards are Lovewin, CPT Tools and a next-app placeholder; Barato is not a card", () => {
-  assert.deepEqual(
-    featured.map((c) => (c.kind === "project" ? c.slug : c.kind)),
-    ["lovewin", "team-ops-suite", "placeholder"],
-  );
-  assert.ok(projects.some((p) => p.slug === "barato"), "Barato must stay in the content layer (résumé, /projects)");
-});
-
-test("CPT Tools is named and never carries an employer logo", () => {
-  const cpt = projects.find((p) => p.slug === "team-ops-suite");
-  assert.equal(cpt?.title, "CPT Tools");
-  const card = featured.find((c) => c.kind === "project" && c.slug === "team-ops-suite");
-  assert.ok(card && card.kind === "project" && "generic" in card.icon, "CPT Tools must use a generic icon");
+test("the old fanned cards are gone (follow-up): Barato and CPT Tools live on in the content layer", async () => {
+  assert.ok(!("featured" in (await import("./home"))), "home.ts still exports the unused featured cards");
+  assert.ok(projects.some((p) => p.slug === "barato"), "Barato must stay in the content layer (/projects)");
+  assert.equal(projects.find((p) => p.slug === "team-ops-suite")?.title, "CPT Tools");
 });
 
 test("every credential issuer has a logo file, or uses initials on purpose (null)", () => {
