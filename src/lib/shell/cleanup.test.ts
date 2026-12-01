@@ -15,6 +15,12 @@ test("used-in.ts is gone: nothing imports it since the homepage Stack lost its '
   assert.doesNotMatch(read("src/content/data/skills.ts"), /powers the homepage Stack/, "skills.ts comment still claims the homepage uses usedIn");
 });
 
+test("packages only the removed blog and résumé used are uninstalled (follow-up)", () => {
+  const pkg = JSON.parse(read("package.json"));
+  const all = { ...pkg.dependencies, ...pkg.devDependencies };
+  for (const name of ["gray-matter", "next-mdx-remote", "@tailwindcss/typography"]) assert.ok(!(name in all), `${name} is still installed`);
+});
+
 /* ------------------------------------------------------------ old links */
 
 test("/consulting (renamed in round 1) redirects to /services; /shop stays deleted", async () => {
