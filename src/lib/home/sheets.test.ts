@@ -40,7 +40,7 @@ test("every project row links to its case study", () => {
   // The whole row is the link, on the homepage and on /projects (which reuses the same row).
   assert.match(
     read("src/components/shell/Sections.tsx"),
-    /<Link className=\{`row\$\{hl \? " row-highlight" : ""\}`\} href=\{`\/projects\/\$\{p\.slug\}`\}/,
+    /<Link className=\{`row project-row\$\{hl \? " row-highlight" : ""\}`\} href=\{`\/projects\/\$\{p\.slug\}`\}/,
   );
   assert.match(read("src/components/shell/Pages.tsx"), /<div id=\{p\.slug\} key=\{p\.slug\}>\s*<ProjectRow p=\{p\} \/>/);
 });

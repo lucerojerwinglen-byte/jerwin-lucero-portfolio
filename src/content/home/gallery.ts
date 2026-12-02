@@ -42,7 +42,22 @@ export const covers: Record<string, { src: string; alt: string }> = {
   "filipino-cuisine-association-analysis": { src: "/images/covers/filipino-cuisine-association-analysis.png", alt: "Pixel art of a steaming bowl" },
   "inventory-management-system": { src: "/images/covers/inventory-management-system.png", alt: "Pixel art of shelves" },
   revelio: { src: "/images/covers/revelio.png", alt: "Pixel art of a magnifier" },
+  // ADR 0024: the /projects rows use a cover for every project that has no app icon.
+  barato: { src: "/images/covers/barato.png", alt: "Pixel art of a burger and a peso coin" },
+  "team-ops-suite": { src: "/images/covers/team-ops-suite.png", alt: "Pixel art of a spreadsheet becoming app tiles" },
 };
+
+/**
+ * The picture on a /projects row (ADR 0024): the real app icon where there is one (Lovewin, Tambi,
+ * on their brand colour), otherwise the project's dithered cover.
+ */
+export function thumbOf(slug: string): { src: string; alt: string; icon: boolean; bg?: string } {
+  const shot = carouselShots[slug];
+  if (shot?.logo) return { src: shot.src, alt: shot.alt, icon: true, bg: shot.bg };
+  const cover = covers[slug];
+  if (!cover) throw new Error(`gallery.ts: no icon or cover for project "${slug}"`);
+  return { ...cover, icon: false };
+}
 
 /** The Work grid: every project not in the carousel, the CPT dashboard first (it gets the wide slot). */
 export const workProjects = projects

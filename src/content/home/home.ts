@@ -38,7 +38,7 @@ export function numberSections<T extends { hidden?: boolean }>(sections: T[]): (
  */
 export const hero = {
   paragraphs: [
-    "I’m an {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    "I’m a {software engineer} who loves turning *ideas* into apps people actually use. I’m genuinely excited about what [Claude+ChatGPT+Gemini|AI] makes possible, and I learn best by *building* the real thing and watching people use it.",
     "Always *curious*, always *learning*, always *believing* in what’s next.",
   ],
 };
@@ -47,7 +47,7 @@ export const hero = {
 export const badges = [
   { title: "Cum Laude", sub: "BS Computer Science", evidence: "BS Computer Science, Cum Laude" },
   { title: "Civil Service", sub: "Professional level", evidence: "Civil Service Exam, Professional Level" },
-  { title: "App Builders PH", sub: "Lovewin · listed", evidence: "Listed on App Builders PH" },
+  { title: "App Builders PH", sub: "Lovewin and Tambi · listed", evidence: "Listed on App Builders PH" },
 ];
 
 export type Recommendation =

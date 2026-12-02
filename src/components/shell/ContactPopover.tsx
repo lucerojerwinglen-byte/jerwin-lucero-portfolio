@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/content/data/site";
+import { play } from "@/lib/shell/sound";
 
 type State = "idle" | "sending" | "sent";
 
@@ -56,9 +57,11 @@ export function ContactPopover() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error ?? "Could not send that. Try email instead.");
       setState("sent");
+      play("ui", "success", 0.5);
       form.reset();
     } catch (err) {
       setState("idle");
+      play("ui", "error", 0.4);
       setError(err instanceof Error ? err.message : "Could not send that. Try email instead.");
     }
   }

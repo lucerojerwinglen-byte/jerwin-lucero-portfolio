@@ -28,7 +28,7 @@ test("Reduce motion does what the OS setting does: no animations, transitions or
   // The canvas pieces animate from JS, so CSS can't stop them: they're hidden instead.
   assert.match(
     home,
-    /:root\[data-motion="reduce"\] :is\(\.dither-cover, \.click-burst, \.poke-float\)\s*\{\s*display: none;/,
+    /:root\[data-motion="reduce"\] :is\(\.dither-cover, \.click-burst, \.poke-fx\)\s*\{\s*display: none;/,
   );
 });
 

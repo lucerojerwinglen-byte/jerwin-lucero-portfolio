@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { reducedMotion } from "@/lib/shell/dither";
 import { PixelArt, type ArtKind } from "./PixelArt";
 
@@ -130,6 +131,9 @@ export function ServicesRail({ items }: { items: Item[] }) {
         <h2 className="label" id="services-h">
           What I can build for you
         </h2>
+        <Link className="count underline" href="/services">
+          Services →
+        </Link>
       </div>
       <div
         className={`rail${dragging ? " dragging" : ""}`}

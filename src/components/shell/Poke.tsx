@@ -1,17 +1,72 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { safeLocalStorage } from "@/lib/home/storage";
+import { reducedMotion } from "@/lib/shell/dither";
 import { MAX_BATCH, shownAfterBatch, type BatchResult } from "@/lib/shell/poke";
+import { play } from "@/lib/shell/sound";
+import { createWebFx, drawWebGlyph, SHOT, type WebFx } from "@/lib/shell/web-fx";
 
 const KEY = "pokes";
-/** What floats up out of the button: text, or a picture when it starts with "/". */
-const CONFETTI = ["+1", "👋", "👉", "/images/jerwin-nocap.webp"];
+const still = () => reducedMotion() || document.documentElement.getAttribute("data-motion") === "reduce";
+
+/**
+ * The number, as an odometer: on a single +1 the old digits roll up and out while the new ones
+ * roll in, in the web red, then settle to ink. Anything else (the first value, a server total,
+ * reduced motion) just sets the text.
+ */
+function Odometer({ value }: { value: number | null }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const shown = useRef<number | null>(null);
+  useEffect(() => {
+    const el = box.current;
+    const cur = el?.firstElementChild as HTMLElement | null;
+    if (!el || !cur) return;
+    const text = value === null ? "–" : value.toLocaleString();
+    const rolls = shown.current !== null && value === shown.current + 1 && !still() && el.childElementCount === 1;
+    shown.current = value;
+    if (!rolls) {
+      cur.textContent = text;
+      return;
+    }
+    const next = document.createElement("span");
+    next.textContent = text;
+    next.className = "odo-next";
+    el.append(next);
+    const ease = "cubic-bezier(.3,.9,.3,1)";
+    const red = getComputedStyle(document.documentElement).getPropertyValue("--web").trim();
+    const ink = getComputedStyle(el).color;
+    cur.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 300, delay: SHOT, easing: ease, fill: "both" });
+    next
+      .animate(
+        [
+          { transform: "translateY(100%)", color: red },
+          { transform: "none", color: red, offset: 0.55 },
+          { transform: "none", color: ink },
+        ],
+        { duration: 520, delay: SHOT, easing: ease, fill: "both" },
+      )
+      .finished.then(() => {
+        cur.getAnimations().forEach((a) => a.cancel());
+        cur.textContent = shown.current === null ? "–" : shown.current.toLocaleString(); // the latest, if clicks piled up
+        next.remove();
+      })
+      .catch(() => undefined); // cancelled by a newer value: that one sets the text
+  }, [value]);
+  return (
+    <span className="odo" ref={box} aria-live="polite">
+      <span>–</span>
+    </span>
+  );
+}
 
 type Mode = "global" | "local";
 
 /**
- * A pointless button, on purpose: somewhere on the page that just answers you.
+ * A pointless button, on purpose, in Spider-Man's clothes (ADR 0027): "Thwip!" shoots a dithered
+ * web from the button to a spot on the page, where it lands, tightens, hangs, and dissolves. Hovering
+ * it makes the page's edge tingle. Drawn by `web-fx.ts`; the sounds are the arcade pack.
  *
  * Global mode: the site-wide total for this month, from /api/poke. Clicks count instantly
  * on screen and are sent in batches — after a 1s pause, at 50, or when the tab is hidden
@@ -27,6 +82,29 @@ export function Poke() {
   const pending = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const modeRef = useRef<Mode | null>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const glyph = useRef<HTMLCanvasElement>(null);
+  const layer = useRef<HTMLCanvasElement>(null);
+  const fx = useRef<WebFx | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const lastSense = useRef(-Infinity);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMounted(true), []);
+
+  // The web's canvas is a full-page layer in <body> (a fixed layer inside the sidebar could be clipped).
+  useEffect(() => {
+    if (!mounted || !layer.current) return;
+    const f = createWebFx(layer.current, () => btn.current, () => play("poke", "drop", 0.3));
+    fx.current = f;
+    const onResize = () => f.resize();
+    window.addEventListener("resize", onResize);
+    if (glyph.current && btn.current) drawWebGlyph(glyph.current, getComputedStyle(btn.current).color);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      f.destroy();
+      fx.current = null;
+    };
+  }, [mounted]);
 
   function flush() {
     clearTimeout(timer.current);
@@ -86,7 +164,7 @@ export function Poke() {
     return () => document.removeEventListener("visibilitychange", onHide);
   }, []);
 
-  const poke = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const poke = () => {
     setCount((c) => (c ?? 0) + 1);
     if (modeRef.current === "local") {
       const s = safeLocalStorage();
@@ -102,37 +180,49 @@ export function Poke() {
       else timer.current = window.setTimeout(flush, 1000);
     }
 
-    const box = e.currentTarget.getBoundingClientRect();
-    const float = document.createElement("span");
-    float.className = "poke-float";
-    float.style.left = `${box.left + box.width / 2}px`;
-    float.style.top = `${box.top}px`;
-    float.style.setProperty("--dx", `${60 * Math.random() - 30}px`);
-    float.style.setProperty("--r", `${40 * Math.random() - 20}deg`);
-    const pick = CONFETTI[Math.floor(Math.random() * CONFETTI.length)];
-    if (pick.startsWith("/")) {
-      const img = document.createElement("img");
-      img.src = pick;
-      img.alt = "";
-      img.className = "poke-face";
-      float.append(img);
-    } else float.textContent = pick;
-    document.body.append(float);
-    setTimeout(() => float.remove(), 900);
+    if (still()) return; // reduced motion: the number changes, nothing flies
+    const el = btn.current;
+    el?.animate(
+      [
+        { transform: "scale(1)" },
+        { transform: "scale(.92,.86) translateY(2px)", offset: 0.22 },
+        { transform: "scale(1.05,1.08) translateY(-1px)", offset: 0.55 },
+        { transform: "scale(.99)", offset: 0.8 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" },
+    );
+    play("poke", "thwip", 0.6);
+    fx.current?.shoot();
+  };
+
+  // Spider-sense: a tingle when the pointer arrives. Not on touch, not more than once in 2 s.
+  const sense = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch" || still()) return;
+    const now = performance.now();
+    if (now - lastSense.current < 2000) return;
+    lastSense.current = now;
+    fx.current?.sense();
+    btn.current?.animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-1.5px)" }, { transform: "translateX(1.5px)" }, { transform: "translateX(-1px)" }, { transform: "translateX(0)" }],
+      { duration: 200 },
+    );
+    play("poke", "hover", 0.2);
   };
 
   return (
     <div className="poke">
       <div className="sidebar-foot-text">
-        <span>{mode === "local" ? "Your pokes" : "Pokes this month"}</span>
-        <span className="sidebar-foot-place" aria-live="polite">
-          {count === null ? "–" : count.toLocaleString()}
+        <span>{mode === "local" ? "Your webs" : "Webs this month"}</span>
+        <span className="sidebar-foot-place">
+          <Odometer value={count} />
         </span>
       </div>
-      <button type="button" className="sidebar-cta poke-btn" onClick={poke}>
-        <span aria-hidden="true">👉</span>
-        Poke
+      <button ref={btn} type="button" className="sidebar-cta poke-btn" onClick={poke} onPointerEnter={sense}>
+        <canvas ref={glyph} className="poke-glyph" aria-hidden="true" />
+        Thwip!
       </button>
+      {mounted && createPortal(<canvas ref={layer} className="poke-fx" aria-hidden="true" />, document.body)}
     </div>
   );
 }

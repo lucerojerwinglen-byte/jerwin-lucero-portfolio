@@ -23,7 +23,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "Supabase"],
     liveUrl: "https://tambiapp.vercel.app",
     details:
-      "Save an item by sharing a shop link, and it sorts itself into piles. Buy or Bye swipes, Picks boards, a payday budget, price watch and friends who vote Buy or Skip. Launched publicly in Nov 2026 after a soft launch with test users, a guided tour, Taglish help and a security review.",
+      "Save an item by sharing a shop link, and it sorts itself into piles. Buy or Bye swipes, Picks boards, a payday budget, price watch and friends who vote Buy or Skip. Launched publicly in Nov 2026 after a soft launch with test users, a guided tour, Taglish help and a security review. Listed on App Builders PH.",
     note: "The duck holding the orange bag is Tambi.",
     section: "selected",
     year: 2026,

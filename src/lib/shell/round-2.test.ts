@@ -56,26 +56,31 @@ test("/courses is gone, with nothing linking to it", () => {
 
 /* --------------------------------------------------------------- sidebar */
 
-test("sidebar A: the essentials up top in order, everything else under More", () => {
+// ADR 0023 replaced "Main + More" with three labelled groups, every page always visible.
+test("sidebar: three labelled groups (Me, Work, Toolkit) list every page, with no More fold", () => {
   const src = read("src/components/shell/Sidebar.tsx");
-  const main = /const MAIN: Item\[\] = \[([\s\S]*?)\];/.exec(src)?.[1] ?? "";
-  const more = /const MORE: Item\[\] = \[([\s\S]*?)\];/.exec(src)?.[1] ?? "";
-  const labels = (s: string) => [...s.matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
-  // Blog left the sidebar in ADR 0020.
-  assert.deepEqual(labels(main), ["Home", "Projects", "About me", "Services"]);
-  // Collabs and Gear left in ADR 0021.
-  assert.deepEqual(labels(more), ["Experience", "Stack", "Certifications", "Links", "Resources"]);
-  assert.match(src, /aria-expanded=\{moreOpen\}/, "the More toggle must say whether it is open");
-  assert.match(src, /aria-controls="nav-more"/);
+  const groups = /const GROUPS: Group\[\] = \[([\s\S]*?)\n\];/.exec(src)?.[1] ?? "";
+  const names = [...groups.matchAll(/title: "([^"]+)"/g)].map((m) => m[1]);
+  const labels = [...groups.matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(names, ["Me", "Work", "Toolkit"]);
+  // Blog left in ADR 0020; Collabs and Gear in ADR 0021.
+  assert.deepEqual(labels, [
+    "Home", "About me", "Services",
+    "Projects", "Experience", "Links",
+    "Stack", "Certifications", "Resources",
+  ]);
+  assert.doesNotMatch(src, /moreOpen|nav-more|const MORE/, "the More fold is gone");
+  assert.doesNotMatch(read("src/styles/shell.css"), /\.nav-more/, "the More styles are gone");
+  assert.match(src, /className="nav-label"/, "each group shows its label");
 });
 
 /* ------------------------------------------------------------------ hero */
 
-test("the bio is the approved hero: an AI-native full-stack developer, typed in a pill, with logo pills", () => {
+test("the bio is the approved hero: a software engineer, typed in a pill, with a logo stack for AI", () => {
   assert.equal(
     hero.paragraphs[0],
-    // Round 3 (ADR 0015) fixed the article: "an AI-native".
-    "I’m an {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    // ADR 0024 (2026-12-02): general-purpose bio, Jerwin picked option A.
+    "I’m a {software engineer} who loves turning *ideas* into apps people actually use. I’m genuinely excited about what [Claude+ChatGPT+Gemini|AI] makes possible, and I learn best by *building* the real thing and watching people use it.",
   );
   assert.equal(hero.paragraphs[1], "Always *curious*, always *learning*, always *believing* in what’s next.");
   const sections = read("src/components/shell/Sections.tsx");

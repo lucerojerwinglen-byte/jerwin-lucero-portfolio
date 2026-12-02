@@ -16,9 +16,6 @@ credentials). The single source for every page. (Since ADR 0011 it no longer fee
 `application/source/cv-general.html` (untracked). Nothing in the repo regenerates it (ADR 0011):
 reprint and replace the file by hand when the CV changes. No phone number. `/resume` redirects here.
 
-**Presence indicator**:
-The live "N reading" count in the sidebar foot, via Supabase Realtime. Hidden if unconfigured.
-
 **Contact form**:
 The reply form in "say hello" on the homepage, backed by Resend. Degrades gracefully if keys are missing.
 
@@ -41,9 +38,10 @@ jedtan.dev (ADR 0012): `DealList` / `DealRow` in `Deal.tsx`, maths in `src/lib/s
 Only on /experience's job rows now: the homepage Experience timeline has its own grey stack (ADR 0016)
 and Stack no longer deals (ADR 0019). `--spring` is the same spring as a CSS easing.
 
-**More (sidebar)**:
-The fold under the sidebar's four main links (ADR 0012) holding the other pages (Experience,
-Stack, Certifications, Links, Resources since ADR 0021); it opens by itself on one of them.
+**Nav groups (sidebar)**:
+The sidebar's three labelled groups (ADR 0023): Me (Home, About me, Links), Work (Projects,
+Experience, Services), Toolkit (Stack, Certifications, Resources). All nine pages always show;
+the old "More" fold (ADR 0012) is gone.
 
 **Dither**:
 Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/lib/shell/`).
@@ -52,9 +50,17 @@ Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/l
 Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`).
 
 **Poke**:
-The sidebar button that floats an emoji and adds to a site-wide total per Manila month
-(`/api/poke`, Supabase `add_pokes`, 1-50 per call). Without Supabase configured it counts only
-the visitor's own pokes and says "Your pokes".
+The sidebar "Thwip!" button (ADR 0027): shoots a dithered web across the page and adds to a site-wide
+total per Manila month ("Webs this month"; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
+Supabase configured it counts only the visitor's own webs and says "Your webs". Drawing: `web-fx.ts`.
+
+**Interface sounds**:
+Hover and click sounds (ADR 0028): `sound.ts`, `SoundEvents.tsx`, files in `public/sounds/`. Off until
+the first click; a mute button in the sidebar foot; silent for reduced motion.
+
+**Scroll reveal**:
+Below-the-fold rows, cards and pictures appear once as they scroll into view (ADR 0029,
+`ScrollReveal.tsx`, `data-rv` attributes, CSS under `html.rv`).
 
 **Mayon**:
 The page background behind every shell page (ADR 0009): Mayon at night above a sea of clouds,
@@ -71,7 +77,7 @@ standing in for real content that doesn't exist yet. Never carries a person's na
 
 **Portfolio pages**:
 `/projects`, `/experience`, `/stack`, `/certifications`, `/services`, `/links`, `/resources`
-(ADR 0006, 0018-0022): the "see more" pages in the homepage style, so visitors stay on the
+(ADR 0006, 0018-0026): the "see more" pages in the homepage style, so visitors stay on the
 portfolio. Removed: /blog (0020), /gear and /collabs (0021); their old links redirect.
 
 **Logo**:
@@ -80,22 +86,22 @@ A brand mark shown in its own colours next to its name (`<Logo name>`), resolved
 A **generic** logo is a lucide icon for things that aren't brands (SQL, NLP, AES-GCM).
 
 **Stack**:
-No longer a homepage section. The tools live on /stack (see Where I used it, ADR 0019) and as
-plain chip rows under /experience. The old filter-and-tag explorer (`StackExplorer.tsx`) went
-with the re-skin (ADR 0008).
+No longer a homepage section. The tools live on /stack as plain animated chip rows (ADR 0024;
+the pick-a-tool panel of ADR 0019 is gone), not on /experience. The old filter-and-tag explorer
+(`StackExplorer.tsx`) went with the re-skin (ADR 0008).
 
-**Where I used it** (/stack, ADR 0019):
-Picking a tool with a dot lists the projects and jobs it was used in, from `usedIn` in
-`skills.ts` (`StackUsage.tsx`). Tools with nowhere to point stay plain chips.
+**Dithered art** (`scripts/make-art.mjs`, ADR 0024-0026):
+Pictures drawn with the site's Bayer step and committed as PNGs: Barato's cover, the About icons,
+the Links tiles and the Resources channel letters (`public/images/art/`). Black-on-clear files carry
+the `.art` class (dark mode flips them); covers follow the existing light-on-dark rule.
 
 **Tools I use** (`toolsIUse` in `home.ts`):
 The daily tools (Claude Code, VS Code, Obsidian…): a group on /stack and on /resources, by name.
 Website-only: not in `skills.ts`, so the résumé and PDF don't change.
 
-**Resources files** (ADR 0022):
-Jerwin's own Claude Code skills and playbook files in `public/resources/`, copied from his vault
-by `scripts/copy-resources.ts <vault>` with private details swapped for neutral words; a test
-fails if any reach the folder. Re-run after editing a skill.
+**Resources guides** (`guides.ts`, ADR 0026):
+The $0/month guide, the rollout checklist and the informative channels on /resources. His own
+skills and setup files (ADR 0022) are no longer listed there.
 
 **Anthropic certificates** (`anthropicCerts` in `home.ts`):
 Four Anthropic Education certificates (Skilljar), shown on the homepage and as the Anthropic

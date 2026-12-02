@@ -100,16 +100,16 @@ test("every motion piece stands down under prefers-reduced-motion", () => {
   assert.match(read("src/lib/shell/theme.ts"), /prefers-reduced-motion: reduce/);
   const css = read("src/styles/shell.css");
   const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-  for (const sel of [".click-burst", ".poke-float", ".collapse"]) assert.ok(reduced.includes(sel), sel);
+  for (const sel of [".click-burst", ".poke-fx", ".collapse"]) assert.ok(reduced.includes(sel), sel);
 });
 
 test("the click burst only fires for a real mouse's primary button", () => {
   assert.match(read("src/components/shell/ClickBurst.tsx"), /e\.pointerType !== "mouse" \|\| e\.button !== 0/);
 });
 
-test("Poke only says 'this month' for a total the server returned; otherwise it says 'Your pokes'", () => {
+test("Poke only says 'this month' for a total the server returned; otherwise it says 'Your webs'", () => {
   const src = read("src/components/shell/Poke.tsx");
-  assert.match(src, /\{mode === "local" \? "Your pokes" : "Pokes this month"\}/);
+  assert.match(src, /\{mode === "local" \? "Your webs" : "Webs this month"\}/);
   // Global mode is entered only from a successful GET; any failure falls back to local.
   assert.match(src, /fetch\("\/api\/poke"\)[\s\S]*setMode\("global"\)[\s\S]*\.catch\(goLocal\)/);
   assert.match(src, /if \(d\.count === null\) return goLocal\(\);/, "an unconfigured counter must not read as a total");

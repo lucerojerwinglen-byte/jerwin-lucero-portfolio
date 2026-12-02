@@ -23,7 +23,7 @@ test("hero: photo top-aligned with the name, social buttons under the photo, bio
   assert.match(css(), /\.identity \{[^}]*align-items: flex-start/, "the photo is not aligned with the name");
   assert.equal(
     hero.paragraphs[0],
-    "I’m an {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    "I’m a {software engineer} who loves turning *ideas* into apps people actually use. I’m genuinely excited about what [Claude+ChatGPT+Gemini|AI] makes possible, and I learn best by *building* the real thing and watching people use it.",
   );
 });
 

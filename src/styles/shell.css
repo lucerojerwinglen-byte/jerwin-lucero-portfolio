@@ -54,9 +54,16 @@ html:has(.shell-page) {
   /* Film grain, as a data-URI so it costs no request. */
   --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.05'/></svg>");
   --grain-soft: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.03'/></svg>");
+  /* The one accent, used on the Spider-Man poke only (ADR 0027). */
+  --web: #d4242b;
+  /* Scroll reveal: 4x4 Bayer masks at 1/4, 2/4 and 3/4 coverage (ADR 0029). */
+  --rv-m1: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'><rect x='0' y='0' width='1' height='1'/><rect x='2' y='0' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/></svg>");
+  --rv-m2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'><rect x='0' y='0' width='1' height='1'/><rect x='2' y='0' width='1' height='1'/><rect x='1' y='1' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/></svg>");
+  --rv-m3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'><rect x='0' y='0' width='1' height='1'/><rect x='1' y='0' width='1' height='1'/><rect x='2' y='0' width='1' height='1'/><rect x='3' y='0' width='1' height='1'/><rect x='1' y='1' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/><rect x='3' y='2' width='1' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/></svg>");
 }
 
 html.dark:has(.shell-page) {
+  --web: #ff5359;
   --bg: #0f0f11;
   --page: #0f0f11;
   --canvas: #19191c;
@@ -99,7 +106,7 @@ html.dark:has(.shell-page) {
   rotate: none !important;
   scale: none !important;
 }
-:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-float) {
+:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-fx) {
   display: none;
 }
 /* "Readable font": the platform's own UI face, which a reader may already have tuned. */
@@ -362,48 +369,14 @@ html:not(.dark) .mayon-veil::after {
   gap: 2px;
   display: flex;
 }
-/* "More" (ADR 0012): the rest of the pages, folded. Grid rows animate 0fr to 1fr, so the
-   list opens to its natural height with no measuring. */
-.nav-more {
-  color: var(--muted);
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  background: 0 0;
-  border: 0;
-  border-radius: 10px;
-  justify-content: space-between;
-  align-items: center;
-  height: 32px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: calc(12px * var(--text-scale));
-  font-weight: 500;
-  display: flex;
-}
-.nav-more:hover {
-  color: var(--ink);
-  background: var(--hover);
-}
-.nav-more svg {
-  transition: rotate 0.7s var(--spring);
-}
-.nav-more[aria-expanded="true"] svg {
-  rotate: 180deg;
-}
-.nav-more-list {
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  display: grid;
-}
-.nav-more-list[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.nav-more-list > div {
-  min-height: 0;
-  flex-direction: column;
-  gap: 2px;
-  display: flex;
-  overflow: hidden;
+/* Group labels (ADR 0023): small caps above each of the three groups. */
+.nav-label {
+  color: var(--faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 12px 6px;
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 600;
 }
 .nav-link {
   height: 40px;
@@ -501,11 +474,37 @@ html:not(.dark) .mayon-veil::after {
   font-variant-numeric: tabular-nums;
 }
 .poke-btn {
-  gap: 6px;
+  gap: 7px;
   width: auto;
   height: 34px;
-  padding: 0 14px 0 12px;
+  padding: 0 14px 0 11px;
   font-size: calc(14px * var(--text-scale));
+}
+.poke-glyph {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+/* Spider-sense and the web are drawn on one full-page canvas that never takes a click. */
+.poke-fx {
+  z-index: 90;
+  pointer-events: none;
+  image-rendering: pixelated;
+  position: fixed;
+  inset: 0;
+}
+/* The odometer: two stacked numbers; on +1 the old one rolls up and out. */
+.odo {
+  vertical-align: bottom;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.odo-next {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(100%);
 }
 
 .dot {
@@ -808,6 +807,73 @@ a.row-tag:hover {
   width: 72px;
   height: 48px;
 }
+/* /projects rows (ADR 0024): the picture is a real app icon or a dithered cover; hover slides the
+   row, springs the picture and slides an arrow in. */
+.thumb-art {
+  width: 96px;
+  height: 62px;
+  display: block;
+  overflow: hidden;
+  transition: transform 0.5s var(--spring);
+}
+.thumb-art img {
+  object-fit: cover;
+  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.thumb-icon {
+  border-color: transparent;
+  display: grid;
+  place-items: center;
+}
+.thumb-icon img {
+  image-rendering: auto;
+  object-fit: contain;
+  width: 62%;
+  height: auto;
+  border-radius: 10px;
+}
+.project-row {
+  transition: transform 0.35s var(--spring);
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.project-row:hover {
+  transform: translateX(6px);
+}
+.project-row:hover .thumb-art {
+  transform: scale(1.07) rotate(-2.5deg);
+}
+.row-go {
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s, transform 0.35s var(--spring);
+}
+.project-row:hover .row-go,
+.project-row:focus-visible .row-go {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 560px) {
+  .thumb-art {
+    width: 72px;
+    height: 48px;
+  }
+  .row-go {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-row {
+    animation: none;
+  }
+  .project-row:hover,
+  .project-row:hover .thumb-art {
+    transform: none;
+  }
+}
 /* The teaser's last rows, ghosted under the "+N more" button. */
 .row-faded {
   opacity: 0.35;
@@ -891,6 +957,30 @@ a.row-tag:hover {
 .job-head {
   padding: 14px 0;
   border-top: 1px solid var(--line);
+}
+.bullets-rest {
+  padding-top: 10px;
+}
+/* A job's extra bullets (BulletList). Same 0fr to 1fr trick as .collapse, under another name
+   because Tailwind's .collapse utility sets visibility: collapse. */
+.fold {
+  opacity: 0;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s;
+  display: grid;
+}
+.fold[data-open="true"] {
+  opacity: 1;
+  grid-template-rows: 1fr;
+}
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold {
+    transition: none;
+  }
 }
 
 /* ---------- placeholders ---------- */
@@ -1277,7 +1367,7 @@ a.row-tag:hover {
   margin-left: 8px;
 }
 
-/* ---------- click burst + poke float ---------- */
+/* ---------- click burst ---------- */
 
 .click-burst {
   z-index: 100;
@@ -1305,39 +1395,6 @@ a.row-tag:hover {
     opacity: 0;
   }
 }
-.poke-float {
-  z-index: 100;
-  pointer-events: none;
-  color: var(--ink);
-  font-size: calc(16px * var(--text-scale));
-  font-weight: 600;
-  line-height: 1;
-  animation: 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards poke-float;
-  position: fixed;
-  translate: -50% -100%;
-}
-.poke-float img {
-  filter: drop-shadow(0 2px 4px #11111326);
-  width: 32px;
-}
-@keyframes poke-float {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.6);
-  }
-  15% {
-    transform: translate(calc(var(--dx) * 0.2), -14px) scale(1.1) rotate(calc(var(--r) * 0.3));
-    opacity: 1;
-  }
-  60% {
-    opacity: 1;
-  }
-  to {
-    transform: translate(var(--dx), -72px) scale(1) rotate(var(--r));
-    opacity: 0;
-  }
-}
-
 /* ---------- forms outside the popover ---------- */
 
 .input {
@@ -1461,7 +1518,7 @@ textarea.input {
 @media (prefers-reduced-motion: reduce) {
   .dither-cover,
   .click-burst,
-  .poke-float {
+  .poke-fx {
     display: none;
   }
   .collapse {
@@ -2030,6 +2087,58 @@ canvas.thumb {
   font-size: calc(13px * var(--text-scale));
 }
 
+/* The Moments strip under the photo fan: the landscape event photos, tilted a little, straightening on hover. */
+.moments {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 6px 0;
+  display: grid;
+}
+.moment {
+  aspect-ratio: 4 / 3;
+  background: #e4e4e1;
+  border: 4px solid #ffffff;
+  border-radius: 16px;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 2px #1111130f, 0 10px 26px #11111322;
+  transition: transform 0.5s var(--spring);
+}
+.moment:nth-child(1) {
+  transform: rotate(-1.6deg);
+}
+.moment:nth-child(2) {
+  transform: rotate(1.6deg);
+}
+.moment:hover {
+  transform: rotate(0) scale(1.03);
+}
+.dark .moment {
+  background: #1c1c20;
+  border-color: #242428;
+}
+.moment img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.moment-cap {
+  color: #ffffff;
+  background: linear-gradient(transparent, #000000b3);
+  padding: 22px 12px 9px;
+  font-size: calc(12px * var(--text-scale));
+  line-height: 1.35;
+  position: absolute;
+  inset: auto 0 0;
+}
+@media (max-width: 600px) {
+  .moments {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- /links ---------- */
 
 .link-tile {
@@ -2043,20 +2152,10 @@ canvas.thumb {
   justify-content: center;
   flex-shrink: 0;
 }
-/* A social network's own logo, on the homepage's black round button (ADR 0021). */
-.link-tile.link-brand {
-  background: #111113;
-  color: #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--line-strong);
-}
-.link-brand svg {
-  width: 17px;
-  height: 17px;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .photo-card,
+  .moment,
   .photo-dots span {
     transition: none;
   }
@@ -2067,17 +2166,6 @@ canvas.thumb {
     --h: 250px;
     --step: 34px;
   }
-}
-
-/* A face can float out of the Poke button, ringed so it reads on any background. */
-.poke-float img.poke-face {
-  filter: none;
-  width: 26px;
-  height: 26px;
-  object-fit: cover;
-  background: #e4e4e2;
-  box-shadow: 0 0 0 2px var(--surface), 0 2px 6px #11111333;
-  border-radius: 50%;
 }
 
 /* The nav scrolls when there are more links than height: fade its last 28px so a cut-off
@@ -2365,25 +2453,6 @@ button.folder-node[aria-current="true"] {
   .inquiry-body {
     padding: 18px 18px 20px;
   }
-}
-
-/* Resources (ADR 0022): each tool's logo in the row's tile, skills as commands. */
-.res-logo .lg-mark {
-  width: 22px;
-  height: 22px;
-}
-.res-logo img.lg-mark.lg-wordmark {
-  width: 30px;
-  height: auto;
-}
-.res-cmd {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: calc(14.5px * var(--text-scale));
-}
-.res-act {
-  align-items: center;
-  gap: 5px;
-  display: inline-flex;
 }
 
 /* Tailwind's reset zeroes every margin, which cancels the browser's own centring of modal
@@ -3038,17 +3107,13 @@ html:not(.dark) img[src^="/images/covers/"] {
 .work-card:hover .work-veil {
   opacity: 1;
 }
+/* The kind of work sits in the text, never on the art (ADR 0024: it used to overlap the drawing). */
 .work-kind {
-  color: var(--ink-2);
-  letter-spacing: 0.04em;
+  color: var(--faint);
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  border-radius: 5px;
-  padding: 2px 8px;
   font-size: calc(10.5px * var(--text-scale));
-  position: absolute;
-  top: 10px;
-  left: 10px;
+  font-weight: 600;
 }
 .work-acts {
   opacity: 0;
@@ -3105,9 +3170,17 @@ html:not(.dark) img[src^="/images/covers/"] {
   color: var(--ink-body);
   font-size: calc(12.5px * var(--text-scale));
   line-height: 1.45;
+  /* Three lines on every card, so the tags line up along the bottom. */
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  min-height: 4.35em;
+  display: -webkit-box;
+  overflow: hidden;
 }
 .work-wide .work-sub {
   font-size: calc(13.5px * var(--text-scale));
+  -webkit-line-clamp: 4;
+  min-height: 0;
 }
 .work-tags {
   flex-wrap: wrap;
@@ -3337,7 +3410,7 @@ h2.row-title {
   margin: 0;
 }
 
-/* ---------- /stack: where I used it (ADR 0019) ---------- */
+/* ---------- /stack: plain chip rows with motion (ADR 0024, was 0019) ---------- */
 
 .su-row {
   border-top: 1px solid var(--line);
@@ -3384,45 +3457,29 @@ h2.row-title {
   display: inline-flex;
   box-shadow: 0 0 0 1px var(--line);
 }
-.su-pick {
-  cursor: pointer;
-  transition: translate 0.45s var(--spring), box-shadow 0.2s;
+.su-chip {
+  cursor: default;
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--d, 0) * 22ms);
+  transition: translate 0.5s var(--spring), scale 0.5s var(--spring), box-shadow 0.2s;
 }
-.su-pick:hover {
-  translate: 0 -2px;
+.su-chip:hover {
+  translate: 0 -3px;
+  scale: 1.04;
   box-shadow: 0 0 0 1px var(--line-strong), 0 8px 16px -10px #0006;
 }
-.su-pick[aria-pressed="true"] {
-  box-shadow: 0 0 0 1.5px var(--ink);
+.su-chip:active {
+  scale: 0.96;
 }
-.su-dot {
-  background: var(--faint);
-  border-radius: 50%;
-  width: 5px;
-  height: 5px;
-}
-.su-used {
-  color: var(--ink-body);
-  grid-column: 2;
-  margin: 0;
-  font-size: calc(13px * var(--text-scale));
-}
-.su-used:empty {
-  display: none;
-}
-.su-used b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.su-used a {
-  color: var(--ink);
-  text-underline-offset: 3px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-}
-.su-used a:hover {
-  text-decoration-color: var(--ink);
+@media (prefers-reduced-motion: reduce) {
+  .su-chip {
+    animation: none;
+  }
+  .su-chip:hover,
+  .su-chip:active {
+    translate: none;
+    scale: none;
+  }
 }
 
 /* ---------- let's build it (V3Hello1) ---------- */
@@ -3921,9 +3978,6 @@ h2.row-title {
   .su-row {
     grid-template-columns: minmax(0, 1fr);
   }
-  .su-used {
-    grid-column: 1;
-  }
   .svc-grid > .svc-card:last-child:nth-child(odd) {
     grid-column: auto;
   }
@@ -4000,11 +4054,299 @@ h2.row-title {
     display: none;
   }
   .tl-tool,
-  .soc,
-  .su-pick {
+  .soc {
     transition: none;
   }
 }
 :root[data-motion="reduce"] .avatar-scan {
   display: none;
+}
+
+/* ---------- about: Ask. Prove. Ship. and the path (ADR 0024) ---------- */
+
+/* Dithered pictures are black on transparent; dark mode flips them. */
+.art {
+  image-rendering: pixelated;
+}
+.dark .art {
+  filter: invert();
+}
+.about-method {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  display: grid;
+}
+.about-card {
+  flex-direction: column;
+  gap: 8px;
+  display: flex;
+}
+.about-card b {
+  font-size: calc(15px * var(--text-scale));
+}
+.about-card span {
+  color: var(--muted);
+  font-size: calc(13.5px * var(--text-scale));
+  line-height: 1.5;
+}
+.about-art {
+  background: var(--tile);
+  border-radius: 12px;
+  padding: 6px;
+  transition: transform 0.5s var(--spring);
+}
+.about-card:hover .about-art {
+  transform: rotate(-6deg) scale(1.08);
+}
+.about-path {
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.about-path li {
+  grid-template-columns: 56px 18px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 20px;
+  display: grid;
+  position: relative;
+}
+.about-path time {
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  font-size: calc(13px * var(--text-scale));
+  padding-top: 2px;
+}
+.about-dot {
+  position: relative;
+}
+.about-dot::before {
+  content: "";
+  background: var(--ink);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 7px;
+  left: 5px;
+}
+.about-dot::after {
+  content: "";
+  border-left: 2px dotted var(--line-strong);
+  position: absolute;
+  top: 19px;
+  bottom: -20px;
+  left: 8px;
+}
+.about-path li:last-child .about-dot::after {
+  display: none;
+}
+.about-path b {
+  font-size: calc(14.5px * var(--text-scale));
+  font-weight: 600;
+  display: block;
+}
+.about-path li span:not(.about-dot) {
+  color: var(--muted);
+  font-size: calc(13.5px * var(--text-scale));
+}
+@media (max-width: 560px) {
+  .about-method {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-card:hover .about-art {
+    transform: none;
+  }
+}
+
+/* ---------- links: dithered tiles (ADR 0025, was 0021) ---------- */
+
+.link-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  display: grid;
+}
+.link-card {
+  box-shadow: 0 0 0 1px var(--line);
+  border-radius: 14px;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px;
+  transition: box-shadow 0.2s, translate 0.45s var(--spring);
+  display: flex;
+}
+.link-card:hover {
+  box-shadow: 0 0 0 1px var(--line-strong), 0 10px 22px -14px #0006;
+  translate: 0 -2px;
+}
+.link-art {
+  background: var(--tile);
+  border-radius: 12px;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  overflow: hidden;
+}
+.link-glyph {
+  width: 36px;
+  height: 36px;
+}
+.link-cover {
+  object-fit: cover;
+  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+}
+.link-body {
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+}
+.link-body b {
+  font-size: calc(14.5px * var(--text-scale));
+  font-weight: 600;
+}
+.link-body span {
+  color: var(--muted);
+  font-size: calc(12.5px * var(--text-scale));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.link-go {
+  color: var(--faint);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-card:hover {
+    translate: none;
+  }
+}
+
+/* ---------- resources: dither studio and channel list (ADR 0026) ---------- */
+
+.link-list {
+  grid-template-columns: 1fr;
+}
+.link-list .link-body span {
+  white-space: normal;
+}
+.studio {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  display: flex;
+}
+.studio-bar {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  display: flex;
+}
+.studio-file {
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+  border-radius: 999px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: calc(13.5px * var(--text-scale));
+  font-weight: 500;
+  align-items: center;
+  display: inline-flex;
+  position: relative;
+}
+.studio-file input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.studio-file:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.studio-range {
+  color: var(--muted);
+  align-items: center;
+  gap: 10px;
+  font-size: calc(13px * var(--text-scale));
+  display: flex;
+}
+.studio-range input {
+  accent-color: var(--ink);
+  width: 140px;
+}
+.studio-canvas {
+  image-rendering: pixelated;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+}
+.studio-note {
+  color: var(--faint);
+  margin: 0;
+  font-size: calc(12.5px * var(--text-scale));
+}
+
+/* ---------- scroll reveal (ADR 0029) ---------- */
+/* Everything below sits under html.rv, which only ScrollReveal adds: no JavaScript, nothing hidden. */
+
+html.rv [data-rv]:not([data-rv-in]) {
+  opacity: 0;
+}
+html.rv [data-rv="rise"]:not([data-rv-in]) {
+  transform: translateY(14px);
+}
+html.rv [data-rv-in][data-rv="rise"] {
+  animation: 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms) backwards rv-rise;
+}
+@keyframes rv-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* Pictures come in through the same 4x4 Bayer grain as the rest of the site, in four stepped
+   frames (1/4, 2/4, 3/4 coverage, then whole). */
+html.rv [data-rv-in][data-rv="pic"] {
+  mask-size: 12px 12px;
+  animation: 0.44s steps(1, end) var(--rv-d, 0ms) backwards rv-dissolve;
+}
+@keyframes rv-dissolve {
+  0% {
+    mask-image: var(--rv-m1);
+  }
+  25% {
+    mask-image: var(--rv-m2);
+  }
+  50% {
+    mask-image: var(--rv-m3);
+  }
+  75% {
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rv [data-rv] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

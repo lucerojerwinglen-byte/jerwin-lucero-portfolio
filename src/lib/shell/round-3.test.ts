@@ -34,8 +34,8 @@ test("homepage order: hero, services, carousel, experience, work, stack, certs, 
 
 /* ------------------------------------------------------------------- hero */
 
-test("hero: 'I’m an', no line under the name, round résumé icon, small 'More about me' pill", () => {
-  assert.match(hero.paragraphs[0], /^I’m an \{AI-native/);
+test("hero: 'I’m a', no line under the name, round résumé icon, small 'More about me' pill", () => {
+  assert.match(hero.paragraphs[0], /^I’m a \{software engineer\}/);
   assert.equal("caption" in hero, false, "the Workday caption is gone");
   const id = fn(read("src/components/shell/Sections.tsx"), "Identity");
   assert.doesNotMatch(id, /By day|identity-role/);

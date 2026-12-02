@@ -24,13 +24,15 @@ test("every 'used in' entry points at a real project or job, so no link is dead"
   for (const g of skills) for (const s of g.items) for (const u of s.usedIn ?? []) assert.ok(ids.has(u), `${s.name}: ${u}`);
 });
 
-test("/stack: chip rows where picking a tool shows where it was used", () => {
-  assert.match(read("src/app/(shell)/stack/page.tsx"), /<StackUsage /);
-  const src = read("src/components/shell/StackUsage.tsx");
-  assert.match(src, /aria-pressed/, "the chips are not buttons that say which one is picked");
-  assert.match(src, /aria-live/, "a screen reader is not told what was picked");
-  assert.match(src, /\/projects\/\$\{/, "projects do not link to their case study");
-  assert.match(src, /\/experience/, "jobs do not link to Experience");
+// ADR 0024 (2026-12-02) reverses ADR 0019's pick-to-see panel: plain chips, with motion.
+test("/stack: plain chip rows with motion; no pick-to-see panel", () => {
+  assert.match(read("src/app/(shell)/stack/page.tsx"), /<StackChips /);
+  const src = read("src/components/shell/StackChips.tsx");
+  assert.doesNotMatch(src, /aria-pressed|<button|"use client"|useState/, "the chips are interactive again");
+  assert.match(src, /--d/, "chips have no stagger delay");
+  const css = read("src/styles/shell.css");
+  assert.match(css, /\.su-chip:hover/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.su-chip/, "reduced motion is not respected");
 });
 
 /* --------------------------------------------------------- certifications */

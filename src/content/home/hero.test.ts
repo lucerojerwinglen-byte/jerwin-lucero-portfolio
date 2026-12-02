@@ -23,17 +23,18 @@ test("parser: text, {typed}, [logo], *word* and [A+B|label] stacks", () => {
   ]);
 });
 
-test("hero types and highlights exactly one title: AI-native full-stack developer (round 2)", () => {
-  assert.deepEqual(tokens.filter((t) => t.kind === "typed"), [{ kind: "typed", text: "AI-native full-stack developer" }]);
+// ADR 0024: the title is "software engineer" (was "AI-native full-stack developer").
+test("hero types and highlights exactly one title: software engineer", () => {
+  assert.deepEqual(tokens.filter((t) => t.kind === "typed"), [{ kind: "typed", text: "software engineer" }]);
 });
 
-test("hero shows Claude, ChatGPT and Gemini as stacked logos for generative AI", () => {
-  assert.deepEqual(tokens.filter((t) => t.kind === "stack"), [{ kind: "stack", names: ["Claude", "ChatGPT", "Gemini"], label: "generative AI" }]);
+test("hero shows Claude, ChatGPT and Gemini as stacked logos for AI", () => {
+  assert.deepEqual(tokens.filter((t) => t.kind === "stack"), [{ kind: "stack", names: ["Claude", "ChatGPT", "Gemini"], label: "AI" }]);
 });
 
-test("hero highlights more words: ideas, web, mobile, curious, learning, believing", () => {
+test("hero highlights more words: ideas, building, curious, learning, believing", () => {
   const lit = tokens.flatMap((t) => (t.kind === "word" ? [t.text] : t.kind === "logo" ? [t.name] : []));
-  for (const w of ["ideas", "web", "mobile", "curious", "learning", "believing"]) assert.ok(lit.includes(w), `${w} is not highlighted`);
+  for (const w of ["ideas", "building", "curious", "learning", "believing"]) assert.ok(lit.includes(w), `${w} is not highlighted`);
 });
 
 // Round 3 (ADR 0015) reverses ADR 0006's caption: no line under the name; the job is in Experience.

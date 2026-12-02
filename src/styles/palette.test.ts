@@ -115,7 +115,7 @@ test("shell: no accent, only status colours (live, error)", () => {
     .filter(([, hex]) => saturation(hex) > 24)
     .map(([k]) => k)
     .sort();
-  assert.deepEqual(chromatic, ["error", "live"]);
+  assert.deepEqual(chromatic, ["error", "live", "web"]); // "web": the Spider-Man poke red (ADR 0027), used by the poke only
 });
 
 for (const [theme, selector] of [

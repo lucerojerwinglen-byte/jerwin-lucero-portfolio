@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { flushSync } from "react-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   Award,
   Briefcase,
   BriefcaseBusiness,
-  ChevronDown,
   Contrast,
   FileText,
   House,
@@ -18,6 +17,8 @@ import {
   Link2,
   Mail,
   Menu,
+  Volume2,
+  VolumeX,
   PanelLeftClose,
   PanelLeftOpen,
   User,
@@ -28,11 +29,11 @@ import { projects } from "@/content/data/projects";
 import { certTotal, toolsIUse } from "@/content/home/home";
 import { skills } from "@/content/data/skills";
 import { linkCount } from "@/content/home/links";
-import { usePresence } from "@/components/web/usePresence";
 import { DisplayPanel } from "@/components/home/DisplayPanel";
 import { PixelName } from "./PixelName";
 import { Poke } from "./Poke";
 import { switchTheme } from "@/lib/shell/theme";
+import { isMuted, play, setMuted, subscribeSound } from "@/lib/shell/sound";
 
 /** The GitHub mark, inlined: the repo's logo helper is server-only on purpose. */
 function GithubMark() {
@@ -60,23 +61,40 @@ interface Item {
 const stackCount =
   skills.reduce((n, g) => n + g.items.length, 0) + toolsIUse.length;
 
-/**
- * Round 2 (ADR 0012), layout A: the five pages most visitors want, in the order they look for
- * them, then everything else folded under "More" so the list stays short.
- */
-const MAIN: Item[] = [
-  { href: "/", label: "Home", Icon: House },
-  { href: "/projects", label: "Projects", Icon: LayoutGrid, count: projects.length },
-  { href: "/about", label: "About me", Icon: User },
-  { href: "/services", label: "Services", Icon: BriefcaseBusiness },
-];
+interface Group {
+  title: string;
+  items: Item[];
+}
 
-const MORE: Item[] = [
-  { href: "/experience", label: "Experience", Icon: Briefcase },
-  { href: "/stack", label: "Stack", Icon: Layers, count: stackCount },
-  { href: "/certifications", label: "Certifications", Icon: Award, count: certTotal },
-  { href: "/links", label: "Links", Icon: Link2, count: linkCount },
-  { href: "/resources", label: "Resources", Icon: FileText },
+/**
+ * ADR 0023: every page is always visible, in three labelled groups (replaces the "More" fold of
+ * ADR 0012).
+ */
+const GROUPS: Group[] = [
+  {
+    title: "Me",
+    items: [
+      { href: "/", label: "Home", Icon: House },
+      { href: "/about", label: "About me", Icon: User },
+      { href: "/services", label: "Services", Icon: BriefcaseBusiness },
+    ],
+  },
+  {
+    title: "Work",
+    items: [
+      { href: "/projects", label: "Projects", Icon: LayoutGrid, count: projects.length },
+      { href: "/experience", label: "Experience", Icon: Briefcase },
+      { href: "/links", label: "Links", Icon: Link2, count: linkCount },
+    ],
+  },
+  {
+    title: "Toolkit",
+    items: [
+      { href: "/stack", label: "Stack", Icon: Layers, count: stackCount },
+      { href: "/certifications", label: "Certifications", Icon: Award, count: certTotal },
+      { href: "/resources", label: "Resources", Icon: FileText },
+    ],
+  },
 ];
 
 /**
@@ -92,17 +110,8 @@ export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const viewers = usePresence();
   const pathname = usePathname();
-  // More opens by itself on one of its own pages, so the current page is never hidden.
-  const inMore = MORE.some((i) => pathname.startsWith(i.href));
-  const [moreOpen, setMoreOpen] = useState(inMore);
-  const [seenPath, setSeenPath] = useState(pathname);
-  if (seenPath !== pathname) {
-    setSeenPath(pathname);
-    if (inMore) setMoreOpen(true);
-  }
-
+  const muted = useSyncExternalStore(subscribeSound, isMuted, () => false);
   // The theme is only knowable in the browser; render the switch neutral until then.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
@@ -115,10 +124,12 @@ export function Sidebar() {
   }, [open]);
 
   const close = () => setOpen(false);
-  const toggleTheme = () =>
+  const toggleTheme = () => {
+    play("ui", resolvedTheme === "dark" ? "toggle-off" : "toggle-on", 0.4);
     switchTheme(() =>
       flushSync(() => setTheme(resolvedTheme === "dark" ? "light" : "dark")),
     );
+  };
 
   const current = (href: string) =>
     !href.includes("#") &&
@@ -186,63 +197,46 @@ export function Sidebar() {
           </button>
 
           <nav aria-label="Main" className="nav">
-            <div className="nav-group">
-              {MAIN.map(({ href, label, Icon, count }) => (
-                <Link
-                  className="nav-link"
-                  href={href}
-                  key={label}
-                  onClick={close}
-                  aria-current={current(href) ? "page" : undefined}
-                >
-                  <Icon size={17} aria-hidden="true" />
-                  {label}
-                  {count !== undefined && <span className="nav-count">{count}</span>}
-                </Link>
-              ))}
-            </div>
-            <div className="nav-group">
-              <button
-                type="button"
-                className="nav-more"
-                aria-expanded={moreOpen}
-                aria-controls="nav-more"
-                onClick={() => setMoreOpen((o) => !o)}
-              >
-                More
-                <ChevronDown size={15} aria-hidden="true" />
-              </button>
-              <div className="nav-more-list" id="nav-more" data-open={moreOpen} inert={!moreOpen}>
-                <div>
-                  {MORE.map(({ href, label, Icon, count }) => (
-                    <Link
-                      className="nav-link"
-                      href={href}
-                      key={label}
-                      onClick={close}
-                      aria-current={current(href) ? "page" : undefined}
-                    >
-                      <Icon size={17} aria-hidden="true" />
-                      {label}
-                      {count !== undefined && <span className="nav-count">{count}</span>}
-                    </Link>
-                  ))}
-                </div>
+            {GROUPS.map(({ title, items }) => (
+              <div className="nav-group" role="group" aria-labelledby={`nav-${title}`} key={title}>
+                <span className="nav-label" id={`nav-${title}`}>
+                  {title}
+                </span>
+                {items.map(({ href, label, Icon, count }) => (
+                  <Link
+                    className="nav-link"
+                    href={href}
+                    key={label}
+                    onClick={close}
+                    aria-current={current(href) ? "page" : undefined}
+                  >
+                    <Icon size={17} aria-hidden="true" />
+                    {label}
+                    {count !== undefined && <span className="nav-count">{count}</span>}
+                  </Link>
+                ))}
               </div>
-            </div>
+            ))}
           </nav>
 
           <Poke />
 
           <div className="sidebar-foot">
-            <div className="sidebar-foot-text">
-              {viewers !== null && viewers > 0 && (
-                <span className="sidebar-foot-place">{viewers} reading</span>
-              )}
-            </div>
+            <div className="sidebar-foot-text" />
             <button
               type="button"
               className="foot-btn"
+              data-sound
+              aria-label={muted ? "Turn sound on" : "Turn sound off"}
+              aria-pressed={!muted}
+              onClick={() => setMuted(!muted)}
+            >
+              {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="foot-btn"
+              data-sound
               aria-label="Toggle dark mode"
               onClick={toggleTheme}
             >

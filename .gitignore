@@ -49,3 +49,6 @@ next-env.d.ts
 # scrollcraft verification screenshots and build workspace
 /lab
 /scrollcraft
+
+# personal originals (HEIC, large); the site uses the optimised copies in public/images/about
+/public/images/new-images
