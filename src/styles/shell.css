@@ -4019,6 +4019,107 @@ h2.row-title {
   .tl-job:is(:hover, :focus-within) .tl-tool b {
     display: none;
   }
+
+/* ---------- about: Ask. Prove. Ship. and the path (ADR 0024) ---------- */
+
+/* Dithered pictures are black on transparent; dark mode flips them. */
+.art {
+  image-rendering: pixelated;
+}
+.dark .art {
+  filter: invert();
+}
+.about-method {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  display: grid;
+}
+.about-card {
+  flex-direction: column;
+  gap: 8px;
+  display: flex;
+}
+.about-card b {
+  font-size: calc(15px * var(--text-scale));
+}
+.about-card span {
+  color: var(--muted);
+  font-size: calc(13.5px * var(--text-scale));
+  line-height: 1.5;
+}
+.about-art {
+  background: var(--tile);
+  border-radius: 12px;
+  padding: 6px;
+  transition: transform 0.5s var(--spring);
+}
+.about-card:hover .about-art {
+  transform: rotate(-6deg) scale(1.08);
+}
+.about-path {
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.about-path li {
+  grid-template-columns: 56px 18px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 20px;
+  display: grid;
+  position: relative;
+}
+.about-path time {
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  font-size: calc(13px * var(--text-scale));
+  padding-top: 2px;
+}
+.about-dot {
+  position: relative;
+}
+.about-dot::before {
+  content: "";
+  background: var(--ink);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 7px;
+  left: 5px;
+}
+.about-dot::after {
+  content: "";
+  border-left: 2px dotted var(--line-strong);
+  position: absolute;
+  top: 19px;
+  bottom: -20px;
+  left: 8px;
+}
+.about-path li:last-child .about-dot::after {
+  display: none;
+}
+.about-path b {
+  font-size: calc(14.5px * var(--text-scale));
+  font-weight: 600;
+  display: block;
+}
+.about-path li span:not(.about-dot) {
+  color: var(--muted);
+  font-size: calc(13.5px * var(--text-scale));
+}
+@media (max-width: 560px) {
+  .about-method {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-card:hover .about-art {
+    transform: none;
+  }
+}
+
   .cc-right { transform: translateX(44%) rotateY(-38deg) scale(0.82); }
   .cc-left { transform: translateX(-44%) rotateY(38deg) scale(0.82); }
   .work-wide {
