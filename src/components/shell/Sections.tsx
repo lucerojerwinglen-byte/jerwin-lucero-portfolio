@@ -20,15 +20,14 @@ import {
   offerings,
   stackRows,
 } from "@/content/home/home";
-import { carouselShots, covers, highlighted, thumbOf, workProjects } from "@/content/home/gallery";
+import { carouselShots, covers, thumbOf, workProjects } from "@/content/home/gallery";
 import { getContributions } from "@/lib/github";
 import { DitherPortrait } from "./DitherPortrait";
-import { FeatureSky } from "./FeatureSky";
 import type { DealTile } from "./Deal";
-import { Buddy } from "./Buddy";
 import { PixelName } from "./PixelName";
 import { SocialLinks } from "./SocialLinks";
-import { ServicesRail } from "./ServicesRail";
+import { ServicesRolodex } from "./ServicesRolodex";
+import { WorkPoster, type PosterItem } from "./WorkPoster";
 import { Carousel, type CarouselCard } from "./ProjectCarousel";
 import { HelloForm } from "./HelloForm";
 
@@ -151,11 +150,11 @@ export function Identity() {
 
 /* --------------------------------------------------------------- services */
 
-/** Services (round 3 replaced "Right now"; round 4, ADR 0016): pixel cards in one swipeable row. */
+/** Services: a rolodex of the seven services (ADR 0031). */
 export function Services() {
   return (
     <section id="services" aria-labelledby="services-h">
-      <ServicesRail items={offerings} />
+      <ServicesRolodex items={offerings} />
     </section>
   );
 }
@@ -265,19 +264,27 @@ export function Experience() {
 const asSentence = (p: (typeof projects)[number]) =>
   p.section === "also" ? `${p.description[0].toUpperCase()}${p.description.slice(1)}.` : p.description;
 
-/** `highlight`: /projects gives one row the sky and the flying photo. */
-export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[number]; highlight?: boolean }) {
+/** A project's category and, where it adds something, its state: "App · Live", "Open source", "Research · Thesis". */
+export function projectCategory(p: (typeof projects)[number]): { category: string; state?: string } {
+  if (p.internal) return { category: "Internal" };
+  if (p.section === "selected") return { category: "App", state: projectStatus(p) };
+  if (p.section === "more") return { category: "Open source" };
+  if (p.section === "research") return { category: "Research", state: p.context ? "Thesis" : undefined };
+  return { category: "School" };
+}
+
+/** /projects (ADR 0031): a dense two-column grid; each card says its category under the title. */
+export function ProjectCard({ p, index = 0 }: { p: (typeof projects)[number]; index?: number }) {
   const art = thumbOf(p.slug);
-  const hl = highlight && p.slug === highlighted;
+  const { category, state } = projectCategory(p);
   return (
-    <Link className={`row project-row${hl ? " row-highlight" : ""}`} href={`/projects/${p.slug}`} key={p.slug}>
-      {hl && <FeatureSky />}
+    <Link className="pj" href={`/projects/${p.slug}`} style={{ "--d": index } as React.CSSProperties}>
       <span className={`thumb thumb-art${art.icon ? " thumb-icon" : ""}`} style={art.bg ? { background: art.bg } : undefined} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- pixel art and app icons: must not be resampled or re-compressed */}
         <img src={art.src} alt="" loading="lazy" />
       </span>
-      <div className="row-body">
-        <span className="row-title">
+      <span className="pj-body">
+        <span className="pj-title">
           {p.title}
           {p.internal && (
             <>
@@ -286,16 +293,12 @@ export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[numb
             </>
           )}
         </span>
-        <span className="row-sub">{asSentence(p)}</span>
-      </div>
-      {hl && (
-        <span className="row-mascot">
-          <Buddy />
+        <span className="pj-cat">
+          <i aria-hidden="true" />
+          {category}
+          {state && ` · ${state}`}
         </span>
-      )}
-      <span className="row-tag">{projectStatus(p)}</span>
-      <span className="row-go" aria-hidden="true">
-        →
+        <span className="pj-sub">{asSentence(p)}</span>
       </span>
     </Link>
   );
@@ -305,53 +308,21 @@ export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[numb
 const kindOf = (p: (typeof projects)[number]) =>
   p.section === "research" ? (p.context ? "Thesis" : "School") : p.section === "also" ? "School" : projectStatus(p);
 
-/** One Work card: a dither cover that veils on hover, and a title whose link covers the card. */
-function WorkCard({ p, big = false }: { p: (typeof projects)[number]; big?: boolean }) {
-  return (
-    <div className={`work-card${big ? " work-wide" : ""}`}>
-      <span className="work-cover">
-        {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: must not be resampled or re-compressed */}
-        <img src={covers[p.slug].src} alt={covers[p.slug].alt} loading="lazy" />
-        <span className="work-veil" aria-hidden="true" />
-        <span className="work-acts" aria-hidden="true">
-          <span className="work-act">Details →</span>
-        </span>
-      </span>
-      <span className="work-text">
-        <span className="work-kind">{big ? `${kindOf(p)} · Featured` : kindOf(p)}</span>
-        <Link className="work-title" href={`/projects/${p.slug}`}>
-          {p.title}
-        </Link>
-        <span className="work-sub">{asSentence(p)}</span>
-        <span className="work-tags">
-          {p.tags.slice(0, big ? 3 : 1).map((t) => (
-            <span className="work-tag" key={t}>
-              {t}
-            </span>
-          ))}
-          {big && p.repoUrl && (
-            <a className="work-code underline" href={p.repoUrl} target="_blank" rel="noreferrer">
-              Code ↗
-            </a>
-          )}
-        </span>
-      </span>
-    </div>
-  );
-}
-
-/** Work (round 3, V2Work1): the projects outside the carousel, the CPT dashboard wide. Hover veils the cover. */
+/** More work (ADR 0031): a short list and one project at a time on a dark poster. */
 export function Work() {
-  const [wide, ...rest] = workProjects;
+  const items: PosterItem[] = workProjects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    kind: kindOf(p),
+    sentence: asSentence(p),
+    tags: p.tags,
+    cover: covers[p.slug].src,
+    alt: covers[p.slug].alt,
+  }));
   return (
     <section className="stack-v gap-16" id="work">
       <Head title="More work" href="/projects" count={`${pad(workProjects.length)} · All projects`} />
-      <WorkCard p={wide} big />
-      <div className="work-grid">
-        {rest.map((p) => (
-          <WorkCard p={p} key={p.slug} />
-        ))}
-      </div>
+      <WorkPoster items={items} />
     </section>
   );
 }

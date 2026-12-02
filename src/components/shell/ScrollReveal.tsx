@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { reducedMotion } from "@/lib/shell/dither";
 
 /** Text, rows and cards rise and fade in. */
-const RISE = ".section-head, .row, .work-card, .link-card, .about-card, .about-path > *, .tl-job, .moment, .svc-card, .cert-group";
+const RISE = ".section-head, .row, .work-card, .link-card, .about-card, .about-path > *, .tl-job, .moment, .svc-card, .cert-group, .pj-cell, .guide, .ch-card, .belt";
 /** Pictures dissolve in through the Bayer pattern, the same grain as the rest of the site. */
 const PICS = ".work-cover, .svc-cover, .thumb-art, .link-art, .about-art";
 /** Never touched: a sideways rail scrolls on its own, and folded or inert content is not on screen. */

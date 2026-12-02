@@ -25,14 +25,13 @@ test("the bio is option A: general purpose, AI still in it", () => {
   assert.equal(site.role, "Software Engineer · Web · Data · AI");
 });
 
-test("More work: the kind of work is in the card text, never on the art", () => {
+test("More work: a list and one project at a time on a dark poster, the kind of work in its text", () => {
   const sections = read("src/components/shell/Sections.tsx");
-  const card = /function WorkCard[\s\S]*?\n}\n/.exec(sections)?.[0] ?? "";
-  const cover = /<span className="work-cover">[\s\S]*?<\/span>\s*<span className="work-text">/.exec(card)?.[0] ?? "";
-  assert.ok(cover.length > 0, "the cover block was not found");
-  assert.doesNotMatch(cover, /work-kind/, "the label is on top of the drawing again");
-  assert.match(card, /<span className="work-text">\s*<span className="work-kind">/);
-  assert.match(read("src/styles/shell.css"), /\.work-sub \{[^}]*-webkit-line-clamp: 3/, "text lengths differ again");
+  assert.match(sections, /<WorkPoster items=\{items\} \/>/);
+  assert.doesNotMatch(sections, /function WorkCard/, "the long grid of cards is back");
+  const poster = read("src/components/shell/WorkPoster.tsx");
+  assert.match(poster, /onPointerEnter=\{\(\) => setAt\(i\)\}/);
+  assert.match(poster, /<span className="wp-kind">\{p\.kind\}<\/span>/);
 });
 
 /* --------------------------------------------------------------- projects */
@@ -45,13 +44,15 @@ test("every project has a picture that exists: the real app icon for Lovewin and
   }
 });
 
-test("/projects rows: icon on its brand colour, hover slides, springs and shows an arrow; reduced motion is respected", () => {
+test("/projects: a dense two-column grid, category under each title, no filter", () => {
   const css = read("src/styles/shell.css");
-  assert.match(css, /\.project-row:hover \{[^}]*translateX/);
-  assert.match(css, /\.project-row:hover \.thumb-art/);
-  assert.match(css, /\.project-row:hover \.row-go/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.project-row/);
-  assert.match(read("src/components/shell/Sections.tsx"), /thumb-icon/);
+  assert.match(css, /\.pj-grid \{[^}]*repeat\(2/);
+  assert.match(css, /\.pj:hover \{[^}]*translateY/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.pj\b/);
+  const sections = read("src/components/shell/Sections.tsx");
+  assert.match(sections, /thumb-icon/);
+  assert.match(sections, /<span className="pj-cat">/);
+  assert.doesNotMatch(read("src/components/shell/Pages.tsx"), /aria-pressed|useState/, "a filter crept in");
 });
 
 /* ------------------------------------------------------------------ about */

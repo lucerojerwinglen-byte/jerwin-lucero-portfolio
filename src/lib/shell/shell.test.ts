@@ -93,7 +93,6 @@ test("every motion piece stands down under prefers-reduced-motion", () => {
   for (const f of [
     "src/components/shell/MayonSky.tsx",
     "src/components/shell/PixelName.tsx",
-    "src/components/shell/FeatureSky.tsx",
   ]) {
     assert.match(read(f), /reducedMotion\(\)/, `${f} ignores reduced motion`);
   }
@@ -167,13 +166,9 @@ test("/links is built from the content files: every link is real, none is duplic
   for (const h of hrefs) assert.match(h, /^(https:\/\/|mailto:|\/)/);
 });
 
-test("no copied cartoon: Jerwin's photo flies into the highlighted row; the banner stars his own apps' mascots", () => {
+test("no copied cartoon: the reference mascot is gone", () => {
   assert.ok(!existsSync(join(process.cwd(), "src/components/shell/Mascot.tsx")), "the reference's cartoon was removed at Jerwin's request");
   assert.ok(existsSync(join(process.cwd(), "public/images/jerwin-face.webp")));
-  assert.match(read("src/components/shell/Buddy.tsx"), /src="\/images\/jerwin-face\.webp"/);
-  const sections = read("src/components/shell/Sections.tsx");
-  // Round 2 (ADR 0012): the banner's face became Ottie and Tambi, and Courses is gone.
-  assert.equal((sections.match(/<Buddy \/>/g) ?? []).length, 1, "highlighted row only");
   assert.doesNotMatch(read("src/styles/shell.css"), /clk-|\.cl\b/, "the cartoon's CSS is gone too");
 });
 

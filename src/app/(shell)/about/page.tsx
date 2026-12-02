@@ -25,6 +25,7 @@ const PHOTOS = [
   { src: "/images/about/forest.webp", alt: "Jerwin standing among the pine trees" },
 ];
 
+// ADR 0031 order: profile, photos, Ask. Prove. Ship., path, facts.
 // ADR 0030: landscape photos don't fit the portrait fan, so they get their own "Moments" strip.
 const MOMENTS = [
   { src: "/images/about/nurture.webp", caption: "NurTURe 2025, Bicol Student Research Summit", alt: "Jerwin with the team at the NurTURe 2025 Bicol Student Research Summit" },
@@ -50,15 +51,6 @@ const PATH = [
 export default function AboutPage() {
   return (
     <PageShell title="About me">
-      <PhotoStack photos={PHOTOS} />
-      <section className="moments" aria-label="Moments">
-        {MOMENTS.map((m) => (
-          <figure className="moment" key={m.src}>
-            <Image src={m.src} alt={m.alt} width={1400} height={1050} sizes="(max-width: 700px) 100vw, 320px" />
-            <figcaption className="moment-cap">{m.caption}</figcaption>
-          </figure>
-        ))}
-      </section>
       <section className="stack-v gap-16">
         <div className="stack-v" style={{ gap: 2 }}>
           <span className="identity-name">{site.shortName}</span>
@@ -71,6 +63,15 @@ export default function AboutPage() {
         ))}
       </section>
 
+      <PhotoStack photos={PHOTOS} />
+      <section className="moments" aria-label="Moments">
+        {MOMENTS.map((m) => (
+          <figure className="moment" key={m.src}>
+            <Image src={m.src} alt={m.alt} width={1400} height={1050} sizes="(max-width: 700px) 100vw, 320px" />
+            <figcaption className="moment-cap">{m.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
       <section className="stack-v gap-16" aria-labelledby="method">
         <h2 className="label" id="method">
           Ask. Prove. Ship.

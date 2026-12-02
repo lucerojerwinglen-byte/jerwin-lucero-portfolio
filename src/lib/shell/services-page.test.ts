@@ -15,7 +15,7 @@ test("/services shows the seven homepage services as pixel cards, then the inqui
   assert.match(src, /<ServiceCards /);
   assert.ok(src.indexOf("<ServiceCards") < src.indexOf("<Inquiry"), "the form comes after the services");
   const cards = read("src/components/shell/ServiceCards.tsx");
-  assert.match(cards, /<PixelArt kind=\{s\.kind\} play=/, "the drawings do not play on hover");
+  assert.match(cards, /svc-\$\{svcArt\(s\.kind\)\}\.png/, "the dithered drawing is missing");
   assert.match(cards, /svc-card/, "not the homepage's card");
 });
 

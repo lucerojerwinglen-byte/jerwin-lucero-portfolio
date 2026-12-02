@@ -12,18 +12,19 @@ const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 const page = () => read("src/app/(shell)/resources/page.tsx");
 
-test("five groups in order; skills and setup are off the page", () => {
+test("tools first, then the two guides, then channels; the Dither studio and skills are off the page", () => {
   const src = page();
   const at = (s: string) => src.indexOf(s);
-  const order = ["Ship an app for $0/month", "Rollout checklist", "Dither studio", "Tools I use", "Informative channels"];
+  const order = ["Tools I use", "Ship an app for $0/month", "Rollout checklist for an internal tool", "Informative channels"];
   for (const s of order) assert.ok(at(s) > 0, s);
   assert.deepEqual([...order].sort((a, b) => at(a) - at(b)), order);
-  assert.doesNotMatch(src, /Skills I use|My setup|ownSkills|setupFiles|brainFiles|<Folder/);
+  assert.doesNotMatch(src, /Skills I use|My setup|ownSkills|setupFiles|brainFiles|<Folder|DitherStudio/);
 });
 
 test("every tool on the list shows, by name", () => {
   assert.ok(toolsIUse.length > 0);
   assert.match(page(), /toolsIUse\.map/);
+  assert.match(page(), /belt-row/, "the tools are not the moving belt");
 });
 
 test("the guides have the content Jerwin approved", () => {
@@ -31,11 +32,11 @@ test("the guides have the content Jerwin approved", () => {
   assert.equal(rolloutSteps.length, 5);
 });
 
-test("channels: Matt Pocock, Nate Herk and App Builders PH, each a real link with a dithered letter tile", () => {
+test("channels: Matt Pocock, Nate Herk and App Builders PH, each a real link with the channel own photo, not dithered art", () => {
   assert.deepEqual(channels.map((c) => c.name), ["Matt Pocock", "Nate Herk", "App Builders PH"]);
   for (const c of channels) {
     assert.match(c.href, /^https:\/\//, c.name);
-    assert.ok(existsSync(join(root, "public/images/art", `letter-${c.letter}.png`)), `${c.name}: letter tile missing`);
+    assert.ok(existsSync(join(root, "public", c.photo)), `${c.name}: photo missing`);
   }
   assert.equal(channels[2].href, "https://www.appbuildersph.com/");
   assert.match(channels[2].note, /Lovewin and Tambi/);

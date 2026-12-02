@@ -11,7 +11,7 @@ const has = (p: string) => existsSync(join(root, p));
 /* ------------------------------------------------------------------- small changes */
 
 test("home: the 'What I can build for you' heading links to /services", () => {
-  const rail = read("src/components/shell/ServicesRail.tsx");
+  const rail = read("src/components/shell/ServicesRolodex.tsx");
   assert.match(rail, /What I can build for you[\s\S]{0,400}href="\/services"/);
 });
 

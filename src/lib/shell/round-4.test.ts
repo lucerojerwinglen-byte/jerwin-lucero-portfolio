@@ -38,9 +38,8 @@ test("social buttons are plain black; the contact section shows every name witho
 
 // Round 5 (ADR 0017) replaced "arrows, snap, moves only when asked" with a slow drift and no
 // arrows; that behaviour is checked in round-5.test.ts.
-test("services: every service has its own pixel drawing; the old list + panel is gone", () => {
-  const art = read("src/components/shell/PixelArt.tsx");
-  for (const o of offerings) assert.match(art, new RegExp(`\\b${o.kind}\\(`), `${o.title} has no drawing`);
+test("services: every service has its own dithered drawing; the old list + panel is gone", () => {
+  for (const o of offerings) assert.ok(has(`public/images/art/svc-${o.kind === "auto" ? "data" : o.kind}.png`), `${o.title} has no drawing`);
   assert.ok(!has("src/components/shell/ServicesPanel.tsx"));
 });
 
