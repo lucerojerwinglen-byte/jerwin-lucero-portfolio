@@ -774,6 +774,73 @@ a.row-tag:hover {
   width: 72px;
   height: 48px;
 }
+/* /projects rows (ADR 0024): the picture is a real app icon or a dithered cover; hover slides the
+   row, springs the picture and slides an arrow in. */
+.thumb-art {
+  width: 96px;
+  height: 62px;
+  display: block;
+  overflow: hidden;
+  transition: transform 0.5s var(--spring);
+}
+.thumb-art img {
+  object-fit: cover;
+  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.thumb-icon {
+  border-color: transparent;
+  display: grid;
+  place-items: center;
+}
+.thumb-icon img {
+  image-rendering: auto;
+  object-fit: contain;
+  width: 62%;
+  height: auto;
+  border-radius: 10px;
+}
+.project-row {
+  transition: transform 0.35s var(--spring);
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.project-row:hover {
+  transform: translateX(6px);
+}
+.project-row:hover .thumb-art {
+  transform: scale(1.07) rotate(-2.5deg);
+}
+.row-go {
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s, transform 0.35s var(--spring);
+}
+.project-row:hover .row-go,
+.project-row:focus-visible .row-go {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 560px) {
+  .thumb-art {
+    width: 72px;
+    height: 48px;
+  }
+  .row-go {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-row {
+    animation: none;
+  }
+  .project-row:hover,
+  .project-row:hover .thumb-art {
+    transform: none;
+  }
+}
 /* The teaser's last rows, ghosted under the "+N more" button. */
 .row-faded {
   opacity: 0.35;

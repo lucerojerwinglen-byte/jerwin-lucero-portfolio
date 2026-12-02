@@ -20,7 +20,7 @@ import {
   offerings,
   stackRows,
 } from "@/content/home/home";
-import { carouselShots, covers, gallery, highlighted, workProjects } from "@/content/home/gallery";
+import { carouselShots, covers, highlighted, thumbOf, workProjects } from "@/content/home/gallery";
 import { getContributions } from "@/lib/github";
 import { DitherPortrait } from "./DitherPortrait";
 import { FeatureSky } from "./FeatureSky";
@@ -267,17 +267,15 @@ const asSentence = (p: (typeof projects)[number]) =>
 
 /** `highlight`: /projects gives one row the sky and the flying photo. */
 export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[number]; highlight?: boolean }) {
-  const shot = gallery[p.slug]?.[0];
+  const art = thumbOf(p.slug);
   const hl = highlight && p.slug === highlighted;
   return (
-    <Link className={`row${hl ? " row-highlight" : ""}`} href={`/projects/${p.slug}`} key={p.slug}>
+    <Link className={`row project-row${hl ? " row-highlight" : ""}`} href={`/projects/${p.slug}`} key={p.slug}>
       {hl && <FeatureSky />}
-      {shot ? (
-        // eslint-disable-next-line @next/next/no-img-element -- fixed 72x48 thumbnail of a local file
-        <img src={shot.src} alt="" className="thumb" />
-      ) : (
-        <span className="thumb" aria-hidden="true" />
-      )}
+      <span className={`thumb thumb-art${art.icon ? " thumb-icon" : ""}`} style={art.bg ? { background: art.bg } : undefined} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pixel art and app icons: must not be resampled or re-compressed */}
+        <img src={art.src} alt="" loading="lazy" />
+      </span>
       <div className="row-body">
         <span className="row-title">
           {p.title}
@@ -296,6 +294,9 @@ export function ProjectRow({ p, highlight = false }: { p: (typeof projects)[numb
         </span>
       )}
       <span className="row-tag">{projectStatus(p)}</span>
+      <span className="row-go" aria-hidden="true">
+        →
+      </span>
     </Link>
   );
 }
@@ -317,8 +318,8 @@ function WorkCard({ p, big = false }: { p: (typeof projects)[number]; big?: bool
         </span>
       </span>
       <span className="work-text">
-        <Link className="work-title" href={`/projects/${p.slug}`}>
         <span className="work-kind">{big ? `${kindOf(p)} · Featured` : kindOf(p)}</span>
+        <Link className="work-title" href={`/projects/${p.slug}`}>
           {p.title}
         </Link>
         <span className="work-sub">{asSentence(p)}</span>
