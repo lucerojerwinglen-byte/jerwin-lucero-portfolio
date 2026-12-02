@@ -4,6 +4,7 @@ import { MayonSky } from "./MayonSky";
 import { ContactPopover } from "./ContactPopover";
 import { PageDither } from "./PageDither";
 import { Sidebar } from "./Sidebar";
+import { SoundEvents } from "./SoundEvents";
 
 /**
  * Every page of the site: the background art, the floating
@@ -16,6 +17,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <PageDither />
       <MayonSky />
       <ClickBurst />
+      <SoundEvents />
       <div className="shell">
         <Sidebar />
         <main className="main" id="top">

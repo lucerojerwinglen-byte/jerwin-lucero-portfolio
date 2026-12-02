@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { flushSync } from "react-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   Award,
@@ -17,6 +17,8 @@ import {
   Link2,
   Mail,
   Menu,
+  Volume2,
+  VolumeX,
   PanelLeftClose,
   PanelLeftOpen,
   User,
@@ -31,6 +33,7 @@ import { DisplayPanel } from "@/components/home/DisplayPanel";
 import { PixelName } from "./PixelName";
 import { Poke } from "./Poke";
 import { switchTheme } from "@/lib/shell/theme";
+import { isMuted, play, setMuted, subscribeSound } from "@/lib/shell/sound";
 
 /** The GitHub mark, inlined: the repo's logo helper is server-only on purpose. */
 function GithubMark() {
@@ -108,6 +111,7 @@ export function Sidebar() {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
   const pathname = usePathname();
+  const muted = useSyncExternalStore(subscribeSound, isMuted, () => false);
   // The theme is only knowable in the browser; render the switch neutral until then.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
@@ -120,10 +124,12 @@ export function Sidebar() {
   }, [open]);
 
   const close = () => setOpen(false);
-  const toggleTheme = () =>
+  const toggleTheme = () => {
+    play("ui", resolvedTheme === "dark" ? "toggle-off" : "toggle-on", 0.4);
     switchTheme(() =>
       flushSync(() => setTheme(resolvedTheme === "dark" ? "light" : "dark")),
     );
+  };
 
   const current = (href: string) =>
     !href.includes("#") &&
@@ -220,6 +226,17 @@ export function Sidebar() {
             <button
               type="button"
               className="foot-btn"
+              data-sound
+              aria-label={muted ? "Turn sound on" : "Turn sound off"}
+              aria-pressed={!muted}
+              onClick={() => setMuted(!muted)}
+            >
+              {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="foot-btn"
+              data-sound
               aria-label="Toggle dark mode"
               onClick={toggleTheme}
             >

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { contactFormSchema, TIMELINES, type ContactFormValues } from "@/lib/validation";
 import { site } from "@/content/data/site";
+import { play } from "@/lib/shell/sound";
 
 /*
  * "Let's build it" (round 3, ADR 0015, V3Hello1): pick why you're writing and the form changes
@@ -54,9 +55,11 @@ export function HelloForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? "Something went wrong");
+      play("ui", "success", 0.5);
       toast.success("Sent. I’ll reply from my own email, usually within a day.");
       reset({ reason: reason.id });
     } catch (err) {
+      play("ui", "error", 0.4);
       toast.error(err instanceof Error ? err.message : "Something went wrong", {
         description: `You can always email ${site.email}`,
       });
