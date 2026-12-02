@@ -5,13 +5,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
-import { education } from "@/content/data/education";
-import { skills } from "@/content/data/skills";
-import { toolsIUse } from "@/content/home/home";
 import type { ProjectSection } from "@/types/content";
 import { Footer, ProjectRow, dealTiles } from "./Sections";
 import { DealList, DealRow } from "./Deal";
-import { Logo } from "@/components/home/Logo";
+import { BulletList } from "./BulletList";
 
 export function PageShell({
   title,
@@ -105,11 +102,7 @@ export function ExperienceList() {
               <div className="stack-v gap-8 deal-text">
                 {e.location && <span className="row-sub">{e.location}</span>}
                 {e.bullets ? (
-                  <ul className="bullets">
-                    {e.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
+                  <BulletList items={e.bullets} />
                 ) : (
                   <p className="row-sub">{e.summary}</p>
                 )}
@@ -117,49 +110,6 @@ export function ExperienceList() {
             </DealRow>
           ))}
         </DealList>
-      </section>
-
-      <section className="stack-v gap-16" id="stack" aria-labelledby="stack-h">
-        <h2 className="label" id="stack-h">
-          Stack
-        </h2>
-        <div className="stack-v">
-          {skills.map((g) => (
-            <div className="kv" key={g.category}>
-              <span>{g.category}</span>
-              <div className="chips">
-                {g.items.map((s) => (
-                  <Logo key={s.name} name={s.name} className="chip chip-light" />
-                ))}
-              </div>
-            </div>
-          ))}
-          <div className="kv">
-            <span>Tools I use</span>
-            <div className="chips">
-              {toolsIUse.map((t) => (
-                <Logo key={t} name={t} className="chip chip-light" />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stack-v gap-16" aria-labelledby="edu">
-        <h2 className="label" id="edu">
-          Education
-        </h2>
-        <div className="stack-v">
-          {education.map((e) => (
-            <div className="row" key={e.credential}>
-              <div className="row-body">
-                <span className="row-title">{e.credential}</span>
-                <span className="row-sub">{e.school}</span>
-              </div>
-              <span className="row-tag">{e.period}</span>
-            </div>
-          ))}
-        </div>
       </section>
     </>
   );

@@ -28,7 +28,7 @@ export const experience: ExperienceItem[] = [
     period: "2026 — present",
     bullets: [
       "Design and build websites for small-business clients, from their brand and content to a fast, mobile-friendly site.",
-      "Tambi, launched publicly in Nov 2026: an installable app that gathers items from Shopee, Lazada and TikTok Shop into one shopping plan. Scores 100/100 on Lighthouse accessibility across all 10 main screens.",
+      "Tambi, launched publicly in Nov 2026: an installable app that gathers items from Shopee, Lazada and TikTok Shop into one shopping plan. Scores 100/100 on Lighthouse accessibility across all 10 main screens; listed on App Builders PH.",
       "Designed Tambi’s onboarding for first-time users: a guided tour, plain-language Taglish help, in-app feedback, and an owner dashboard that reports active users and feedback.",
       "Ran Tambi’s launch: soft launch with test users, install guides for iPhone and Android, an FAQ, a promo video and poster, and a security review that protects every user’s data.",
       "Lovewin: free, privacy-first digital gifts, encrypted on the device so the server never sees personal content; listed on App Builders PH.",

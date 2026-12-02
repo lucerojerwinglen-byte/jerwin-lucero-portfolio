@@ -925,6 +925,30 @@ a.row-tag:hover {
   padding: 14px 0;
   border-top: 1px solid var(--line);
 }
+.bullets-rest {
+  padding-top: 10px;
+}
+/* A job's extra bullets (BulletList). Same 0fr to 1fr trick as .collapse, under another name
+   because Tailwind's .collapse utility sets visibility: collapse. */
+.fold {
+  opacity: 0;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s;
+  display: grid;
+}
+.fold[data-open="true"] {
+  opacity: 1;
+  grid-template-rows: 1fr;
+}
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold {
+    transition: none;
+  }
+}
 
 /* ---------- placeholders ---------- */
 
@@ -992,30 +1016,6 @@ a.row-tag:hover {
   padding-top: 16px;
   display: flex;
   overflow-x: auto;
-.bullets-rest {
-  padding-top: 10px;
-}
-/* A job's extra bullets (BulletList). Same 0fr to 1fr trick as .collapse, under another name
-   because Tailwind's .collapse utility sets visibility: collapse. */
-.fold {
-  opacity: 0;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s;
-  display: grid;
-}
-.fold[data-open="true"] {
-  opacity: 1;
-  grid-template-rows: 1fr;
-}
-.fold > * {
-  min-height: 0;
-  overflow: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fold {
-    transition: none;
-  }
-}
 }
 .graph-week {
   flex-direction: column;
