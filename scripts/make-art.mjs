@@ -187,14 +187,6 @@ const made = await page.evaluate((BRANDS) => {
     });
   });
 
-  // Resources: channel letters.
-  for (const L of ["M", "N", "A"])
-    small(`letter-${L.toLowerCase()}`, (g) => {
-      g.fillStyle = shade(g, 0, 24, 1, 0.5);
-      g.font = "900 26px Inter, Arial, sans-serif";
-      g.textAlign = "center";
-      g.fillText(L, 12, 22);
-    });
   return out;
 }, BRANDS);
 

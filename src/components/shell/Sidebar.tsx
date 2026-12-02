@@ -26,11 +26,12 @@ import {
 } from "lucide-react";
 import { site } from "@/content/data/site";
 import { projects } from "@/content/data/projects";
-import { certTotal, toolsIUse } from "@/content/home/home";
-import { skills } from "@/content/data/skills";
+import { certTotal } from "@/content/home/home";
+import { stackTotal } from "@/content/home/stack-layers";
 import { linkCount } from "@/content/home/links";
 import { DisplayPanel } from "@/components/home/DisplayPanel";
 import { PixelName } from "./PixelName";
+import { StudioPanel } from "./StudioPanel";
 import { Poke } from "./Poke";
 import { switchTheme } from "@/lib/shell/theme";
 import { isMuted, play, setMuted, subscribeSound } from "@/lib/shell/sound";
@@ -58,8 +59,7 @@ interface Item {
   count?: number;
 }
 
-const stackCount =
-  skills.reduce((n, g) => n + g.items.length, 0) + toolsIUse.length;
+const stackCount = stackTotal;
 
 interface Group {
   title: string;
@@ -222,52 +222,43 @@ export function Sidebar() {
           <Poke />
 
           <div className="sidebar-foot">
-            <div className="sidebar-foot-text" />
-            <button
-              type="button"
-              className="foot-btn"
-              data-sound
-              aria-label={muted ? "Turn sound on" : "Turn sound off"}
-              aria-pressed={!muted}
-              onClick={() => setMuted(!muted)}
-            >
-              {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              className="foot-btn"
-              data-sound
-              aria-label="Toggle dark mode"
-              onClick={toggleTheme}
-            >
-              <Contrast
-                size={16}
-                aria-hidden="true"
-                style={{
-                  rotate:
-                    mounted && resolvedTheme === "dark" ? "180deg" : "0deg",
-                  transition: "rotate .3s",
-                }}
-              />
-            </button>
-            <button
-              type="button"
-              popoverTarget="contact"
-              className="foot-btn"
-              aria-label="Contact"
-            >
-              <Mail size={16} aria-hidden="true" />
-            </button>
-            <DisplayPanel />
-            <a
-              href={site.social.github}
-              target="_blank"
-              rel="noreferrer"
-              className="foot-btn"
-              aria-label="GitHub"
-            >
-              <GithubMark />
-            </a>
+            <div className="foot-grid">
+              <button
+                type="button"
+                className="foot-tool"
+                data-sound
+                aria-label={muted ? "Turn sound on" : "Turn sound off"}
+                aria-pressed={!muted}
+                onClick={() => setMuted(!muted)}
+              >
+                {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+                Sound
+              </button>
+              <button type="button" className="foot-tool" data-sound aria-label="Toggle dark mode" onClick={toggleTheme}>
+                <Contrast
+                  size={16}
+                  aria-hidden="true"
+                  style={{
+                    rotate: mounted && resolvedTheme === "dark" ? "180deg" : "0deg",
+                    transition: "rotate .3s",
+                  }}
+                />
+                Theme
+              </button>
+              <DisplayPanel />
+              <StudioPanel />
+            </div>
+            <div className="foot-meta">
+              <span>© {site.shortName}</span>
+              <span className="foot-links">
+                <button type="button" popoverTarget="contact" className="foot-btn" aria-label="Contact">
+                  <Mail size={16} aria-hidden="true" />
+                </button>
+                <a href={site.social.github} target="_blank" rel="noreferrer" className="foot-btn" aria-label="GitHub">
+                  <GithubMark />
+                </a>
+              </span>
+            </div>
           </div>
         </div>
       </aside>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useDismiss } from "@/components/shell/useDismiss";
 import { applyDisplay, loadDisplay, saveDisplay, type Display } from "@/lib/home/display";
 import { safeLocalStorage } from "@/lib/home/storage";
 
@@ -10,7 +11,7 @@ const options: [keyof Display, string][] = [
   ["readableFont", "Readable font"],
 ];
 
-/** Accessibility panel (ADR 0007): the `Aa` button beside the theme switch. */
+/** Accessibility panel (ADR 0007): the Display button in the sidebar foot (labelled since ADR 0031). */
 export function DisplayPanel() {
   const [open, setOpen] = useState(false);
   const [display, setDisplay] = useState<Display | null>(null);
@@ -21,22 +22,8 @@ export function DisplayPanel() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setDisplay(loadDisplay(safeLocalStorage())), []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.stopPropagation(); // close the panel, not the phone menu behind it
-      setOpen(false);
-      button.current?.focus();
-    };
-    const onDown = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
-    window.addEventListener("keydown", onKey, true);
-    window.addEventListener("pointerdown", onDown);
-    return () => {
-      window.removeEventListener("keydown", onKey, true);
-      window.removeEventListener("pointerdown", onDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, close, wrap, button);
 
   const toggle = (key: keyof Display) => {
     if (!display) return;
@@ -51,13 +38,15 @@ export function DisplayPanel() {
       <button
         ref={button}
         type="button"
-        aria-label="Accessibility"
-        title="Accessibility"
+        className="foot-tool"
         aria-expanded={open}
         aria-controls="display-pop"
         onClick={() => setOpen((v) => !v)}
       >
-        Aa
+        <b className="foot-aa" aria-hidden="true">
+          Aa
+        </b>
+        Display
       </button>
       {open && (
         <div className="display-pop" id="display-pop" role="group" aria-label="Accessibility">

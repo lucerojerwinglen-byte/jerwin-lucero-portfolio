@@ -1,27 +1,19 @@
-"use client";
-
-import { useState } from "react";
-import { PixelArt, type ArtKind } from "./PixelArt";
+import type { OfferingKind } from "@/content/home/home";
+import { svcArt } from "@/content/home/svc-art";
 
 /*
- * The Services page's list (2026-12-01, his pick "minimal"): the homepage's seven pixel cards,
- * two per row, all at once. Nothing moves on its own; pointing at a card plays its drawing,
- * as on the homepage. No prices: he quotes per project.
+ * The Services page's list (ADR 0031): the homepage's seven services as cards, two per row, all at
+ * once, each with its dithered picture. Nothing moves; no prices (he quotes per project).
  */
 
-export function ServiceCards({ items }: { items: { kind: ArtKind; title: string; body: string }[] }) {
-  const [hot, setHot] = useState<number | null>(null);
+export function ServiceCards({ items }: { items: { kind: OfferingKind; title: string; body: string }[] }) {
   return (
     <div className="svc-grid">
-      {items.map((s, i) => (
-        <article
-          className={`svc-card${hot === i ? " hot" : ""}`}
-          key={s.title}
-          onPointerEnter={() => setHot(i)}
-          onPointerLeave={() => setHot(null)}
-        >
+      {items.map((s) => (
+        <article className="svc-card" key={s.title}>
           <span className="svc-cover">
-            <PixelArt kind={s.kind} play={hot === i} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- dithered art: must not be resampled */}
+            <img className="svc-art art" src={`/images/art/svc-${svcArt(s.kind)}.png`} alt="" width={84} height={84} loading="lazy" />
           </span>
           <span className="svc-text">
             <h3>{s.title}</h3>

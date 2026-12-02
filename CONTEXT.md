@@ -58,6 +58,14 @@ Supabase configured it counts only the visitor's own webs and says "Your webs". 
 Hover and click sounds (ADR 0028): `sound.ts`, `SoundEvents.tsx`, files in `public/sounds/`. Off until
 the first click; a mute button in the sidebar foot; silent for reduced motion.
 
+**Dither studio**:
+The browser-only picture-to-dither tool (ADR 0026, moved in ADR 0031): the Studio button in the
+sidebar foot opens it as a pop-up. `DitherStudio.tsx`, `StudioPanel.tsx`.
+
+**Stack plates**:
+/stack (ADR 0031): six isometric plates, one per layer (`stack-layers.ts`), drawn by
+`StackLayers.tsx`. A name on two layers counts once.
+
 **Scroll reveal**:
 Below-the-fold rows, cards and pictures appear once as they scroll into view (ADR 0029,
 `ScrollReveal.tsx`, `data-rv` attributes, CSS under `html.rv`).

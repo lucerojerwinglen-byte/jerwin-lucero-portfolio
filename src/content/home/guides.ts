@@ -19,9 +19,9 @@ export const rolloutSteps = [
   { title: "Log changes", text: "A plain list of what changed and why." },
 ];
 
-/** Informative channels he follows. `letter` is the dithered tile in public/images/art/. */
+/** Informative channels he follows. `photo` is the channel's own profile picture (public/images/channels/). */
 export const channels = [
-  { name: "Matt Pocock", note: "TypeScript and AI engineering. I borrow his skills (MIT licence).", href: "https://www.youtube.com/@mattpocockuk", letter: "m" },
-  { name: "Nate Herk", note: "AI automation and Claude Code tutorials on YouTube.", href: "https://www.youtube.com/@nateherk", letter: "n" },
-  { name: "App Builders PH", note: "Philippine app builders’ community. Lovewin and Tambi are both listed there.", href: "https://www.appbuildersph.com/", letter: "a" },
+  { name: "Matt Pocock", note: "TypeScript and AI engineering. I borrow his skills (MIT licence).", href: "https://www.youtube.com/@mattpocockuk", photo: "/images/channels/matt-pocock.webp" },
+  { name: "Nate Herk", note: "AI automation and Claude Code tutorials on YouTube.", href: "https://www.youtube.com/@nateherk", photo: "/images/channels/nate-herk.webp" },
+  { name: "App Builders PH", note: "Philippine app builders’ community. Lovewin and Tambi are both listed there.", href: "https://www.appbuildersph.com/", photo: "/images/channels/app-builders-ph.webp" },
 ];

@@ -23,22 +23,17 @@ test("socials: spotlight on hover (others dim, the pointed one grows), a press-b
   assert.match(css(), /\.soc-link:active \.soc \{[^}]*scale: 0\.88/);
 });
 
-test("services drift slowly on their own, stop for the visitor, and can be swiped; no arrows", () => {
-  const rail = read("src/components/shell/ServicesRail.tsx");
-  assert.doesNotMatch(rail, /aria-label="(Previous|Next) service"/, "the arrows are back");
-  assert.match(rail, /requestAnimationFrame/);
-  assert.match(rail, /pointerenter|onPointerEnter/, "it does not stop under the pointer");
-  assert.match(rail, /reducedMotion\(\)/, "it drifts under Reduce motion");
-  assert.match(rail, /IntersectionObserver/, "it drifts while off screen");
-  assert.match(rail, /aria-hidden[\s\S]*inert/, "the looping copy is read out twice");
-  assert.match(css(), /\.rail \{[^}]*overflow-x: auto/, "it cannot be swiped");
-});
-
-test("the pixel graphics move on hover, and stay still under Reduce motion", () => {
-  const art = read("src/components/shell/PixelArt.tsx");
-  assert.match(art, /\(c: Ctx, t: number\)/, "the drawings do not take time");
-  assert.match(art, /play/);
-  assert.match(art, /reducedMotion\(\)/);
+test("services are a rolodex: click, buttons, keys or the wheel; nothing drifts on its own (ADR 0031)", () => {
+  const rolo = read("src/components/shell/ServicesRolodex.tsx");
+  assert.match(rolo, /aria-label="Previous service"/);
+  assert.match(rolo, /aria-label="Next service"/);
+  assert.match(rolo, /addEventListener\("wheel"/);
+  assert.match(rolo, /passive: false/);
+  assert.doesNotMatch(rolo, /requestAnimationFrame|setInterval/, "it moves by itself again");
+  // The wheel hands the page back at both ends, so it never traps a scroll.
+  assert.match(rolo, /cur === n - 1[\s\S]*cur === 0[\s\S]*return; \/\/ let the page scroll on/);
+  assert.match(css(), /\.rolo-wheel \{[^}]*transform-style: preserve-3d/);
+  assert.match(css(), /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.rolo-wheel/);
 });
 
 test("projects: coverflow without arrows; drag, swipe, dots or a side card move it", () => {

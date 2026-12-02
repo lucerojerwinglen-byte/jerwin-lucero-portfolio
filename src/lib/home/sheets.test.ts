@@ -36,11 +36,8 @@ test("unknown slugs 404, and the sheet is wired as an intercepting route", () =>
   assert.match(read("src/app/layout.tsx"), /\{sheet\}/);
 });
 
-test("every project row links to its case study", () => {
-  // The whole row is the link, on the homepage and on /projects (which reuses the same row).
-  assert.match(
-    read("src/components/shell/Sections.tsx"),
-    /<Link className=\{`row project-row\$\{hl \? " row-highlight" : ""\}`\} href=\{`\/projects\/\$\{p\.slug\}`\}/,
-  );
-  assert.match(read("src/components/shell/Pages.tsx"), /<div id=\{p\.slug\} key=\{p\.slug\}>\s*<ProjectRow p=\{p\} \/>/);
+test("every project card links to its case study", () => {
+  // The whole card is the link, on /projects (ADR 0031).
+  assert.match(read("src/components/shell/Sections.tsx"), /<Link className="pj" href=\{`\/projects\/\$\{p\.slug\}`\}/);
+  assert.match(read("src/components/shell/Pages.tsx"), /<div id=\{p\.slug\} key=\{p\.slug\} className="pj-cell">\s*<ProjectCard p=\{p\} index=\{i\} \/>/);
 });

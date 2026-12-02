@@ -24,15 +24,20 @@ test("every 'used in' entry points at a real project or job, so no link is dead"
   for (const g of skills) for (const s of g.items) for (const u of s.usedIn ?? []) assert.ok(ids.has(u), `${s.name}: ${u}`);
 });
 
-// ADR 0024 (2026-12-02) reverses ADR 0019's pick-to-see panel: plain chips, with motion.
-test("/stack: plain chip rows with motion; no pick-to-see panel", () => {
-  assert.match(read("src/app/(shell)/stack/page.tsx"), /<StackChips /);
-  const src = read("src/components/shell/StackChips.tsx");
-  assert.doesNotMatch(src, /aria-pressed|<button|"use client"|useState/, "the chips are interactive again");
-  assert.match(src, /--d/, "chips have no stagger delay");
+// ADR 0031 (2026-12-02): the stack is isometric plates; the title highlights STACK.
+test("/stack: Tech STACK title, isometric plates, the tool named on the side, ChatGPT in AI", () => {
+  const page = read("src/app/(shell)/stack/page.tsx");
+  assert.match(page, /<StackLayers plates=\{plates\} \/>/);
+  assert.match(page, /Tech[\s\S]*<mark className="stack-mark">[\s\S]*STACK/);
+  const src = read("src/components/shell/StackLayers.tsx");
+  assert.match(src, /className="sl-read"/, "no readout beside the stack");
+  assert.match(src, /onPointerEnter=\{\(\) => setTile\(/);
+  assert.match(src, /onFocus=/, "tiles are not reachable by keyboard");
   const css = read("src/styles/shell.css");
-  assert.match(css, /\.su-chip:hover/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.su-chip/, "reduced motion is not respected");
+  assert.match(css, /\.sl-scene \{[^}]*rotateX\(60deg\) rotateZ\(-38deg\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.sl-plate/);
+  const ai = skills.find((g) => g.category === "AI / ML")!.items.map((i) => i.name);
+  for (const n of ["Claude", "ChatGPT", "Gemini"]) assert.ok(ai.includes(n), `${n} is not in the AI layer`);
 });
 
 /* --------------------------------------------------------- certifications */

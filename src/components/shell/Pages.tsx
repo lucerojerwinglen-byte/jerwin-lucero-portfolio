@@ -5,8 +5,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "@/content/data/projects";
 import { experience } from "@/content/data/experience";
-import type { ProjectSection } from "@/types/content";
-import { Footer, ProjectRow, dealTiles } from "./Sections";
+import { Footer, ProjectCard, dealTiles } from "./Sections";
 import { DealList, DealRow } from "./Deal";
 import { BulletList } from "./BulletList";
 
@@ -17,7 +16,7 @@ export function PageShell({
   back = { href: "/", label: "Home" },
   children,
 }: {
-  title: string;
+  title: React.ReactNode;
   lede?: string;
   /** A small muted line under the title, e.g. a post's date and tags. */
   meta?: string;
@@ -43,39 +42,16 @@ export function PageShell({
 
 /* --------------------------------------------------------------- projects */
 
-const GROUPS: { section: ProjectSection; title: string }[] = [
-  { section: "selected", title: "Selected" },
-  { section: "more", title: "More work" },
-  { section: "research", title: "Research" },
-  { section: "also", title: "Also built" },
-];
-
 export function ProjectsList() {
   return (
-    <>
-      {GROUPS.map((g) => {
-        const list = projects.filter((p) => p.section === g.section);
-        if (!list.length) return null;
-        return (
-          <section className="stack-v gap-16" key={g.section} aria-labelledby={`g-${g.section}`}>
-            <div className="section-head">
-              <h2 className="label" id={`g-${g.section}`}>
-                {g.title}
-              </h2>
-              <span className="count">{String(list.length).padStart(2, "0")}</span>
-            </div>
-            <div className="stack-v">
-              {list.map((p) => (
-                // The id keeps old #slug links (stats, how I work) landing on the right row.
-                <div id={p.slug} key={p.slug}>
-                  <ProjectRow p={p} />
-                </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
-    </>
+    <div className="pj-grid">
+      {projects.map((p, i) => (
+        // The id keeps old #slug links (stats, how I work) landing on the right card.
+        <div id={p.slug} key={p.slug} className="pj-cell">
+          <ProjectCard p={p} index={i} />
+        </div>
+      ))}
+    </div>
   );
 }
 

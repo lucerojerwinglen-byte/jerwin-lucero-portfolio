@@ -47,6 +47,9 @@ export const skills: SkillGroup[] = [
   {
     category: "AI / ML",
     items: [
+      { name: "Claude" },
+      { name: "ChatGPT" },
+      { name: "Gemini" },
       { name: "generative AI & LLMs", usedIn: ["disaster-preparedness-chatbot"] },
       { name: "Prompt engineering", usedIn: ["disaster-preparedness-chatbot"] },
       { name: "explainable AI", usedIn: ["biasx"] },
