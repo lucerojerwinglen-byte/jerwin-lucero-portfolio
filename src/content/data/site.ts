@@ -3,12 +3,14 @@ export const site = {
   domain: "jerwinlucero.vercel.app",
   name: "Jerwin Glen A. Lucero",
   shortName: "Jerwin Lucero",
+  /** The role line under his name on /about (ADR 0024). */
+  role: "Software Engineer · Web · Data · AI",
   /** The bold half of the role line. */
   focus: "Full-stack · Data · AI",
   /** The rest of the role line. */
   title: "Workday Transactions Analyst at Sagility",
   tagline:
-    "AI-native full-stack developer who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.",
+    "Software engineer who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.",
   location: "Metro Manila, PH · open to remote",
   email: "lucerojerwinglen@gmail.com",
   summary:

@@ -925,6 +925,30 @@ a.row-tag:hover {
   padding-top: 16px;
   display: flex;
   overflow-x: auto;
+.bullets-rest {
+  padding-top: 10px;
+}
+/* A job's extra bullets (BulletList). Same 0fr to 1fr trick as .collapse, under another name
+   because Tailwind's .collapse utility sets visibility: collapse. */
+.fold {
+  opacity: 0;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s;
+  display: grid;
+}
+.fold[data-open="true"] {
+  opacity: 1;
+  grid-template-rows: 1fr;
+}
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold {
+    transition: none;
+  }
+}
 }
 .graph-week {
   flex-direction: column;
@@ -3005,16 +3029,11 @@ html:not(.dark) img[src^="/images/covers/"] {
   opacity: 1;
 }
 .work-kind {
-  color: var(--ink-2);
-  letter-spacing: 0.04em;
+  color: var(--faint);
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  border-radius: 5px;
-  padding: 2px 8px;
   font-size: calc(10.5px * var(--text-scale));
-  position: absolute;
-  top: 10px;
-  left: 10px;
+  font-weight: 600;
 }
 .work-acts {
   opacity: 0;
@@ -3041,6 +3060,7 @@ html:not(.dark) img[src^="/images/covers/"] {
   font-size: calc(12.5px * var(--text-scale));
   font-weight: 600;
   display: inline-flex;
+/* The kind of work sits in the text, never on the art (ADR 0024: it used to overlap the drawing). */
 }
 .work-text {
   flex-direction: column;
@@ -3108,9 +3128,17 @@ html:not(.dark) img[src^="/images/covers/"] {
   min-height: 52px;
   margin: 0 -10px;
   padding: 6px 10px;
+  /* Three lines on every card, so the tags line up along the bottom. */
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  min-height: 4.35em;
+  display: -webkit-box;
+  overflow: hidden;
   display: grid;
   position: relative;
   transition: background 0.2s;
+  -webkit-line-clamp: 4;
+  min-height: 0;
 }
 .stack-row:is(:hover, :focus-visible) {
   background: var(--surface);

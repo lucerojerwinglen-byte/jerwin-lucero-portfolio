@@ -312,13 +312,13 @@ function WorkCard({ p, big = false }: { p: (typeof projects)[number]; big?: bool
         {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: must not be resampled or re-compressed */}
         <img src={covers[p.slug].src} alt={covers[p.slug].alt} loading="lazy" />
         <span className="work-veil" aria-hidden="true" />
-        <span className="work-kind">{big ? `${kindOf(p)} · Featured` : kindOf(p)}</span>
         <span className="work-acts" aria-hidden="true">
           <span className="work-act">Details →</span>
         </span>
       </span>
       <span className="work-text">
         <Link className="work-title" href={`/projects/${p.slug}`}>
+        <span className="work-kind">{big ? `${kindOf(p)} · Featured` : kindOf(p)}</span>
           {p.title}
         </Link>
         <span className="work-sub">{asSentence(p)}</span>

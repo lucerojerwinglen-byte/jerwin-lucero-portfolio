@@ -76,11 +76,11 @@ test("sidebar: three labelled groups (Me, Work, Toolkit) list every page, with n
 
 /* ------------------------------------------------------------------ hero */
 
-test("the bio is the approved hero: an AI-native full-stack developer, typed in a pill, with logo pills", () => {
+test("the bio is the approved hero: a software engineer, typed in a pill, with a logo stack for AI", () => {
   assert.equal(
     hero.paragraphs[0],
-    // Round 3 (ADR 0015) fixed the article: "an AI-native".
-    "I’m an {AI-native full-stack developer} who loves turning *ideas* into [web] & [mobile] apps, and I’m genuinely excited about [Claude+ChatGPT+Gemini|generative AI].",
+    // ADR 0024 (2026-12-02): general-purpose bio, Jerwin picked option A.
+    "I’m a {software engineer} who loves turning *ideas* into apps people actually use. I’m genuinely excited about what [Claude+ChatGPT+Gemini|AI] makes possible, and I learn best by *building* the real thing and watching people use it.",
   );
   assert.equal(hero.paragraphs[1], "Always *curious*, always *learning*, always *believing* in what’s next.");
   const sections = read("src/components/shell/Sections.tsx");
