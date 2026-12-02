@@ -3398,7 +3398,7 @@ h2.row-title {
   margin: 0;
 }
 
-/* ---------- /stack: where I used it (ADR 0019) ---------- */
+/* ---------- /stack: plain chip rows with motion (ADR 0024, was 0019) ---------- */
 
 .su-row {
   border-top: 1px solid var(--line);
@@ -3445,45 +3445,29 @@ h2.row-title {
   display: inline-flex;
   box-shadow: 0 0 0 1px var(--line);
 }
-.su-pick {
-  cursor: pointer;
-  transition: translate 0.45s var(--spring), box-shadow 0.2s;
+.su-chip {
+  cursor: default;
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--d, 0) * 22ms);
+  transition: translate 0.5s var(--spring), scale 0.5s var(--spring), box-shadow 0.2s;
 }
-.su-pick:hover {
-  translate: 0 -2px;
+.su-chip:hover {
+  translate: 0 -3px;
+  scale: 1.04;
   box-shadow: 0 0 0 1px var(--line-strong), 0 8px 16px -10px #0006;
 }
-.su-pick[aria-pressed="true"] {
-  box-shadow: 0 0 0 1.5px var(--ink);
+.su-chip:active {
+  scale: 0.96;
 }
-.su-dot {
-  background: var(--faint);
-  border-radius: 50%;
-  width: 5px;
-  height: 5px;
-}
-.su-used {
-  color: var(--ink-body);
-  grid-column: 2;
-  margin: 0;
-  font-size: calc(13px * var(--text-scale));
-}
-.su-used:empty {
-  display: none;
-}
-.su-used b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.su-used a {
-  color: var(--ink);
-  text-underline-offset: 3px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-}
-.su-used a:hover {
-  text-decoration-color: var(--ink);
+@media (prefers-reduced-motion: reduce) {
+  .su-chip {
+    animation: none;
+  }
+  .su-chip:hover,
+  .su-chip:active {
+    translate: none;
+    scale: none;
+  }
 }
 
 /* ---------- let's build it (V3Hello1) ---------- */
@@ -3982,9 +3966,6 @@ h2.row-title {
   .su-row {
     grid-template-columns: minmax(0, 1fr);
   }
-  .su-used {
-    grid-column: 1;
-  }
   .svc-grid > .svc-card:last-child:nth-child(odd) {
     grid-column: auto;
   }
@@ -4152,20 +4133,8 @@ h2.row-title {
 
 /* ---------- under Reduce motion (the OS's, then the site's own) ---------- */
 
-@media (prefers-reduced-motion: reduce) {
-  .avatar.develop .avatar-color,
-  .avatar-scan,
-  .hello-in {
-    animation: none !important;
-  }
-  .avatar-scan {
-    display: none;
-  }
-  .tl-tool,
-  .soc,
-  .su-pick {
-    transition: none;
-  }
+.link-list {
+  grid-template-columns: 1fr;
 }
 :root[data-motion="reduce"] .avatar-scan {
   display: none;
