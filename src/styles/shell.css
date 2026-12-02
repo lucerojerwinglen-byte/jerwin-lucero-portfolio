@@ -56,6 +56,10 @@ html:has(.shell-page) {
   --grain-soft: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.03'/></svg>");
   /* The one accent, used on the Spider-Man poke only (ADR 0027). */
   --web: #d4242b;
+  /* Scroll reveal: 4x4 Bayer masks at 1/4, 2/4 and 3/4 coverage (ADR 0029). */
+  --rv-m1: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'><rect x='0' y='0' width='1' height='1'/><rect x='2' y='0' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/></svg>");
+  --rv-m2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'><rect x='0' y='0' width='1' height='1'/><rect x='2' y='0' width='1' height='1'/><rect x='1' y='1' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/></svg>");
+  --rv-m3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'><rect x='0' y='0' width='1' height='1'/><rect x='1' y='0' width='1' height='1'/><rect x='2' y='0' width='1' height='1'/><rect x='3' y='0' width='1' height='1'/><rect x='1' y='1' width='1' height='1'/><rect x='3' y='1' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='2' y='2' width='1' height='1'/><rect x='3' y='2' width='1' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/></svg>");
 }
 
 html.dark:has(.shell-page) {
@@ -4245,4 +4249,51 @@ h2.row-title {
   color: var(--faint);
   margin: 0;
   font-size: calc(12.5px * var(--text-scale));
+}
+
+/* ---------- scroll reveal (ADR 0029) ---------- */
+/* Everything below sits under html.rv, which only ScrollReveal adds: no JavaScript, nothing hidden. */
+
+html.rv [data-rv]:not([data-rv-in]) {
+  opacity: 0;
+}
+html.rv [data-rv="rise"]:not([data-rv-in]) {
+  transform: translateY(14px);
+}
+html.rv [data-rv-in][data-rv="rise"] {
+  animation: 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms) backwards rv-rise;
+}
+@keyframes rv-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* Pictures come in through the same 4x4 Bayer grain as the rest of the site, in four stepped
+   frames (1/4, 2/4, 3/4 coverage, then whole). */
+html.rv [data-rv-in][data-rv="pic"] {
+  mask-size: 12px 12px;
+  animation: 0.44s steps(1, end) var(--rv-d, 0ms) backwards rv-dissolve;
+}
+@keyframes rv-dissolve {
+  0% {
+    mask-image: var(--rv-m1);
+  }
+  25% {
+    mask-image: var(--rv-m2);
+  }
+  50% {
+    mask-image: var(--rv-m3);
+  }
+  75% {
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rv [data-rv] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

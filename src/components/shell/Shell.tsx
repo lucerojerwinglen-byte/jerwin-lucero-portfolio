@@ -3,6 +3,7 @@ import { ClickBurst } from "./ClickBurst";
 import { MayonSky } from "./MayonSky";
 import { ContactPopover } from "./ContactPopover";
 import { PageDither } from "./PageDither";
+import { ScrollReveal } from "./ScrollReveal";
 import { Sidebar } from "./Sidebar";
 import { SoundEvents } from "./SoundEvents";
 
@@ -18,6 +19,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <MayonSky />
       <ClickBurst />
       <SoundEvents />
+      <ScrollReveal />
       <div className="shell">
         <Sidebar />
         <main className="main" id="top">
