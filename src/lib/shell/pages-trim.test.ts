@@ -28,9 +28,10 @@ test("old links still land somewhere: /gear on the homepage, /collabs on Service
   assert.match(cfg, /source: "\/collabs",\s*destination: "\/services",\s*permanent: true/);
 });
 
-test("Links: GitHub, Facebook, Instagram and X show their own logos, not a generic @", async () => {
+// ADR 0025 (2026-12-02) replaces ADR 0021's real-logo tiles: every Links tile is dithered art.
+test("Links: no generic icons; GitHub, Facebook, Instagram and X are dithered brand art", async () => {
   const src = read("src/content/home/links.ts");
-  assert.doesNotMatch(src, /AtSign/);
-  for (const si of ["siGithub", "siFacebook", "siInstagram", "siX"]) assert.match(src, new RegExp(`brand: ${si}\\b`), si);
-  assert.match(read("src/app/(shell)/links/page.tsx"), /brand\.path/);
+  assert.doesNotMatch(src, /lucide-react|simple-icons|AtSign|Globe|Code2/, "a generic or colour icon is back");
+  for (const n of ["github", "facebook", "instagram", "x", "email", "resume"]) assert.match(src, new RegExp(`art\\("${n}"\\)`), n);
+  assert.match(read("src/app/(shell)/links/page.tsx"), /link-glyph art|link-cover/);
 });

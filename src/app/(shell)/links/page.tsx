@@ -14,25 +14,18 @@ export default function LinksPage() {
             <h2 className="label">{g.title}</h2>
             <span className="count">{String(g.items.length).padStart(2, "0")}</span>
           </div>
-          <div className="stack-v">
-            {g.items.map(({ label, sub, href, Icon, brand }) => (
-              <a className="row" href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" key={href}>
-                <span className={`link-tile${brand ? " link-brand" : ""}`} aria-hidden="true">
-                  {brand ? (
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d={brand.path} />
-                    </svg>
-                  ) : (
-                    <Icon size={18} />
-                  )}
+          <div className="link-grid">
+            {g.items.map(({ label, sub, href, art, cover }) => (
+              <a className="link-card" href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" key={href}>
+                <span className="link-art" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- dithered pixel art: must not be resampled */}
+                  <img className={cover ? "link-cover" : "link-glyph art"} src={art} alt="" loading="lazy" />
                 </span>
-                <span className="row-body">
-                  <span className="row-title">{label}</span>
-                  <span className="row-sub">{sub}</span>
+                <span className="link-body">
+                  <b>{label}</b>
+                  <span>{sub}</span>
                 </span>
-                <span className="row-tag">
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </span>
+                <ArrowUpRight className="link-go" size={14} aria-hidden="true" />
               </a>
             ))}
           </div>
