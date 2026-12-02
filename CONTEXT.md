@@ -16,9 +16,6 @@ credentials). The single source for every page. (Since ADR 0011 it no longer fee
 `application/source/cv-general.html` (untracked). Nothing in the repo regenerates it (ADR 0011):
 reprint and replace the file by hand when the CV changes. No phone number. `/resume` redirects here.
 
-**Presence indicator**:
-The live "N reading" count in the sidebar foot, via Supabase Realtime. Hidden if unconfigured.
-
 **Contact form**:
 The reply form in "say hello" on the homepage, backed by Resend. Degrades gracefully if keys are missing.
 

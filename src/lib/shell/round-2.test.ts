@@ -65,8 +65,8 @@ test("sidebar: three labelled groups (Me, Work, Toolkit) list every page, with n
   assert.deepEqual(names, ["Me", "Work", "Toolkit"]);
   // Blog left in ADR 0020; Collabs and Gear in ADR 0021.
   assert.deepEqual(labels, [
-    "Home", "About me", "Links",
-    "Projects", "Experience", "Services",
+    "Home", "About me", "Services",
+    "Projects", "Experience", "Links",
     "Stack", "Certifications", "Resources",
   ]);
   assert.doesNotMatch(src, /moreOpen|nav-more|const MORE/, "the More fold is gone");

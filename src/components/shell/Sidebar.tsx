@@ -27,7 +27,6 @@ import { projects } from "@/content/data/projects";
 import { certTotal, toolsIUse } from "@/content/home/home";
 import { skills } from "@/content/data/skills";
 import { linkCount } from "@/content/home/links";
-import { usePresence } from "@/components/web/usePresence";
 import { DisplayPanel } from "@/components/home/DisplayPanel";
 import { PixelName } from "./PixelName";
 import { Poke } from "./Poke";
@@ -74,7 +73,7 @@ const GROUPS: Group[] = [
     items: [
       { href: "/", label: "Home", Icon: House },
       { href: "/about", label: "About me", Icon: User },
-      { href: "/links", label: "Links", Icon: Link2, count: linkCount },
+      { href: "/services", label: "Services", Icon: BriefcaseBusiness },
     ],
   },
   {
@@ -82,7 +81,7 @@ const GROUPS: Group[] = [
     items: [
       { href: "/projects", label: "Projects", Icon: LayoutGrid, count: projects.length },
       { href: "/experience", label: "Experience", Icon: Briefcase },
-      { href: "/services", label: "Services", Icon: BriefcaseBusiness },
+      { href: "/links", label: "Links", Icon: Link2, count: linkCount },
     ],
   },
   {
@@ -108,7 +107,6 @@ export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const viewers = usePresence();
   const pathname = usePathname();
   // The theme is only knowable in the browser; render the switch neutral until then.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -218,11 +216,7 @@ export function Sidebar() {
           <Poke />
 
           <div className="sidebar-foot">
-            <div className="sidebar-foot-text">
-              {viewers !== null && viewers > 0 && (
-                <span className="sidebar-foot-place">{viewers} reading</span>
-              )}
-            </div>
+            <div className="sidebar-foot-text" />
             <button
               type="button"
               className="foot-btn"

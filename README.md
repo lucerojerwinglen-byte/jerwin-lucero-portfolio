@@ -10,8 +10,6 @@ with Next.js (App Router), TypeScript, and Tailwind CSS, hosted on Vercel.
 - MDX-powered blog (`src/content/blog/`)
 - A ⌘K / Ctrl+J command palette (`cmdk`)
 - A self-contained typing speed test
-- A live "people viewing" presence indicator via Supabase Realtime (degrades
-  gracefully if unconfigured)
 - A working contact form backed by Resend (degrades gracefully if unconfigured)
 - Light/dark theme toggle
 - A resume PDF generated at build time from the same content data as the site
@@ -37,5 +35,5 @@ Blog posts live in `src/content/blog/*.mdx`.
 ## Deployment
 
 Deployed on Vercel, connected to this repo for auto-deploy on push to `main`. See
-`.env.example` for the environment variables the contact form and presence indicator
+`.env.example` for the environment variables the contact form
 need.
