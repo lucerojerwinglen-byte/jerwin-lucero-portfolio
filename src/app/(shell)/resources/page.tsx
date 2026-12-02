@@ -1,97 +1,93 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Download, SquareSlash } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { toolsIUse } from "@/content/home/home";
-import { ownSkills, setupFiles } from "@/content/home/resources";
-import { brainFiles, setupFile } from "@/lib/shell/brain";
-import { displayName, requireLogo } from "@/lib/logos";
+import { channels, rolloutSteps, zeroGuide } from "@/content/home/guides";
 import { PageShell } from "@/components/shell/Pages";
-import { Folder } from "@/components/shell/Folder";
-import { LogoMark } from "@/components/home/Logo";
+import { DitherStudio } from "@/components/shell/DitherStudio";
+import { Logo } from "@/components/home/Logo";
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: "The tools Jerwin uses, the Claude Code skills he wrote, and the setup behind every project.",
+  description: "Guides, a dither tool, the tools Jerwin uses and the channels he learns from.",
 };
 
-/** A group heading with its count, like the other list pages. */
-function Head({ id, title, count }: { id: string; title: string; count: number }) {
+/** A group heading with its count or kind, like the other list pages. */
+function Head({ id, title, tag }: { id: string; title: string; tag: string }) {
   return (
     <div className="section-head">
       <h2 className="label" id={id}>
         {title}
       </h2>
-      <span className="count">{String(count).padStart(2, "0")}</span>
+      <span className="count">{tag}</span>
     </div>
   );
 }
 
-// 2026-12-01 (ADR 0022): modeled on marwieang.com/resources. His calls on the draft: tools by name
-// only, no closing card.
+// 2026-12-02 (ADR 0026, replaces ADR 0022): Jerwin kept four groups and added channels; the two
+// groups about his own skills and setup files are gone.
 export default function ResourcesPage() {
   return (
-    <PageShell title="Resources" lede="Tools, skills and files I use to build.">
-      <section className="stack-v gap-16" aria-labelledby="res-tools">
-        <Head id="res-tools" title="Tools I use" count={toolsIUse.length} />
+    <PageShell title="Resources" lede="Things I’ve made and learned that you can use.">
+      <section className="stack-v gap-16" aria-labelledby="res-zero">
+        <Head id="res-zero" title="Ship an app for $0/month" tag="guide" />
         <div className="stack-v">
-          {toolsIUse.map((t) => (
-            <div className="row" key={t}>
-              <span className="link-tile res-logo" aria-hidden="true">
-                <LogoMark spec={requireLogo(t)} label={displayName(t)} />
-              </span>
-              <span className="row-body">
-                <span className="row-title">{displayName(t)}</span>
-              </span>
+          {zeroGuide.map((g) => (
+            <div className="kv" key={g.label}>
+              <span>{g.label}</span>
+              <span>{g.text}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="stack-v gap-16" aria-labelledby="res-skills">
-        <Head id="res-skills" title="Skills I use" count={ownSkills.length + 1} />
-        <div className="stack-v">
-          {ownSkills.map((s) => (
-            <a className="row" key={s.name} href={`/resources/skills/${s.name}.md`} download>
-              <span className="link-tile" aria-hidden="true">
-                <SquareSlash size={18} />
+      <section className="stack-v gap-16" aria-labelledby="res-rollout">
+        <Head id="res-rollout" title="Rollout checklist for an internal tool" tag={`${rolloutSteps.length} steps`} />
+        <ol className="about-path">
+          {rolloutSteps.map((s, i) => (
+            <li key={s.title}>
+              <time>Step {i + 1}</time>
+              <span className="about-dot" aria-hidden="true" />
+              <div>
+                <b>{s.title}</b>
+                <span>{s.text}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="stack-v gap-16" aria-labelledby="res-dither">
+        <Head id="res-dither" title="Dither studio" tag="tool" />
+        <DitherStudio />
+      </section>
+
+      <section className="stack-v gap-16" aria-labelledby="res-tools">
+        <Head id="res-tools" title="Tools I use" tag={String(toolsIUse.length).padStart(2, "0")} />
+        <div className="chips">
+          {toolsIUse.map((t) => (
+            <Logo key={t} name={t} className="chip chip-light" />
+          ))}
+        </div>
+      </section>
+
+      <section className="stack-v gap-16" aria-labelledby="res-channels">
+        <Head id="res-channels" title="Informative channels" tag={String(channels.length).padStart(2, "0")} />
+        <div className="link-grid link-list">
+          {channels.map((c) => (
+            <a className="link-card" href={c.href} target="_blank" rel="noreferrer" key={c.name}>
+              <span className="link-art" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element -- dithered pixel art: must not be resampled */}
+                <img className="link-glyph art" src={`/images/art/letter-${c.letter}.png`} alt="" loading="lazy" />
               </span>
-              <span className="row-body">
-                <span className="row-title res-cmd">/{s.name}</span>
-                <span className="row-sub">{s.note}</span>
+              <span className="link-body">
+                <b>{c.name}</b>
+                <span>{c.note}</span>
               </span>
-              <span className="row-tag res-act">
-                <Download size={13} aria-hidden="true" /> .md
-              </span>
+              <ArrowUpRight className="link-go" size={14} aria-hidden="true" />
             </a>
           ))}
-          <a className="row" href="https://github.com/mattpocock/skills" target="_blank" rel="noreferrer">
-            <span className="link-tile" aria-hidden="true">
-              <SquareSlash size={18} />
-            </span>
-            <span className="row-body">
-              <span className="row-title">Matt Pocock’s skills</span>
-              <span className="row-sub">The ones I borrow: grilling, TDD, code review, codebase design (MIT licence)</span>
-            </span>
-            <span className="row-tag">
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </span>
-          </a>
         </div>
       </section>
-
-      <section className="stack-v gap-16" aria-labelledby="res-setup">
-        <Head id="res-setup" title="My setup" count={setupFiles.length + 1} />
-        <div className="stack-v">
-          {setupFiles.map((f) => (
-            <Folder key={f.file} title={f.title} sub={f.note} files={[setupFile(f.file)]} action="View file" />
-          ))}
-          <Folder
-            title="This site's project brain"
-            sub="The decisions, glossary and working rules behind this portfolio"
-            files={brainFiles()}
-          />
-        </div>
-      </section>
-
     </PageShell>
   );
 }

@@ -3,38 +3,53 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { toolsIUse } from "@/content/home/home";
-import { ownSkills, setupFiles } from "@/content/home/resources";
+import { channels, rolloutSteps, zeroGuide } from "@/content/home/guides";
 
-// /resources, 2026-12-01 (ADR 0022): Jerwin's pick, all four groups of the draft modeled on
-// marwieang.com/resources (https://claude.ai/artifact/EdLt2gYsSZsX62B9A3kymG): tools with what
-// each is for, his own Claude Code skills to download, his setup files, and an "ask me" card.
-// His calls on the draft: tools by name only, and no closing card.
+// /resources, 2026-12-02 (ADR 0026, replaces ADR 0022): Jerwin kept the $0 guide, the rollout
+// checklist, the Dither studio and Tools I use, dropped "Skills I use" and "My setup", and added
+// three informative channels.
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 const page = () => read("src/app/(shell)/resources/page.tsx");
 
-test("three groups in order: tools, skills, setup; no closing card", () => {
+test("five groups in order; skills and setup are off the page", () => {
   const src = page();
   const at = (s: string) => src.indexOf(s);
-  for (const s of ["Tools I use", "Skills I use", "My setup"]) assert.ok(at(s) > 0, s);
-  assert.ok(at("Tools I use") < at("Skills I use") && at("Skills I use") < at("My setup"));
-  assert.doesNotMatch(src, /popoverTarget="contact"|res-ask/);
+  const order = ["Ship an app for $0/month", "Rollout checklist", "Dither studio", "Tools I use", "Informative channels"];
+  for (const s of order) assert.ok(at(s) > 0, s);
+  assert.deepEqual([...order].sort((a, b) => at(a) - at(b)), order);
+  assert.doesNotMatch(src, /Skills I use|My setup|ownSkills|setupFiles|brainFiles|<Folder/);
 });
 
-test("every tool on the list shows, by name only", () => {
+test("every tool on the list shows, by name", () => {
   assert.ok(toolsIUse.length > 0);
   assert.match(page(), /toolsIUse\.map/);
-  assert.doesNotMatch(page(), /toolNotes/);
 });
 
-test("every own skill and setup file is published, and the page links to it", () => {
-  for (const s of ownSkills) assert.ok(existsSync(join(root, "public/resources/skills", `${s.name}.md`)), s.name);
-  for (const f of setupFiles) assert.ok(existsSync(join(root, "public/resources/setup", f.file)), f.file);
-  assert.match(page(), /\/resources\/skills\/\$\{s\.name\}\.md/);
-  assert.match(page(), /download/);
-  assert.match(page(), /https:\/\/github\.com\/mattpocock\/skills/, "the borrowed skills are not credited");
+test("the guides have the content Jerwin approved", () => {
+  assert.deepEqual(zeroGuide.map((g) => g.label), ["Hosting", "Database", "CI", "Checks"]);
+  assert.equal(rolloutSteps.length, 5);
 });
 
+test("channels: Matt Pocock, Nate Herk and App Builders PH, each a real link with a dithered letter tile", () => {
+  assert.deepEqual(channels.map((c) => c.name), ["Matt Pocock", "Nate Herk", "App Builders PH"]);
+  for (const c of channels) {
+    assert.match(c.href, /^https:\/\//, c.name);
+    assert.ok(existsSync(join(root, "public/images/art", `letter-${c.letter}.png`)), `${c.name}: letter tile missing`);
+  }
+  assert.equal(channels[2].href, "https://www.appbuildersph.com/");
+  assert.match(channels[2].note, /Lovewin and Tambi/);
+});
+
+test("the Dither studio runs in the browser only: no upload", () => {
+  const src = read("src/components/shell/DitherStudio.tsx");
+  assert.match(src, /^"use client"/);
+  assert.doesNotMatch(src, /fetch\(|FormData|XMLHttpRequest/);
+  assert.match(src, /BAYER/);
+});
+
+// The published files from ADR 0022 are no longer linked from the page, but they are still served,
+// so the privacy check stays until they are deleted.
 test("nothing private is in the published files: no paths, names, email or internal repo names", () => {
   const dir = join(root, "public/resources");
   const files = ["skills", "setup"].flatMap((d) => readdirSync(join(dir, d)).map((f) => join(dir, d, f)));

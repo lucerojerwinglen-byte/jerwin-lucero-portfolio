@@ -2413,25 +2413,6 @@ button.folder-node[aria-current="true"] {
   }
 }
 
-/* Resources (ADR 0022): each tool's logo in the row's tile, skills as commands. */
-.res-logo .lg-mark {
-  width: 22px;
-  height: 22px;
-}
-.res-logo img.lg-mark.lg-wordmark {
-  width: 30px;
-  height: auto;
-}
-.res-cmd {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: calc(14.5px * var(--text-scale));
-}
-.res-act {
-  align-items: center;
-  gap: 5px;
-  display: inline-flex;
-}
-
 /* Tailwind's reset zeroes every margin, which cancels the browser's own centring of modal
    dialogs and popovers. Put it back; anchored popovers still set their own margins above. */
 .folder,
@@ -3084,6 +3065,7 @@ html:not(.dark) img[src^="/images/covers/"] {
 .work-card:hover .work-veil {
   opacity: 1;
 }
+/* The kind of work sits in the text, never on the art (ADR 0024: it used to overlap the drawing). */
 .work-kind {
   color: var(--faint);
   letter-spacing: 0.07em;
@@ -3116,7 +3098,6 @@ html:not(.dark) img[src^="/images/covers/"] {
   font-size: calc(12.5px * var(--text-scale));
   font-weight: 600;
   display: inline-flex;
-/* The kind of work sits in the text, never on the art (ADR 0024: it used to overlap the drawing). */
 }
 .work-text {
   flex-direction: column;
@@ -3147,9 +3128,17 @@ html:not(.dark) img[src^="/images/covers/"] {
   color: var(--ink-body);
   font-size: calc(12.5px * var(--text-scale));
   line-height: 1.45;
+  /* Three lines on every card, so the tags line up along the bottom. */
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  min-height: 4.35em;
+  display: -webkit-box;
+  overflow: hidden;
 }
 .work-wide .work-sub {
   font-size: calc(13.5px * var(--text-scale));
+  -webkit-line-clamp: 4;
+  min-height: 0;
 }
 .work-tags {
   flex-wrap: wrap;
@@ -3184,17 +3173,9 @@ html:not(.dark) img[src^="/images/covers/"] {
   min-height: 52px;
   margin: 0 -10px;
   padding: 6px 10px;
-  /* Three lines on every card, so the tags line up along the bottom. */
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  min-height: 4.35em;
-  display: -webkit-box;
-  overflow: hidden;
   display: grid;
   position: relative;
   transition: background 0.2s;
-  -webkit-line-clamp: 4;
-  min-height: 0;
 }
 .stack-row:is(:hover, :focus-visible) {
   background: var(--surface);
@@ -3989,6 +3970,55 @@ h2.row-title {
   .tl-job:is(:hover, :focus-within) .tl-tool b {
     display: none;
   }
+  .cc-right { transform: translateX(44%) rotateY(-38deg) scale(0.82); }
+  .cc-left { transform: translateX(-44%) rotateY(38deg) scale(0.82); }
+  .work-wide {
+    grid-template-columns: 1fr;
+  }
+  .work-wide .work-cover {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    height: 170px;
+  }
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stack-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 10px;
+  }
+  .stack-row .fan {
+    display: none;
+  }
+  .cert-group:is(:hover, :focus-visible) .cert-deck img {
+    transform: translateX(calc((var(--i) - 1.5) * 64px)) rotate(calc((var(--i) - 1.5) * 5deg)) scale(0.7);
+  }
+  .cert-pair,
+  .hello-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- under Reduce motion (the OS's, then the site's own) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar.develop .avatar-color,
+  .avatar-scan,
+  .hello-in {
+    animation: none !important;
+  }
+  .avatar-scan {
+    display: none;
+  }
+  .tl-tool,
+  .soc {
+    transition: none;
+  }
+}
+:root[data-motion="reduce"] .avatar-scan {
+  display: none;
+}
 
 /* ---------- about: Ask. Prove. Ship. and the path (ADR 0024) ---------- */
 
@@ -4156,36 +4186,78 @@ h2.row-title {
   .link-grid {
     grid-template-columns: 1fr;
   }
-  .work-wide .work-cover {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    height: 170px;
-  }
-  .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .stack-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding: 10px;
-  }
-  .stack-row .fan {
-    display: none;
-  }
-  .cert-group:is(:hover, :focus-visible) .cert-deck img {
-    transform: translateX(calc((var(--i) - 1.5) * 64px)) rotate(calc((var(--i) - 1.5) * 5deg)) scale(0.7);
-  }
-  .cert-pair,
-  .hello-grid {
-    grid-template-columns: 1fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-card:hover {
+    translate: none;
   }
 }
 
-/* ---------- under Reduce motion (the OS's, then the site's own) ---------- */
+/* ---------- resources: dither studio and channel list (ADR 0026) ---------- */
 
 .link-list {
   grid-template-columns: 1fr;
 }
-:root[data-motion="reduce"] .avatar-scan {
-  display: none;
+.link-list .link-body span {
+  white-space: normal;
+}
+.studio {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  display: flex;
+}
+.studio-bar {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  display: flex;
+}
+.studio-file {
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+  border-radius: 999px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: calc(13.5px * var(--text-scale));
+  font-weight: 500;
+  align-items: center;
+  display: inline-flex;
+  position: relative;
+}
+.studio-file input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.studio-file:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.studio-range {
+  color: var(--muted);
+  align-items: center;
+  gap: 10px;
+  font-size: calc(13px * var(--text-scale));
+  display: flex;
+}
+.studio-range input {
+  accent-color: var(--ink);
+  width: 140px;
+}
+.studio-canvas {
+  image-rendering: pixelated;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+}
+.studio-note {
+  color: var(--faint);
+  margin: 0;
+  font-size: calc(12.5px * var(--text-scale));
 }
