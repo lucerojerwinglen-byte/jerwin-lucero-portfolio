@@ -50,9 +50,9 @@ Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/l
 Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`).
 
 **Poke**:
-The sidebar button that floats an emoji and adds to a site-wide total per Manila month
-(`/api/poke`, Supabase `add_pokes`, 1-50 per call). Without Supabase configured it counts only
-the visitor's own pokes and says "Your pokes".
+The sidebar "Thwip!" button (ADR 0027): shoots a dithered web across the page and adds to a site-wide
+total per Manila month ("Webs this month"; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
+Supabase configured it counts only the visitor's own webs and says "Your webs". Drawing: `web-fx.ts`.
 
 **Mayon**:
 The page background behind every shell page (ADR 0009): Mayon at night above a sea of clouds,

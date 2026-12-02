@@ -54,9 +54,12 @@ html:has(.shell-page) {
   /* Film grain, as a data-URI so it costs no request. */
   --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.05'/></svg>");
   --grain-soft: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.03'/></svg>");
+  /* The one accent, used on the Spider-Man poke only (ADR 0027). */
+  --web: #d4242b;
 }
 
 html.dark:has(.shell-page) {
+  --web: #ff5359;
   --bg: #0f0f11;
   --page: #0f0f11;
   --canvas: #19191c;
@@ -99,7 +102,7 @@ html.dark:has(.shell-page) {
   rotate: none !important;
   scale: none !important;
 }
-:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-float) {
+:root[data-motion="reduce"] :is(.dither-cover, .click-burst, .poke-fx) {
   display: none;
 }
 /* "Readable font": the platform's own UI face, which a reader may already have tuned. */
@@ -467,11 +470,37 @@ html:not(.dark) .mayon-veil::after {
   font-variant-numeric: tabular-nums;
 }
 .poke-btn {
-  gap: 6px;
+  gap: 7px;
   width: auto;
   height: 34px;
-  padding: 0 14px 0 12px;
+  padding: 0 14px 0 11px;
   font-size: calc(14px * var(--text-scale));
+}
+.poke-glyph {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+/* Spider-sense and the web are drawn on one full-page canvas that never takes a click. */
+.poke-fx {
+  z-index: 90;
+  pointer-events: none;
+  image-rendering: pixelated;
+  position: fixed;
+  inset: 0;
+}
+/* The odometer: two stacked numbers; on +1 the old one rolls up and out. */
+.odo {
+  vertical-align: bottom;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.odo-next {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(100%);
 }
 
 .dot {
@@ -1334,7 +1363,7 @@ a.row-tag:hover {
   margin-left: 8px;
 }
 
-/* ---------- click burst + poke float ---------- */
+/* ---------- click burst ---------- */
 
 .click-burst {
   z-index: 100;
@@ -1362,39 +1391,6 @@ a.row-tag:hover {
     opacity: 0;
   }
 }
-.poke-float {
-  z-index: 100;
-  pointer-events: none;
-  color: var(--ink);
-  font-size: calc(16px * var(--text-scale));
-  font-weight: 600;
-  line-height: 1;
-  animation: 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards poke-float;
-  position: fixed;
-  translate: -50% -100%;
-}
-.poke-float img {
-  filter: drop-shadow(0 2px 4px #11111326);
-  width: 32px;
-}
-@keyframes poke-float {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.6);
-  }
-  15% {
-    transform: translate(calc(var(--dx) * 0.2), -14px) scale(1.1) rotate(calc(var(--r) * 0.3));
-    opacity: 1;
-  }
-  60% {
-    opacity: 1;
-  }
-  to {
-    transform: translate(var(--dx), -72px) scale(1) rotate(var(--r));
-    opacity: 0;
-  }
-}
-
 /* ---------- forms outside the popover ---------- */
 
 .input {
@@ -1518,7 +1514,7 @@ textarea.input {
 @media (prefers-reduced-motion: reduce) {
   .dither-cover,
   .click-burst,
-  .poke-float {
+  .poke-fx {
     display: none;
   }
   .collapse {
@@ -2113,17 +2109,6 @@ canvas.thumb {
     --h: 250px;
     --step: 34px;
   }
-}
-
-/* A face can float out of the Poke button, ringed so it reads on any background. */
-.poke-float img.poke-face {
-  filter: none;
-  width: 26px;
-  height: 26px;
-  object-fit: cover;
-  background: #e4e4e2;
-  box-shadow: 0 0 0 2px var(--surface), 0 2px 6px #11111333;
-  border-radius: 50%;
 }
 
 /* The nav scrolls when there are more links than height: fade its last 28px so a cut-off
