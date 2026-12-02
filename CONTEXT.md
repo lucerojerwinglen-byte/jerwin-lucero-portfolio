@@ -54,6 +54,14 @@ The sidebar "Thwip!" button (ADR 0027): shoots a dithered web across the page an
 total per Manila month ("Webs this month"; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
 Supabase configured it counts only the visitor's own webs and says "Your webs". Drawing: `web-fx.ts`.
 
+**Interface sounds**:
+Hover and click sounds (ADR 0028): `sound.ts`, `SoundEvents.tsx`, files in `public/sounds/`. Off until
+the first click; a mute button in the sidebar foot; silent for reduced motion.
+
+**Scroll reveal**:
+Below-the-fold rows, cards and pictures appear once as they scroll into view (ADR 0029,
+`ScrollReveal.tsx`, `data-rv` attributes, CSS under `html.rv`).
+
 **Mayon**:
 The page background behind every shell page (ADR 0009): Mayon at night above a sea of clouds,
 drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8x8 Bayer at 4px
