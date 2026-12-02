@@ -5,6 +5,7 @@ import { education } from "@/content/data/education";
 import { hero } from "@/content/home/home";
 import { parseHero } from "@/lib/home/hero";
 import { PageShell } from "@/components/shell/Pages";
+import Image from "next/image";
 import { PhotoStack } from "@/components/shell/PhotoStack";
 
 export const metadata: Metadata = { title: "About", description: site.tagline };
@@ -17,8 +18,17 @@ const plain = (source: string) =>
 
 const PHOTOS = [
   { src: "/images/jerwin-hero.png", alt: "Jerwin at his graduation" },
-  { src: "/images/jerwin-nocap.webp", alt: "A drawing of Jerwin" },
-  { src: "/images/jerwin-cap.webp", alt: "The same drawing, with his cap" },
+  { src: "/images/about/spidey.webp", alt: "Jerwin in a Spider-Man mask and a barong" },
+  { src: "/images/about/couple.webp", alt: "Jerwin with his girlfriend on a balcony above the pine trees" },
+  { src: "/images/about/baguio.webp", alt: "Jerwin looking over the hillside houses of Baguio" },
+  { src: "/images/about/houses.webp", alt: "Jerwin in front of the painted houses on the hill" },
+  { src: "/images/about/forest.webp", alt: "Jerwin standing among the pine trees" },
+];
+
+// ADR 0030: landscape photos don't fit the portrait fan, so they get their own "Moments" strip.
+const MOMENTS = [
+  { src: "/images/about/nurture.webp", caption: "NurTURe 2025, Bicol Student Research Summit", alt: "Jerwin with the team at the NurTURe 2025 Bicol Student Research Summit" },
+  { src: "/images/about/aideas.webp", caption: "Ai.DEAS for Impact", alt: "Jerwin with the group on stage at Ai.DEAS for Impact" },
 ];
 
 // ADR 0024 (2026-12-02): the old three-part block became his method, Ask. Prove. Ship.
@@ -41,6 +51,14 @@ export default function AboutPage() {
   return (
     <PageShell title="About me">
       <PhotoStack photos={PHOTOS} />
+      <section className="moments" aria-label="Moments">
+        {MOMENTS.map((m) => (
+          <figure className="moment" key={m.src}>
+            <Image src={m.src} alt={m.alt} width={1400} height={1050} sizes="(max-width: 700px) 100vw, 320px" />
+            <figcaption className="moment-cap">{m.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
       <section className="stack-v gap-16">
         <div className="stack-v" style={{ gap: 2 }}>
           <span className="identity-name">{site.shortName}</span>
