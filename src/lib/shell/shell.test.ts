@@ -149,13 +149,19 @@ test("every gallery screenshot exists, has alt text, and belongs to a live proje
   const { gallery } = await import("@/content/home/gallery");
   const { projects } = await import("@/content/data/projects");
   for (const [slug, shots] of Object.entries(gallery)) {
-    assert.ok(projects.find((p) => p.slug === slug)?.liveUrl, `${slug} is not a live project`);
+    // CPT Tools is the employer's: its two shots are the exception (2026-12-03, Jerwin approved), taken
+    // from a throwaway local copy seeded with invented names, never the real or demo site.
+    if (slug !== "team-ops-suite") assert.ok(projects.find((p) => p.slug === slug)?.liveUrl, `${slug} is not a live project`);
     for (const s of shots) {
       assert.ok(existsSync(join(process.cwd(), "public", s.src)), `${s.src} is missing`);
       assert.ok(s.alt.length > 10, `${s.src} needs real alt text`);
     }
   }
-  assert.equal(gallery["team-ops-suite"], undefined, "CPT Tools is the employer's: no screenshots, ever");
+  assert.deepEqual(
+    gallery["team-ops-suite"].map((s) => s.src),
+    ["/images/projects/cpt-tools-2.jpg", "/images/projects/cpt-tools-1.jpg"],
+    "CPT Tools shows only the two invented-data screenshots",
+  );
 });
 
 test("/links is built from the content files: every link is real, none is duplicated", async () => {

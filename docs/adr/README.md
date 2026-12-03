@@ -39,3 +39,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0032](0032-sky-drawn-in-a-worker.md) — Mayon sky drawn in a Web Worker on an OffscreenCanvas (main thread was ~30% busy at idle); main-thread fallback — **active** (amends 0009)
 - [0033](0033-sound-on-everything.md) — Sound on every link, button and roll: generic selectors, pressCue, playStep pitch-shifted ticks for roll/swipe, data-sound opt-out — **active** (amends 0028)
 - [0034](0034-round-5-feedback-pass.md) — Round 5 pass: bio icon pills like bryllim.com, Glide & snap services with hover art loops, /stack keeps its plates, with a wider side panel (layer list, tool list), simpler case study, guides removed from /resources — **active** (amends 0031, 0015)
+- [0035](0035-cpt-tools-screenshots-invented-data.md) — CPT Tools case-study screenshots from a throwaway copy with invented names (never prod or demo) — **active** (amends 0034)
