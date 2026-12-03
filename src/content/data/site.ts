@@ -9,6 +9,8 @@ export const site = {
   focus: "Full-stack · Data · AI",
   /** The rest of the role line. */
   title: "Workday Transactions Analyst at Sagility",
+  /** The big opening line of /about (2026-12-03, his exact words). */
+  headline: "Software engineer who builds web and mobile apps with generative AI.",
   tagline:
     "Software engineer who builds web and mobile apps with generative AI. By day: Workday Transactions Analyst at Sagility.",
   location: "Metro Manila, PH · open to remote",

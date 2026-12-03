@@ -26,7 +26,8 @@ export function PageShell({
   return (
     <>
       <div className="stack-v gap-16">
-        <Link className="back" href={back.href}>
+        {/* "Home" hides on desktop (the sidebar is there); phones keep it, their inner pages have no sidebar. */}
+        <Link className={back.href === "/" ? "back back-home" : "back"} href={back.href}>
           <ArrowLeft size={14} aria-hidden="true" />
           {back.label}
         </Link>
