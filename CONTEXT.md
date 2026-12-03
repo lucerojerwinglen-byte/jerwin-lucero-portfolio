@@ -71,9 +71,9 @@ Below-the-fold rows, cards and pictures appear once as they scroll into view (AD
 `ScrollReveal.tsx`, `data-rv` attributes, CSS under `html.rv`).
 
 **Mayon**:
-The page background behind every shell page (ADR 0009): Mayon at night above a sea of clouds,
-drawn on one canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/mayon.ts`), 8x8 Bayer at 4px
-cells. Not the banner's clouds (`clouds.ts`), which stay.
+The page background behind every shell page (ADR 0037, amends 0009): a still Mayon (low, wide, blunt top,
+clouds around it) painted once on a canvas (`MayonSky.tsx`) by pure maths (`src/lib/shell/cone.ts`) at 3px
+cells, plus the drifting clouds from `clouds.ts` and stars in dark mode. Never animated per frame.
 
 **Home content**:
 `src/content/home/home.ts`: hero bio, services (`offerings`), carousel, stack logos, job facts, certificates, recommendations, affiliations. Outside the content layer on purpose, so it never changes the PDF
