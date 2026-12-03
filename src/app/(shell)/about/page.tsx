@@ -2,19 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/data/site";
 import { education } from "@/content/data/education";
-import { hero } from "@/content/home/home";
-import { parseHero } from "@/lib/home/hero";
 import { PageShell } from "@/components/shell/Pages";
 import Image from "next/image";
+import { Code2, Globe, Smartphone } from "lucide-react";
 import { PhotoStack } from "@/components/shell/PhotoStack";
+import { AiStack } from "@/components/shell/Sections";
 
 export const metadata: Metadata = { title: "About", description: site.tagline };
-
-/** The hero's markup, as the plain sentence it reads as. */
-const plain = (source: string) =>
-  parseHero(source)
-    .map((t) => (t.kind === "logo" ? t.name : t.kind === "stack" ? t.label : t.text))
-    .join("");
 
 const PHOTOS = [
   { src: "/images/jerwin-hero.png", alt: "Jerwin at his graduation" },
@@ -48,20 +42,41 @@ const PATH = [
   { year: "2026", title: "Shipped to real users", text: "CPT Tools in daily use, Tambi launched in Nov, Lovewin and Tambi listed on App Builders PH." },
 ];
 
+const PILL_ICON = { "Software engineer": Code2, "web": Globe, "mobile apps": Smartphone } as const;
+
+/**
+ * site.headline with its key phrases dressed up like the home bio (2026-12-03): icon pills for the
+ * role and what he builds, the AI logo tiles, and "generative" in the italic serif. The words
+ * themselves still come from site.headline.
+ */
+function headline() {
+  return site.headline.split(/(Software engineer|web|mobile apps|generative)/).map((part, i) => {
+    if (part === "generative")
+      return (
+        <span key={i}>
+          <span className="pill stackpill" tabIndex={0}>
+            <AiStack names={["Claude", "ChatGPT", "Gemini"]} />
+            <span className="sr-only">(Claude, ChatGPT, Gemini)</span>
+          </span>
+          <span className="serif">generative</span>
+        </span>
+      );
+    const Icon = PILL_ICON[part as keyof typeof PILL_ICON];
+    if (!Icon) return part;
+    return (
+      <span key={i} className="pill word">
+        <Icon className="pill-ic" size={15} aria-hidden="true" />
+        {part}
+      </span>
+    );
+  });
+}
+
 export default function AboutPage() {
   return (
     <PageShell title="About me">
       <section className="stack-v gap-16">
-        <p className="about-headline">{site.headline}</p>
-        <div className="stack-v" style={{ gap: 2 }}>
-          <span className="identity-name">{site.shortName}</span>
-          <span className="identity-role">{site.role}</span>
-        </div>
-        {hero.paragraphs.map((p) => (
-          <p className="lead" key={p}>
-            {plain(p)}
-          </p>
-        ))}
+        <p className="about-headline">{headline()}</p>
       </section>
 
       <PhotoStack photos={PHOTOS} />

@@ -658,7 +658,7 @@ html:not(.dark) .mayon-veil::after {
 }
 .page-title {
   letter-spacing: -0.02em;
-  font-size: calc(34px * var(--text-scale));
+  font-size: calc(26px * var(--text-scale));
   font-weight: 500;
   line-height: 1.25;
 }
@@ -686,6 +686,18 @@ html:not(.dark) .mayon-veil::after {
 }
 .back:hover {
   color: var(--ink);
+}
+@media (min-width: 901px) {
+  .back-home {
+    display: none;
+  }
+}
+/* Inner pages (the sidebar is the small one) start higher and sit closer together than Home. */
+.shell:has(.sidebar-sub) .main {
+  padding-top: 56px;
+}
+.shell:has(.sidebar-sub) .column {
+  gap: 56px;
 }
 
 /* ---------- identity ---------- */
@@ -753,9 +765,13 @@ html:not(.dark) .mayon-veil::after {
   color: var(--ink);
   letter-spacing: -0.02em;
   text-wrap: balance;
-  font-size: calc(28px * var(--text-scale));
+  font-size: calc(22px * var(--text-scale));
   font-weight: 500;
   line-height: 1.2;
+}
+.about-headline .pill {
+  vertical-align: middle;
+  line-height: 1;
 }
 .identity-name {
   letter-spacing: -0.01em;
@@ -1610,7 +1626,7 @@ textarea.input {
     gap: 4px;
   }
   .page-title {
-    font-size: calc(28px * var(--text-scale));
+    font-size: calc(22px * var(--text-scale));
   }
 }
 

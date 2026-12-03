@@ -27,9 +27,9 @@ test("What I can build: seven new dithered pictures, one per service", () => {
   assert.ok(has("scripts/make-service-art.mjs"), "the script that draws them");
 });
 
-test("About: profile, then photos, then Ask. Prove. Ship., then path, then facts", () => {
+test("About: headline (the profile), then photos, then Ask. Prove. Ship., then path, then facts", () => {
   const src = read("src/app/(shell)/about/page.tsx");
-  const order = ["identity-name", "<PhotoStack", 'id="method"', 'id="path"', 'id="facts"'].map((m) => src.indexOf(m, src.indexOf("export default")));
+  const order = ["about-headline", "<PhotoStack", 'id="method"', 'id="path"', 'id="facts"'].map((m) => src.indexOf(m, src.indexOf("export default")));
   assert.ok(order.every((n) => n > 0), "a section is missing");
   assert.deepEqual([...order].sort((a, b) => a - b), order, "sections are out of order");
 });

@@ -65,6 +65,19 @@ const WORD_ICON: Record<string, LucideIcon> = {
   believing: Sparkles,
 };
 
+/** The tilted AI logo tiles; they spring apart into a little fan when pointed at (ADR 0012). */
+export function AiStack({ names }: { names: string[] }) {
+  return (
+    <span className="ai-stack" aria-hidden="true">
+      {names.map((n) => (
+        <span key={n} className="ai-dot">
+          <LogoMark spec={requireLogo(n)} label={n} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /**
  * Hero markup (src/lib/home/hero.ts) → a typed title, logo pills, highlighted words and the
  * stacked AI logos, which spring apart when pointed at (round 2, ADR 0012).
@@ -99,13 +112,7 @@ function HeroText({ text }: { text: string }) {
           case "stack":
             return (
               <span key={i} className="pill stackpill" tabIndex={0}>
-                <span className="ai-stack" aria-hidden="true">
-                  {t.names.map((n) => (
-                    <span key={n} className="ai-dot">
-                      <LogoMark spec={requireLogo(n)} label={n} />
-                    </span>
-                  ))}
-                </span>
+                <AiStack names={t.names} />
                 {t.label}
                 <span className="sr-only"> ({t.names.join(", ")})</span>
               </span>
