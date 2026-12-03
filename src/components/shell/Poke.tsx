@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { safeLocalStorage } from "@/lib/home/storage";
 import { reducedMotion } from "@/lib/shell/dither";
 import { MAX_BATCH, shownAfterBatch, type BatchResult } from "@/lib/shell/poke";
 import { play } from "@/lib/shell/sound";
-import { createWebFx, SHOT, type WebFx } from "@/lib/shell/web-fx";
-import { TINGLE, tingleD } from "@/lib/shell/web-shape";
+import { burst } from "@/lib/shell/poke-fx";
+import { TINGLE, tingleD } from "@/lib/shell/tingle";
 
 const KEY = "pokes";
+/** The number rolls a beat after the click, so it lands with the float. */
+const ROLL_DELAY = 120;
 const WEB_ICON = (
   <svg className="poke-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6.5l4.8 2.7v5.6L12 17.5l-4.8-2.7V9.2z" />
@@ -43,7 +44,7 @@ function Odometer({ value }: { value: number | null }) {
     const ease = "cubic-bezier(.3,.9,.3,1)";
     const red = getComputedStyle(document.documentElement).getPropertyValue("--web").trim();
     const ink = getComputedStyle(el).color;
-    cur.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 300, delay: SHOT, easing: ease, fill: "both" });
+    cur.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 300, delay: ROLL_DELAY, easing: ease, fill: "both" });
     next
       .animate(
         [
@@ -51,7 +52,7 @@ function Odometer({ value }: { value: number | null }) {
           { transform: "none", color: red, offset: 0.55 },
           { transform: "none", color: ink },
         ],
-        { duration: 520, delay: SHOT, easing: ease, fill: "both" },
+        { duration: 520, delay: ROLL_DELAY, easing: ease, fill: "both" },
       )
       .finished.then(() => {
         cur.getAnimations().forEach((a) => a.cancel());
@@ -70,10 +71,10 @@ function Odometer({ value }: { value: number | null }) {
 type Mode = "global" | "local";
 
 /**
- * A pointless button, on purpose, in Spider-Man's clothes (ADR 0027, redesigned by ADR 0040):
+ * A pointless button, on purpose, in Spider-Man's clothes (ADR 0027, redesigned by ADR 0040 and 0042):
  * a clean pill that turns into the web shooter on hover, with five squiggles tingling above it.
- * "Thwip!" shoots a braided web from the button to a spot on the page, where it lands, flares into a
- * narrow fan, hangs, and retracts. Drawn by `web-fx.ts`; the sounds are the arcade pack.
+ * "Thwip!" bursts eight red ticks from the icon and floats one thing up (ADR 0042, `poke-fx.ts`);
+ * the sounds are the arcade pack.
  *
  * Global mode: the site-wide total for this month, from /api/poke. Clicks count instantly
  * on screen and are sent in batches — after a 1s pause, at 50, or when the tab is hidden
@@ -91,26 +92,7 @@ export function Poke() {
   const modeRef = useRef<Mode | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLSpanElement>(null);
-  const layer = useRef<HTMLCanvasElement>(null);
-  const fx = useRef<WebFx | null>(null);
-  const [mounted, setMounted] = useState(false);
   const lastSense = useRef(-Infinity);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setMounted(true), []);
-
-  // The web's canvas is a full-page layer in <body> (a fixed layer inside the sidebar could be clipped).
-  useEffect(() => {
-    if (!mounted || !layer.current) return;
-    const f = createWebFx(layer.current, () => btn.current?.querySelector<HTMLElement>(".poke-dot") ?? btn.current, () => play("poke", "drop", 0.3));
-    fx.current = f;
-    const onResize = () => f.resize();
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("resize", onResize);
-      f.destroy();
-      fx.current = null;
-    };
-  }, [mounted]);
 
   function flush() {
     clearTimeout(timer.current);
@@ -198,8 +180,9 @@ export function Poke() {
       ],
       { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" },
     );
-    play("poke", "thwip", 0.6);
-    fx.current?.shoot();
+    play("poke", "thwip", 0.6); // a cute boop on the click
+    window.setTimeout(() => play("poke", "drop", 0.3), ROLL_DELAY); // and a little ting as the thing floats up
+    if (el) burst(el);
   };
 
   // Spider-sense: five squiggles over the button when the pointer arrives. Not on touch, not more than once in 2 s.
@@ -240,7 +223,6 @@ export function Poke() {
           ))}
         </span>
       </span>
-      {mounted && createPortal(<canvas ref={layer} className="poke-fx" aria-hidden="true" />, document.body)}
     </div>
   );
 }

@@ -691,13 +691,50 @@ html:not(.dark) .mayon-veil::after {
   33% { translate: 1.5px -1px; }
   66% { translate: -1.5px 1px; }
 }
-/* The web is drawn on one full-page canvas that never takes a click. */
+/* The click effect (ADR 0042): eight ticks from the red icon, one float from the button's top. */
 .poke-fx {
   z-index: 90;
   pointer-events: none;
-  image-rendering: pixelated;
   position: fixed;
-  inset: 0;
+}
+.poke-tick {
+  width: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--web);
+  translate: -50% -50%;
+  animation: poke-tick 0.5s ease-out forwards;
+}
+@keyframes poke-tick {
+  from { transform: rotate(var(--a)) translateX(14px); opacity: 1; }
+  to { transform: rotate(var(--a)) translateX(34px); opacity: 0; }
+}
+.poke-float {
+  color: var(--ink);
+  font-size: calc(18px * var(--text-scale));
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50% -100%;
+  animation: poke-float 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.poke-float img {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px #11111326);
+}
+.poke-float-face img {
+  border-radius: 50%;
+  filter: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 2px 6px #11111333;
+}
+@keyframes poke-float {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; transform: translate(calc(var(--dx) * 0.2), -14px) scale(1.1) rotate(calc(var(--r) * 0.3)); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -72px) scale(1) rotate(var(--r)); }
 }
 /* The odometer: two stacked numbers; on +1 the old one rolls up and out. */
 .odo {

@@ -2,4 +2,4 @@ Interface sounds (ui/) come from the "minimal" pack and poke sounds (poke/) from
 UI SFX, https://github.com/romainsimon/uisfx
 Code: MIT. Audio: dedicated to the public domain under CC0 1.0 (see LICENSE-AUDIO in that repository).
 No attribution is required; it is recorded here anyway.
-poke/thwip.mp3 was synthesised for this site (original, no licence needed).
+poke/thwip.mp3 and poke/drop.mp3 (the cute boop and ting, ADR 0042) were synthesised for this site (original, no licence needed).
