@@ -10,7 +10,7 @@ Status: active (amends 0031, 0015)
   No wheel hijack, so the page scrolls on at both ends. The sound plays from the one place that sees the
   front face change. Each service picture loops (stepped, pixel-crisp) on hover, on the home scroller and
   on the /services cards (design of the cards unchanged).
-- **/stack:** keeps our isometric plates (he declined copying bryllim.com's chip list). The plates sit in a card with a dotted floor, the active plate gets a red edge, and a numbered layer list plus the layer's logo chips sit beside it.
+- **/stack:** keeps our isometric plates exactly (he declined copying bryllim.com's chip list, then a rail+chips panel, then asked only to improve what exists). The side panel is wider (240px): idle it lists the six layers (number, name, line, tool count; click to open); with a layer open it shows "Layer 03 of 06 · 8 tools", the blurb and a logo + name list, with the pointed tile highlighted. Plate labels show their tool count.
 - **Case study:** screenshots first, one meta line, three short rows (Problem, Built, Proof), tags,
   buttons. Copy reworded; no note paragraph.
 - **/resources:** the two guides (and their CSS and data) are removed; tools strip and channels remain.

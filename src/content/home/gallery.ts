@@ -3,11 +3,16 @@
 import { projects } from "@/content/data/projects";
 import { carousel } from "./home";
 
-// Only projects with a public live site have shots; CPT Tools is the employer's and never will.
+// Projects with a public live site have shots. CPT Tools is the employer's, so its two shots come from a
+// throwaway local copy seeded with invented names (never the real or the demo site); see ADR 0035.
 export const gallery: Record<string, { src: string; alt: string }[]> = {
   lovewin: [
     { src: "/images/projects/lovewin-1.jpg", alt: "Lovewin's home page on a laptop: wrap a gift, or post a Vase link" },
     { src: "/images/projects/lovewin-2.jpg", alt: "Lovewin's home page on a phone" },
+  ],
+  "team-ops-suite": [
+    { src: "/images/projects/cpt-tools-2.jpg", alt: "CPT Tools Hold Tracker: active hold cases with owner, approver, status and age, using invented names" },
+    { src: "/images/projects/cpt-tools-1.jpg", alt: "CPT Tools home: eight tool cards, from the Hold Tracker to Case Forecast" },
   ],
   barato: [
     { src: "/images/projects/barato-1.jpg", alt: "Barato on a laptop: pick a chain, a budget and how many are eating" },
