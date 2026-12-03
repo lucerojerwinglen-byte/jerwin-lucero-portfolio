@@ -1,6 +1,6 @@
 # 0009 — Mayon over a sea of clouds, behind every page
 
-**Status:** active · **Date:** 2026-11-27 · amends 0008 (its background art) · decided by Jerwin
+**Status:** active, amended by 0037 (the picture changed; the placement and readability rules stand) · **Date:** 2026-11-27 · amends 0008 (its background art) · decided by Jerwin
 
 ## Context
 

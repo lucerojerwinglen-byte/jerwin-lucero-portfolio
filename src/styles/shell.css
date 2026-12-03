@@ -198,7 +198,7 @@ html.dark:has(.shell-page) {
   }
 }
 
-/* Mayon over a sea of clouds (ADR 0009): one canvas pixel per 4px, never smoothed. */
+/* The still Mayon, drifting clouds and night stars (ADR 0037): one canvas pixel per 3px, never smoothed. */
 .mayon {
   z-index: -1;
   pointer-events: none;
@@ -207,6 +207,68 @@ html.dark:has(.shell-page) {
   image-rendering: pixelated;
   position: fixed;
   inset: 0;
+}
+.sky-clouds {
+  z-index: -1;
+  pointer-events: none;
+  position: fixed;
+  inset: auto 0 0;
+  height: 55vh;
+  overflow: hidden;
+}
+.sky-clouds canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  image-rendering: pixelated;
+}
+html.dark .sky-clouds {
+  filter: invert(1);
+}
+/* Stars: 3px soft-white dots as box-shadows, dark mode only; one layer twinkles. */
+.sky-stars,
+.sky-stars::before,
+.sky-stars::after {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  color: #d8d8de;
+  z-index: -1;
+  pointer-events: none;
+}
+.sky-stars {
+  display: none;
+  box-shadow: 29vw 44vh, 37vw 6vh, 58vw 12vh, 64vw 36vh, 83vw 7vh, 96vw 33vh, 47vw 27vh, 75vw 19vh, 22vw 15vh;
+}
+html.dark .sky-stars {
+  display: block;
+}
+.sky-stars::before,
+.sky-stars::after {
+  content: "";
+  position: absolute;
+}
+.sky-stars::before {
+  box-shadow: 18vw 23vh, 69vw 28vh, 88vw 9vh, 52vw 4vh;
+}
+.sky-stars::after {
+  box-shadow: 33vw 31vh, 91vw 21vh, 41vw 9vh;
+  animation: star-twinkle 3.2s steps(2) infinite;
+}
+@keyframes star-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+:root[data-motion="reduce"] .sky-stars::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-stars::after {
+    animation: none;
+  }
 }
 /* Keeps the reading column calm without flattening the corners of the scene: a radial fade
    behind the column (not a full-width band, which would erase the art at the edges). */
