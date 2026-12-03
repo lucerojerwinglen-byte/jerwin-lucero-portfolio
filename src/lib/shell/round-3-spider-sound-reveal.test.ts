@@ -76,8 +76,8 @@ test("sounds: the shell plays hover on links and buttons, press on click", () =>
 
 test("poke: the Spider-Man 'Thwip!' button, from our own dithered art (no Marvel files)", () => {
   const src = read("src/components/shell/Poke.tsx");
-  assert.match(src, /Webs this month/);
-  assert.match(src, /Your webs/);
+  assert.match(src, /Thwips this month/);
+  assert.match(src, /Your thwips/);
   assert.match(src, /Thwip!/);
   assert.doesNotMatch(src, /poke-float|CONFETTI|👉/, "the old confetti is gone");
   assert.match(src, /play\("poke", "thwip"/, "the cute boop plays on the click");

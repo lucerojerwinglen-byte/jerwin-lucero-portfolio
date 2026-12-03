@@ -41,7 +41,9 @@ test("the Dither studio runs in the browser only: no upload", () => {
   const src = read("src/components/shell/DitherStudio.tsx");
   assert.match(src, /^"use client"/);
   assert.doesNotMatch(src, /fetch\(|FormData|XMLHttpRequest/);
-  assert.match(src, /BAYER/);
+  // The Bayer pattern moved to dither-studio.ts (2026-12-03); the studio applies it through inkAt.
+  assert.match(src, /inkAt\(/);
+  assert.match(read("src/lib/shell/dither-studio.ts"), /export const BAYER/);
 });
 
 // The published files from ADR 0022 are no longer linked from the page, but they are still served,

@@ -28,7 +28,7 @@ test("favicon.ico holds 16, 32 and 48px images", () => {
   assert.deepEqual(sizes, [16, 32, 48]);
 });
 
-test("icon.png is the drawing, not the old red pixel-bug icon: 256px, lots of skin tone, square", async () => {
+test("icon.png is the photo, not the old red pixel-bug icon: 256px, a face's worth of skin tone, round", async () => {
   const sharp = (await import("sharp")).default;
   const { data, info } = await sharp("src/app/icon.png").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   assert.ok(info.width >= 256);
@@ -37,6 +37,7 @@ test("icon.png is the drawing, not the old red pixel-bug icon: 256px, lots of sk
     const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
     if (r > 190 && g > 130 && b > 80 && r - b > 50 && r > g && g > b) skin++;
   }
-  assert.ok(skin / (info.width * info.height) > 0.12, `only ${((100 * skin) / (info.width * info.height)).toFixed(1)}% skin tone`);
-  assert.equal(data[3], 255, "the corner is filled: the icon is a square (2026-12-03), not a circle");
+  // Zoomed out to head and shoulders (2026-12-03) the face is a smaller share than the old tight crop's 12% (10.4% measured).
+  assert.ok(skin / (info.width * info.height) > 0.08, `only ${((100 * skin) / (info.width * info.height)).toFixed(1)}% skin tone`);
+  assert.equal(data[3], 0, "the corner is see-through: the icon is round (2026-12-03, head & shoulders in a circle)");
 });
