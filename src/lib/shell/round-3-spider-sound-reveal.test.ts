@@ -80,8 +80,8 @@ test("poke: the Spider-Man 'Thwip!' button, from our own dithered art (no Marvel
   assert.match(src, /Your webs/);
   assert.match(src, /Thwip!/);
   assert.doesNotMatch(src, /poke-float|CONFETTI|👉/, "the old confetti is gone");
-  assert.match(src, /play\("poke", "thwip"/, "the web-shooter thwip plays on the shot");
-  assert.match(src, /play\("poke", "drop"/, "and on impact");
+  assert.match(src, /play\("poke", "thwip"/, "the cute boop plays on the click");
+  assert.match(src, /play\("poke", "drop"/, "and a little ting as the thing floats up");
   for (const f of ["src/components/shell/Poke.tsx", "src/styles/shell.css"]) {
     assert.doesNotMatch(read(f), /marvel\.com|spiderman\.(png|svg)/i);
   }
