@@ -52,6 +52,7 @@ export default function AboutPage() {
   return (
     <PageShell title="About me">
       <section className="stack-v gap-16">
+        <p className="about-headline">{site.headline}</p>
         <div className="stack-v" style={{ gap: 2 }}>
           <span className="identity-name">{site.shortName}</span>
           <span className="identity-role">{site.role}</span>

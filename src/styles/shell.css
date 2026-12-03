@@ -748,6 +748,15 @@ html:not(.dark) .mayon-veil::after {
   }
 }
 
+/* /about opens with one big line above the name (2026-12-03). */
+.about-headline {
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  font-size: calc(28px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1.2;
+}
 .identity-name {
   letter-spacing: -0.01em;
   font-size: calc(22px * var(--text-scale));
