@@ -23,17 +23,22 @@ test("socials: spotlight on hover (others dim, the pointed one grows), a press-b
   assert.match(css(), /\.soc-link:active \.soc \{[^}]*scale: 0\.88/);
 });
 
-test("services are a rolodex: click, buttons, keys or the wheel; nothing drifts on its own (ADR 0031)", () => {
+test("services glide and snap: native scrolling, controls on top, the page scrolls on at the ends", () => {
   const rolo = read("src/components/shell/ServicesRolodex.tsx");
   assert.match(rolo, /aria-label="Previous service"/);
   assert.match(rolo, /aria-label="Next service"/);
-  assert.match(rolo, /addEventListener\("wheel"/);
-  assert.match(rolo, /passive: false/);
-  assert.doesNotMatch(rolo, /requestAnimationFrame|setInterval/, "it moves by itself again");
-  // The wheel hands the page back at both ends, so it never traps a scroll.
-  assert.match(rolo, /cur === n - 1[\s\S]*cur === 0[\s\S]*return; \/\/ let the page scroll on/);
-  assert.match(css(), /\.rolo-wheel \{[^}]*transform-style: preserve-3d/);
-  assert.match(css(), /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.rolo-wheel/);
+  assert.doesNotMatch(rolo, /addEventListener\("wheel"/, "no wheel hijack");
+  assert.ok(rolo.indexOf('className="rolo-bar"') < rolo.indexOf('className="rolo-snap"'), "controls sit above the faces");
+  assert.match(css(), /\.rolo-snap \{[^}]*scroll-snap-type: y mandatory/);
+  assert.match(css(), /\.rolo-snap \{[^}]*overscroll-behavior: auto/);
+});
+
+test("service pictures loop on hover, on the home scroller and the /services cards", () => {
+  assert.match(read("src/components/shell/ServiceCards.tsx"), /data-kind=/);
+  assert.match(read("src/components/shell/ServicesRolodex.tsx"), /data-kind=/);
+  for (const k of ["app", "web", "tool", "data", "ai", "video", "team"]) {
+    assert.match(css(), new RegExp(`\\[data-kind="${k}"\\] \\{ animation-name`), k);
+  }
 });
 
 test("projects: coverflow without arrows; drag, swipe, dots or a side card move it", () => {

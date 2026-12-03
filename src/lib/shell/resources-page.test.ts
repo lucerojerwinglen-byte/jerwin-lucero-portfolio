@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { toolsIUse } from "@/content/home/home";
-import { channels, rolloutSteps, zeroGuide } from "@/content/home/guides";
+import { channels } from "@/content/home/guides";
 
 // /resources, 2026-12-02 (ADR 0026, replaces ADR 0022): Jerwin kept the $0 guide, the rollout
 // checklist, the Dither studio and Tools I use, dropped "Skills I use" and "My setup", and added
@@ -12,24 +12,19 @@ const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 const page = () => read("src/app/(shell)/resources/page.tsx");
 
-test("tools first, then the two guides, then channels; the Dither studio and skills are off the page", () => {
+test("tools first, then channels; the guides, the Dither studio and skills are off the page", () => {
   const src = page();
   const at = (s: string) => src.indexOf(s);
-  const order = ["Tools I use", "Ship an app for $0/month", "Rollout checklist for an internal tool", "Informative channels"];
+  const order = ["Tools I use", "Informative channels"];
   for (const s of order) assert.ok(at(s) > 0, s);
   assert.deepEqual([...order].sort((a, b) => at(a) - at(b)), order);
-  assert.doesNotMatch(src, /Skills I use|My setup|ownSkills|setupFiles|brainFiles|<Folder|DitherStudio/);
+  assert.doesNotMatch(src, /Skills I use|Ship an app for|Rollout checklist|My setup|ownSkills|setupFiles|brainFiles|<Folder|DitherStudio/);
 });
 
 test("every tool on the list shows, by name", () => {
   assert.ok(toolsIUse.length > 0);
   assert.match(page(), /toolsIUse\.map/);
   assert.match(page(), /belt-row/, "the tools are not the moving belt");
-});
-
-test("the guides have the content Jerwin approved", () => {
-  assert.deepEqual(zeroGuide.map((g) => g.label), ["Hosting", "Database", "CI", "Checks"]);
-  assert.equal(rolloutSteps.length, 5);
 });
 
 test("channels: Matt Pocock, Nate Herk and App Builders PH, each a real link with the channel own photo, not dithered art", () => {

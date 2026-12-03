@@ -44,7 +44,8 @@ function init() {
   emit();
 }
 
-export function play(set: SoundSet, cue: UiCue | PokeCue, volume = 0.4) {
+/** `rate` shifts pitch (1 = as recorded): one file can give a rising and a falling tick. */
+export function play(set: SoundSet, cue: UiCue | PokeCue, volume = 0.4, rate = 1) {
   init();
   if (!armed || muted || quiet()) return;
   if (cue === "hover") {
@@ -62,7 +63,26 @@ export function play(set: SoundSet, cue: UiCue | PokeCue, volume = 0.4) {
   // A clone, so a fast second click overlaps the first instead of cutting it off.
   const a = base.cloneNode() as HTMLAudioElement;
   a.volume = Math.min(1, volume * MASTER * 2);
+  if (rate !== 1) {
+    a.preservesPitch = false;
+    a.playbackRate = rate;
+  }
   a.play().catch(() => {});
+}
+
+/** A step through a set of things (roll, swipe, next photo): higher going forward, lower going back. */
+export function playStep(dir: 1 | -1 = 1, volume = 0.35) {
+  play("ui", "press", volume, dir > 0 ? 1.3 : 0.8);
+}
+
+/** Which cue a click on something should make, from its state *before* the click changes it. */
+export function pressCue(a: { expanded?: string | null; pressed?: string | null; popover?: string | null }): UiCue {
+  if (a.popover) return "open";
+  if (a.expanded === "false") return "open";
+  if (a.expanded === "true") return "close";
+  if (a.pressed === "false") return "toggle-on";
+  if (a.pressed === "true") return "toggle-off";
+  return "press";
 }
 
 export const isMuted = () => {

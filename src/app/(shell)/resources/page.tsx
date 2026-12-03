@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { toolsIUse } from "@/content/home/home";
-import { channels, rolloutSteps, zeroGuide } from "@/content/home/guides";
+import { channels } from "@/content/home/guides";
 import { PageShell } from "@/components/shell/Pages";
 import { Logo } from "@/components/home/Logo";
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: "The tools Jerwin uses, two guides, and the channels he learns from.",
+  description: "The tools Jerwin uses and the channels he learns from.",
 };
 
 /** A group heading with its count or kind, like the other list pages. */
@@ -52,66 +52,14 @@ function Belt() {
   );
 }
 
-// ADR 0031 (2026-12-02): tools first and moving, two clean guide cards, channels with their own
-// photos. The Dither studio moved to the sidebar foot.
+// ADR 0031 (2026-12-02): tools first and moving, channels with their own photos. Round 5 (ADR 0034):
+// the two guides are gone. The Dither studio moved to the sidebar foot.
 export default function ResourcesPage() {
   return (
     <PageShell title="Resources" lede="Things I’ve made and learned that you can use.">
       <section className="stack-v gap-16" aria-labelledby="res-tools">
         <Head id="res-tools" title="Tools I use" tag={String(toolsIUse.length).padStart(2, "0")} />
         <Belt />
-      </section>
-
-      <section className="stack-v gap-16" aria-labelledby="res-guides">
-        <Head id="res-guides" title="Guides" tag="02" />
-
-        <article className="guide" aria-labelledby="res-zero">
-          <header className="guide-head">
-            <span className="guide-vis guide-coins" aria-hidden="true">
-              {[0, 1, 2, 3].map((i) => (
-                <i key={i} style={{ "--i": i } as React.CSSProperties} />
-              ))}
-            </span>
-            <div>
-              <h3 id="res-zero">Ship an app for $0/month</h3>
-              <span className="guide-tag">Hosting, database, CI and checks</span>
-            </div>
-          </header>
-          <div className="stack-v">
-            {zeroGuide.map((g) => (
-              <div className="kv" key={g.label}>
-                <span>{g.label}</span>
-                <span>{g.text}</span>
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <article className="guide" aria-labelledby="res-rollout">
-          <header className="guide-head">
-            <span className="guide-vis guide-checks" aria-hidden="true">
-              {[0, 1, 2].map((i) => (
-                <i key={i} style={{ "--i": i } as React.CSSProperties} />
-              ))}
-            </span>
-            <div>
-              <h3 id="res-rollout">Rollout checklist for an internal tool</h3>
-              <span className="guide-tag">{rolloutSteps.length} steps, from the first demo to the change log</span>
-            </div>
-          </header>
-          <ol className="about-path">
-            {rolloutSteps.map((s, i) => (
-              <li key={s.title}>
-                <time>Step {i + 1}</time>
-                <span className="about-dot" aria-hidden="true" />
-                <div>
-                  <b>{s.title}</b>
-                  <span>{s.text}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </article>
       </section>
 
       <section className="stack-v gap-16" aria-labelledby="res-channels">

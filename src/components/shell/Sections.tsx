@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Award, FileText, Lock } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Award, BookOpen, Code2, FileText, Hammer, Lightbulb, Lock, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { Logo, LogoMark } from "@/components/home/Logo";
 import { brandOnly, displayName, requireLogo } from "@/lib/logos";
 import { parseHero } from "@/lib/home/hero";
@@ -56,6 +56,15 @@ const mark = (name: string) => <LogoMark spec={requireLogo(name)} label={display
 
 /* ---------------------------------------------------------------- identity */
 
+/** A small icon in front of each highlighted word, like the reference bio. */
+const WORD_ICON: Record<string, LucideIcon> = {
+  ideas: Lightbulb,
+  building: Hammer,
+  curious: Search,
+  learning: BookOpen,
+  believing: Sparkles,
+};
+
 /**
  * Hero markup (src/lib/home/hero.ts) → a typed title, logo pills, highlighted words and the
  * stacked AI logos, which spring apart when pointed at (round 2, ADR 0012).
@@ -68,16 +77,11 @@ function HeroText({ text }: { text: string }) {
           case "text":
             return t.text;
           case "typed":
-            // The full text is in the HTML from the start; CSS only reveals it (still under reduced motion).
-            // The invisible ghost reserves the full width, so the words around it never shift while it types.
+            // Like the reference bio: the role is a light pill with a </> icon. No typing.
             return (
-              <span key={i} className="typed-slot">
-                <span className="typed-ghost" aria-hidden="true">
-                  {t.text}
-                </span>
-                <span className="typed" style={{ "--chars": t.text.length } as React.CSSProperties}>
-                  {t.text}
-                </span>
+              <span key={i} className="pill word">
+                <Code2 className="pill-ic" size={15} aria-hidden="true" />
+                {t.text}
               </span>
             );
           case "logo":
@@ -85,6 +89,10 @@ function HeroText({ text }: { text: string }) {
           case "word":
             return (
               <span key={i} className="pill word">
+                {(() => {
+                  const Ic = WORD_ICON[t.text.toLowerCase()];
+                  return Ic ? <Ic className="pill-ic" size={15} aria-hidden="true" /> : null;
+                })()}
                 {t.text}
               </span>
             );
@@ -93,7 +101,7 @@ function HeroText({ text }: { text: string }) {
               <span key={i} className="pill stackpill" tabIndex={0}>
                 <span className="ai-stack" aria-hidden="true">
                   {t.names.map((n) => (
-                    <span key={n} className="ai-dot" data-name={n}>
+                    <span key={n} className="ai-dot">
                       <LogoMark spec={requireLogo(n)} label={n} />
                     </span>
                   ))}
