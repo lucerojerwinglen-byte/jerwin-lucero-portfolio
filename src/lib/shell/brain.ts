@@ -9,7 +9,7 @@ export interface BrainFile {
   bytes: number;
 }
 
-const ROOT_FILES = ["CLAUDE.md", "AGENTS.md", "CONTEXT.md", "DESIGN.md", "PRODUCT.md", "README.md"];
+const ROOT_FILES = ["CLAUDE.md", "AGENTS.md", "CONTEXT.md", "README.md"];
 const DIRS = ["docs/adr", "docs/agents"];
 
 /** One of the setup files copied to public/resources/setup/ (ADR 0022), for the same viewer. */

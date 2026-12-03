@@ -227,7 +227,7 @@ test("the file viewer reads only its listed, committed docs", async () => {
   const files = brainFiles();
   assert.ok(files.length > 10);
   for (const f of files) {
-    assert.match(f.path, /^(CLAUDE|AGENTS|CONTEXT|DESIGN|PRODUCT|README)\.md$|^docs\/(adr|agents)\/[\w.-]+\.md$/, f.path);
+    assert.match(f.path, /^(CLAUDE|AGENTS|CONTEXT|README)\.md$|^docs\/(adr|agents)\/[\w.-]+\.md$/, f.path);
     assert.doesNotMatch(f.content, /lucerojerwinglen@gmail\.com/, `${f.path} carries the private address`);
   }
 });

@@ -6,7 +6,7 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
-/** "smooth" unless the visitor asked for reduced motion (DESIGN.md: motion is off then). */
+/** "smooth" unless the visitor asked for reduced motion (motion is off then). */
 export function scrollBehavior(): ScrollBehavior {
   return prefersReducedMotion() ? "auto" : "smooth";
 }

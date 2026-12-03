@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { affiliations, badges, issuerLogo, issuerLogos, jobFacts, numberSections, recommendations } from "./home";
 import { experience } from "@/content/data/experience";
 
-// ADR 0005 + PRODUCT.md: every claim on the homepage is checkable, nothing is invented.
+// ADR 0005: every claim on the homepage is checkable, nothing is invented.
 
 test("sections are numbered 01, 02, … in order, skipping hidden ones", () => {
   const shown = numberSections([

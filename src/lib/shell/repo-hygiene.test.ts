@@ -24,3 +24,16 @@ test("old planning files (August motion plans and design critiques) are removed"
   assert.ok(!existsSync(join(root, "plans")), "plans/ is still there");
   assert.ok(!existsSync(join(root, ".impeccable/critique")), ".impeccable/critique is still there");
 });
+
+test("the contact form's example address is the site's own email", async () => {
+  const { site } = await import("@/content/data/site");
+  const example = read(".env.example");
+  assert.match(example, new RegExp(`^CONTACT_TO_EMAIL=${site.email.replace(".", "\.")}$`, "m"));
+  assert.doesNotMatch(example, /jerwinglen0427/);
+});
+
+test("DESIGN.md and PRODUCT.md (they described the retired résumé page and a QA target) are gone, and nothing points at them", () => {
+  for (const f of ["DESIGN.md", "PRODUCT.md", ".impeccable/design.json"]) assert.ok(!existsSync(join(root, f)), `${f} is still there`);
+  assert.doesNotMatch(read("src/lib/shell/brain.ts"), /DESIGN\.md|PRODUCT\.md/, "the /resources viewer still lists them");
+  assert.doesNotMatch(read("CONTEXT.md"), /DESIGN\.md|PRODUCT\.md|`plans\/`/, "CONTEXT.md still links them");
+});

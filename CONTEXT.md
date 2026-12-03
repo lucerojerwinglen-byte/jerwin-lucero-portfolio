@@ -2,8 +2,8 @@
 
 Personal portfolio site for Jerwin Glen A. Lucero (Workday Transactions Analyst at Sagility,
 with a Computer Science background). Next.js (App Router) + TypeScript + Tailwind CSS,
-deployed on Vercel with auto-deploy on push to `main`. Visual direction lives in
-[DESIGN.md](DESIGN.md). The homepage is a portfolio page (ADR 0005); the résumé is a frozen PDF, and `/resume` redirects to it (ADR 0011). `plans/` holds animation tickets for components that ADR 0004 removed.
+deployed on Vercel with auto-deploy on push to `main`. Decisions live in
+[docs/adr/README.md](docs/adr/README.md). The homepage is a portfolio page (ADR 0005); the résumé is a frozen PDF, and `/resume` redirects to it (ADR 0011).
 
 ## Language
 

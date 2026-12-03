@@ -43,3 +43,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0036](0036-about-opens-with-a-headline.md) — /about opens with a big headline above the name (`site.headline`, his exact words) — **active, amended by 0038** (amends 0024, 0031)
 - [0037](0037-still-mayon-clouds-stars.md) — Background is a still Mayon (drawn once), the repo's drifting pixel clouds and stars at night; the animated sky and its worker are removed — **active** (amends 0009, retires 0032)
 - [0038](0038-inner-page-headers-and-about-headline.md) — Inner pages: "← Home" hidden on desktop, smaller titles, content higher; /about headline with icon pills, AI logo tiles and italic "generative", intro lines removed — **active** (amends 0036)
+- [0039](0039-retire-design-and-product-docs.md) — DESIGN.md and PRODUCT.md retired (old résumé/QA content); contact example address is the site email — **active**
