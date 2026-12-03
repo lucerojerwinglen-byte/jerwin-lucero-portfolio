@@ -21,7 +21,6 @@ export function StackLayers({ plates }: { plates: Plate[] }) {
   const [on, setOn] = useState<number | null>(null);
   const [tile, setTile] = useState<{ p: number; i: number } | null>(null);
 
-  const readout = tile ? plates[tile.p].items[tile.i] : null;
   const layer = tile ? plates[tile.p] : on !== null ? plates[on] : null;
 
   return (
@@ -41,7 +40,7 @@ export function StackLayers({ plates }: { plates: Plate[] }) {
                 onClick={() => setOn(k)}
               >
                 <span className="sl-name">
-                  <b>{String(k + 1).padStart(2, "0")}</b> {p.name}
+                  <b>{String(k + 1).padStart(2, "0")}</b> {p.name} <i>{p.items.length}</i>
                 </span>
                 <div className="sl-tiles">
                   {p.items.map((it, i) => (
@@ -67,22 +66,39 @@ export function StackLayers({ plates }: { plates: Plate[] }) {
       </div>
 
       <aside className="sl-read" aria-live="polite">
-        {readout ? (
-          <div className="sl-card" key={`${tile!.p}-${tile!.i}`}>
-            <span className="sl-card-logo">{readout.logo}</span>
-            <b>{readout.name}</b>
-            <span>{layer!.name}</span>
-          </div>
-        ) : layer ? (
+        {layer ? (
           <div className="sl-card" key={layer.id}>
+            <small className="sl-kicker">
+              Layer {String(plates.indexOf(layer) + 1).padStart(2, "0")} of {String(n).padStart(2, "0")} · {layer.items.length} tools
+            </small>
             <b>{layer.name}</b>
             <span>{layer.blurb}</span>
-            <span className="sl-count">{layer.items.length} tools</span>
+            <ul className="sl-list">
+              {layer.items.map((it, i) => (
+                <li key={it.name} className={tile && tile.i === i ? "is-on" : undefined}>
+                  <span className="sl-li-logo">{it.logo}</span>
+                  {it.name}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : (
           <div className="sl-card sl-idle">
-            <b>Point at a plate</b>
-            <span>or a logo</span>
+            <small className="sl-kicker">{n} layers · point at one, or pick below</small>
+            <ul className="sl-overview">
+              {plates.map((p, k) => (
+                <li key={p.id}>
+                  <button type="button" onClick={() => setOn(k)} onFocus={() => setOn(k)}>
+                    <b>{String(k + 1).padStart(2, "0")}</b>
+                    <span>
+                      {p.name}
+                      <em>{p.blurb}</em>
+                    </span>
+                    <i>{p.items.length}</i>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </aside>

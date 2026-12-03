@@ -66,7 +66,9 @@ test("sounds: the shell plays hover on links and buttons, press on click", () =>
   const events = read("src/components/shell/SoundEvents.tsx");
   assert.match(events, /pointerenter/);
   assert.match(events, /play\("ui", "hover"/);
-  assert.match(events, /"press"/);
+  assert.match(events, /addEventListener\("click"/);
+  assert.match(events, /pressCue/); // which cue: "press" unless the thing expands or switches
+  assert.match(read("src/lib/shell/sound.ts"), /return "press"/);
   assert.match(read("src/components/shell/Shell.tsx"), /<SoundEvents \/>/);
 });
 

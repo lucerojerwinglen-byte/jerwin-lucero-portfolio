@@ -86,7 +86,9 @@ test("the bio is the approved hero: a software engineer, typed in a pill, with a
   const sections = read("src/components/shell/Sections.tsx");
   assert.match(sections, /<HeroText text=\{p\} \/>/);
   assert.doesNotMatch(sections, /site\.summary/, "the old summary paragraph is still on the homepage");
-  assert.match(read("src/styles/shell.css"), /\.typed\s*\{[^}]*animation:\s*typed-loop/);
+  // Round 5 (ADR 0034): like the reference bio, the role is an icon pill and does not type.
+  assert.match(sections, /Code2/);
+  assert.doesNotMatch(read("src/styles/shell.css"), /typed-loop/);
 });
 
 /* ----------------------------------------------------------- icon motion */

@@ -51,7 +51,7 @@ test("/stack: six plates, every tool once on its own plate; AI holds Claude, Cha
 
 test("/resources: tools first and moving; channels use their own photos; the Dither studio left", () => {
   const page = read("src/app/(shell)/resources/page.tsx");
-  assert.ok(page.indexOf("res-tools") < page.indexOf("res-guides") && page.indexOf("res-guides") < page.indexOf("res-channels"));
+  assert.ok(page.indexOf("res-tools") < page.indexOf("res-channels") && !page.includes("res-guides"));
   assert.doesNotMatch(page, /DitherStudio/);
   for (const c of channels) assert.ok(has(`public${c.photo}`), c.name);
   const css = read("src/styles/shell.css");

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { playStep } from "@/lib/shell/sound";
 
 /*
  * The project carousel (round 3, ADR 0015: the Carousel artboard). Four fanned cards; the front
@@ -37,6 +38,7 @@ export function Carousel({ cards }: { cards: CarouselCard[] }) {
     const k = (i + n) % n;
     if (k === front) return;
     setFront(k);
+    playStep(((i - front + n) % n) > n / 2 ? -1 : 1);
   };
 
   return (
@@ -113,7 +115,7 @@ export function Carousel({ cards }: { cards: CarouselCard[] }) {
                 </span>
               </div>
               {(pos === "left" || pos === "right") && (
-                <button className="cc-pick" type="button" onClick={() => go(i)} aria-label={`Show ${c.title}`} />
+                <button className="cc-pick" type="button" data-sound="own" onClick={() => go(i)} aria-label={`Show ${c.title}`} />
               )}
             </article>
           );
@@ -126,6 +128,7 @@ export function Carousel({ cards }: { cards: CarouselCard[] }) {
               key={c.slug}
               type="button"
               className={`cc-dot${i === front ? " on" : ""}`}
+              data-sound="own"
               aria-label={`Show ${c.title}`}
               aria-current={i === front || undefined}
               onClick={() => go(i)}
