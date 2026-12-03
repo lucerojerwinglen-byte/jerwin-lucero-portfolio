@@ -231,12 +231,12 @@ export function Sidebar() {
                 aria-pressed={!muted}
                 onClick={() => setMuted(!muted)}
               >
-                {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+                {muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
                 Sound
               </button>
               <button type="button" className="foot-tool" data-sound aria-label="Toggle dark mode" onClick={toggleTheme}>
                 <Contrast
-                  size={16}
+                  size={18}
                   aria-hidden="true"
                   style={{
                     rotate: mounted && resolvedTheme === "dark" ? "180deg" : "0deg",

@@ -101,7 +101,7 @@ export function Poke() {
   // The web's canvas is a full-page layer in <body> (a fixed layer inside the sidebar could be clipped).
   useEffect(() => {
     if (!mounted || !layer.current) return;
-    const f = createWebFx(layer.current, () => btn.current, () => play("poke", "drop", 0.3));
+    const f = createWebFx(layer.current, () => btn.current?.querySelector<HTMLElement>(".poke-dot") ?? btn.current, () => play("poke", "drop", 0.3));
     fx.current = f;
     const onResize = () => f.resize();
     window.addEventListener("resize", onResize);

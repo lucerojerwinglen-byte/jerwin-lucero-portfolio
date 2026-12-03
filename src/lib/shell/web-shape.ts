@@ -1,8 +1,8 @@
 // The shapes behind the Thwip! web and its tingle (ADR 0040): plain numbers, no canvas, so they can
 // be tested. `web-fx.ts` draws them; `Poke.tsx` draws the tingle squiggles.
 
-/** The rope: a few twisted fibres, some loose loops of fibre, and short fuzz. */
-export const ROPE = { fibres: 3, twist: 2.2, core: 2.2, loops: 6, hairs: 16, lambda: 15 } as const;
+/** The rope: two fine fibres twisting around one hairline core. Clean: no loops, no fuzz (Jerwin, 2026-12-03). */
+export const ROPE = { fibres: 2, twist: 0.8, core: 1, loops: 0, hairs: 0, lambda: 22 } as const;
 
 /** The fan the rope flares into where it lands. Kept narrow on purpose (Jerwin, 2026-12-03). */
 export const FAN = { K: 13, length: 105, halfAngle: 34, rings: 5 } as const;

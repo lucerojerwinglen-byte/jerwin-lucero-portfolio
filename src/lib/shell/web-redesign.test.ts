@@ -25,15 +25,26 @@ test("the fan is narrow: every thread stays inside a cone of at most 72 degrees"
 test("a web's shape comes from its seed: same seed, same web; another seed, another web", async () => {
   const { makeWebShape } = await import("./web-shape");
   assert.deepEqual(makeWebShape(7, 1), makeWebShape(7, 1));
-  assert.notDeepEqual(makeWebShape(7, 1).loops, makeWebShape(8, 1).loops);
+  assert.notDeepEqual(makeWebShape(7, 1).radials, makeWebShape(8, 1).radials);
 });
 
-test("the rope has loose loops and fuzz that sit along it, never past its ends", async () => {
+test("the rope is clean and thin: no loose loops or fuzz, hairline lines (2026-12-03)", async () => {
   const { ROPE, makeWebShape } = await import("./web-shape");
   const s = makeWebShape(3, 0);
-  assert.equal(s.loops.length, ROPE.loops);
-  assert.equal(s.hairs.length, ROPE.hairs);
-  for (const l of [...s.loops, ...s.hairs]) assert.ok(l.u > 0 && l.u < 1);
+  assert.equal(s.loops.length, 0);
+  assert.equal(s.hairs.length, 0);
+  assert.ok(ROPE.core <= 1 && ROPE.twist <= 1, "the rope must stay hairline");
+  const fx = read("src/lib/shell/web-fx.ts");
+  for (const m of fx.matchAll(/lineWidth = (?:e\.r\.main \? )?([\d.]+)/g)) assert.ok(Number(m[1]) <= 1, `a line is ${m[1]}px thick`);
+});
+
+test("the web comes out of the button's icon, not above it (2026-12-03)", () => {
+  assert.match(read("src/lib/shell/web-fx.ts"), /r\.top \+ r\.height \/ 2/);
+  assert.match(read("src/components/shell/Poke.tsx"), /querySelector<HTMLElement>\("\.poke-dot"\)/);
+});
+
+test("the tab icon is the photo, not the drawing (2026-12-03)", () => {
+  assert.match(read("scripts/make-icons.mjs"), /jerwin-face\.webp/);
 });
 
 test("the tingle is five squiggles, each a wavy path", async () => {
