@@ -4,7 +4,7 @@ import type { Credential } from "@/types/content";
 
 // Homepage-only content (ADR 0005, 0006). Kept outside src/content/data/, which holds the
 // facts about Jerwin; this file holds how the homepage presents them.
-// Rule (PRODUCT.md): never fabricate. Every badge and stat cites its evidence; checked by home.test.ts.
+// Rule: never fabricate. Every badge and stat cites its evidence; checked by home.test.ts.
 
 export type SectionId =
   | "projects"
