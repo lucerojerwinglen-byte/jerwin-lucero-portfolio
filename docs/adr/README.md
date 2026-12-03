@@ -44,3 +44,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0037](0037-still-mayon-clouds-stars.md) — Background is a still Mayon (drawn once), the repo's drifting pixel clouds and stars at night; the animated sky and its worker are removed — **active** (amends 0009, retires 0032)
 - [0038](0038-inner-page-headers-and-about-headline.md) — Inner pages: "← Home" hidden on desktop, smaller titles, content higher; /about headline with icon pills, AI logo tiles and italic "generative", intro lines removed — **active** (amends 0036)
 - [0039](0039-retire-design-and-product-docs.md) — DESIGN.md and PRODUCT.md retired (old résumé/QA content); contact example address is the site email — **active**
+- [0040](0040-thwip-redesign.md) — Thwip! redesign: squiggle tingle, clean pill that becomes the red-trigger shooter on hover, braided rope with a narrow fan; red allowed on the button — **active** (amends 0027)

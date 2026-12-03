@@ -6,9 +6,15 @@ import { safeLocalStorage } from "@/lib/home/storage";
 import { reducedMotion } from "@/lib/shell/dither";
 import { MAX_BATCH, shownAfterBatch, type BatchResult } from "@/lib/shell/poke";
 import { play } from "@/lib/shell/sound";
-import { createWebFx, drawWebGlyph, SHOT, type WebFx } from "@/lib/shell/web-fx";
+import { createWebFx, SHOT, type WebFx } from "@/lib/shell/web-fx";
+import { TINGLE, tingleD } from "@/lib/shell/web-shape";
 
 const KEY = "pokes";
+const WEB_ICON = (
+  <svg className="poke-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6.5l4.8 2.7v5.6L12 17.5l-4.8-2.7V9.2z" />
+  </svg>
+);
 const still = () => reducedMotion() || document.documentElement.getAttribute("data-motion") === "reduce";
 
 /**
@@ -64,9 +70,10 @@ function Odometer({ value }: { value: number | null }) {
 type Mode = "global" | "local";
 
 /**
- * A pointless button, on purpose, in Spider-Man's clothes (ADR 0027): "Thwip!" shoots a dithered
- * web from the button to a spot on the page, where it lands, tightens, hangs, and dissolves. Hovering
- * it makes the page's edge tingle. Drawn by `web-fx.ts`; the sounds are the arcade pack.
+ * A pointless button, on purpose, in Spider-Man's clothes (ADR 0027, redesigned by ADR 0040):
+ * a clean pill that turns into the web shooter on hover, with five squiggles tingling above it.
+ * "Thwip!" shoots a braided web from the button to a spot on the page, where it lands, flares into a
+ * narrow fan, hangs, and retracts. Drawn by `web-fx.ts`; the sounds are the arcade pack.
  *
  * Global mode: the site-wide total for this month, from /api/poke. Clicks count instantly
  * on screen and are sent in batches — after a 1s pause, at 50, or when the tab is hidden
@@ -83,7 +90,7 @@ export function Poke() {
   const timer = useRef<number | undefined>(undefined);
   const modeRef = useRef<Mode | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
-  const glyph = useRef<HTMLCanvasElement>(null);
+  const box = useRef<HTMLSpanElement>(null);
   const layer = useRef<HTMLCanvasElement>(null);
   const fx = useRef<WebFx | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -98,7 +105,6 @@ export function Poke() {
     fx.current = f;
     const onResize = () => f.resize();
     window.addEventListener("resize", onResize);
-    if (glyph.current && btn.current) drawWebGlyph(glyph.current, getComputedStyle(btn.current).color);
     return () => {
       window.removeEventListener("resize", onResize);
       f.destroy();
@@ -196,17 +202,18 @@ export function Poke() {
     fx.current?.shoot();
   };
 
-  // Spider-sense: a tingle when the pointer arrives. Not on touch, not more than once in 2 s.
+  // Spider-sense: five squiggles over the button when the pointer arrives. Not on touch, not more than once in 2 s.
   const sense = (e: React.PointerEvent) => {
     if (e.pointerType === "touch" || still()) return;
     const now = performance.now();
     if (now - lastSense.current < 2000) return;
     lastSense.current = now;
-    fx.current?.sense();
-    btn.current?.animate(
-      [{ transform: "translateX(0)" }, { transform: "translateX(-1.5px)" }, { transform: "translateX(1.5px)" }, { transform: "translateX(-1px)" }, { transform: "translateX(0)" }],
-      { duration: 200 },
-    );
+    const el = box.current;
+    if (el) {
+      el.classList.remove("is-tingling");
+      void el.offsetWidth; // restart the animation
+      el.classList.add("is-tingling");
+    }
     play("poke", "hover", 0.2);
   };
 
@@ -218,10 +225,21 @@ export function Poke() {
           <Odometer value={count} />
         </span>
       </div>
-      <button ref={btn} type="button" className="sidebar-cta poke-btn" onClick={poke} onPointerEnter={sense}>
-        <canvas ref={glyph} className="poke-glyph" aria-hidden="true" />
-        Thwip!
-      </button>
+      <span className="poke-push" ref={box}>
+        <button ref={btn} type="button" className="sidebar-cta poke-btn" onClick={poke} onPointerEnter={sense}>
+          <span className="poke-dot">{WEB_ICON}</span>
+          Thwip!
+        </button>
+        <span className="poke-tingle" aria-hidden="true">
+          {[0, 1].map((round) => (
+            <svg key={round} className={round ? "poke-sq poke-sq2" : "poke-sq"} width="1" height="1">
+              {TINGLE.map((deg) => (
+                <path key={deg} pathLength="1" d={tingleD(deg)} />
+              ))}
+            </svg>
+          ))}
+        </span>
+      </span>
       {mounted && createPortal(<canvas ref={layer} className="poke-fx" aria-hidden="true" />, document.body)}
     </div>
   );

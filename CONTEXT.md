@@ -50,9 +50,9 @@ Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/l
 Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`).
 
 **Poke**:
-The sidebar "Thwip!" button (ADR 0027): shoots a dithered web across the page and adds to a site-wide
+The sidebar "Thwip!" button (ADRs 0027, 0040): a clean pill that turns into the shooter on hover, with squiggles tingling above it. A click shoots a braided web with a narrow fan across the page and adds to a site-wide
 total per Manila month ("Webs this month"; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
-Supabase configured it counts only the visitor's own webs and says "Your webs". Drawing: `web-fx.ts`.
+Supabase configured it counts only the visitor's own webs and says "Your webs". Shapes: `web-shape.ts`; drawing: `web-fx.ts`.
 
 **Interface sounds**:
 Hover and click sounds (ADR 0028): `sound.ts`, `SoundEvents.tsx`, files in `public/sounds/`. Off until

@@ -100,11 +100,11 @@ test("poke: reduced motion gets no shot, no tingle, and the count still changes"
   assert.match(src, /pointerType === "touch"/, "no hover tingle on a touch screen");
 });
 
-test("poke: red is one variable, drawn by the poke canvas only, never applied to page chrome", () => {
+test("poke: red is one variable, used by the Thwip! button, its tingle and its counter only (ADR 0040 amends 0027)", () => {
   const css = read("src/styles/shell.css");
   assert.match(css, /--web: #[0-9a-f]{6};/);
-  assert.match(read("src/lib/shell/web-fx.ts"), /css\("--web"\)/);
-  assert.doesNotMatch(css, /var\(--web\)/);
+  assert.match(read("src/components/shell/Poke.tsx"), /--web/, "the counter rolls in the web red");
+  for (const block of css.split("}").filter((b) => b.includes("var(--web)"))) assert.match(block, /\.poke/);
 });
 
 /* ------------------------------------------------------------------- scroll reveal */
