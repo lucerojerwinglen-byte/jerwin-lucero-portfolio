@@ -32,6 +32,8 @@ html:has(.shell-page) {
   --rule: #ebebea;
   --line-strong: #dcdcda;
   --tile: #ededec;
+  --tile-flip: #ededec;
+  --art-filter: none;
   --pill: #f5f5f5;
   --surface: #ffffff;
   --hover: #f5f5f3;
@@ -79,6 +81,8 @@ html.dark:has(.shell-page) {
   --rule: #232327;
   --line-strong: #34343a;
   --tile: #1c1c20;
+  --tile-flip: #e3e3df; /* the inverse of --tile: art tiles are inverted along with their picture */
+  --art-filter: invert();
   --pill: #1c1c20;
   --surface: #19191c;
   --hover: #212125;
@@ -592,19 +596,94 @@ html:not(.dark) .mayon-veil::after {
 .poke .sidebar-foot-place {
   font-variant-numeric: tabular-nums;
 }
+/* The pill: clean and light by default; on hover it turns into the web shooter (ADR 0040). */
 .poke-btn {
-  gap: 7px;
+  gap: 8px;
   width: auto;
-  height: 34px;
-  padding: 0 14px 0 11px;
+  height: 38px;
+  padding: 0 16px 0 5px;
   font-size: calc(14px * var(--text-scale));
+  font-weight: 600;
+  background: var(--surface);
+  transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.15s;
 }
-.poke-glyph {
-  width: 20px;
-  height: 20px;
-  image-rendering: pixelated;
+.poke-btn:hover,
+.poke-btn:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--ink), 0 4px 10px #11111326;
 }
-/* Spider-sense and the web are drawn on one full-page canvas that never takes a click. */
+.poke-btn:active {
+  transform: scale(0.95);
+}
+.poke-dot {
+  width: 28px;
+  height: 28px;
+  color: var(--ink);
+  background: transparent;
+  border-radius: 50%;
+  place-items: center;
+  display: grid;
+  transition: background 0.22s, color 0.22s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.poke-btn:hover .poke-dot,
+.poke-btn:focus-visible .poke-dot {
+  color: #fff;
+  background: var(--web);
+  transform: rotate(30deg) scale(1.08);
+}
+.poke-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  width: 18px;
+  height: 18px;
+}
+/* The tingle: five wavy strokes draw out above the button, twice, then fade. */
+.poke-push {
+  display: inline-flex;
+  position: relative;
+}
+.poke-tingle {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.poke-sq {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: visible;
+  translate: -50% -50%;
+}
+.poke-sq path {
+  fill: none;
+  stroke: var(--web);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.is-tingling .poke-sq path {
+  animation: poke-draw 0.55s ease-out, poke-wiggle 0.55s steps(6);
+}
+.is-tingling .poke-sq2 path {
+  animation: poke-draw 0.55s 0.28s ease-out backwards, poke-wiggle 0.55s 0.28s steps(6) backwards;
+}
+@keyframes poke-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  55% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes poke-wiggle {
+  0%, 100% { translate: 0 0; }
+  33% { translate: 1.5px -1px; }
+  66% { translate: -1.5px 1px; }
+}
+/* The web is drawn on one full-page canvas that never takes a click. */
 .poke-fx {
   z-index: 90;
   pointer-events: none;
@@ -2149,6 +2228,8 @@ canvas.thumb {
 }
 .dark canvas.thumb {
   filter: invert();
+  background: var(--tile-flip);
+  border-color: #dcdcd8; /* the inverse of the dark --line */
 }
 
 
@@ -4316,7 +4397,7 @@ h2.row-title {
 @keyframes art-slide { 25% { translate: 6px 0; } 75% { translate: -6px 0; } }
 @keyframes art-turn { 25% { rotate: 14deg; } 75% { rotate: -14deg; } }
 @keyframes art-beat { 40% { scale: 1.14; } 60% { scale: 0.96; } }
-@keyframes art-flick { 0%, 100% { filter: none; scale: 1; } 30% { filter: brightness(1.25); scale: 1.08; } 60% { filter: contrast(1.3); scale: 0.97; } }
+@keyframes art-flick { 0%, 100% { filter: var(--art-filter); scale: 1; } 30% { filter: var(--art-filter) brightness(1.25); scale: 1.08; } 60% { filter: var(--art-filter) contrast(1.3); scale: 0.97; } }
 @keyframes art-zoom { 50% { scale: 1.18; translate: 3px -2px; } }
 @keyframes art-sway { 25% { translate: -5px 0; rotate: -5deg; } 75% { translate: 5px 0; rotate: 5deg; } }
 .rolo-face:hover [data-kind],
@@ -4639,9 +4720,12 @@ h2.row-title {
 /* Dithered pictures are black on transparent; dark mode flips them. */
 .art {
   image-rendering: pixelated;
+  filter: var(--art-filter);
 }
-.dark .art {
-  filter: invert();
+/* The invert also flips a tile painted on the same <img>, so dark tiles are painted pre-flipped. */
+.dark .rolo-art,
+.dark .about-art {
+  background: var(--tile-flip);
 }
 .about-method {
   grid-template-columns: repeat(3, minmax(0, 1fr));
