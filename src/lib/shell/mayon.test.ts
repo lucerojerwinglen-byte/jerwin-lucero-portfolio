@@ -1,115 +1,100 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { mayonPalette, mayonScene, renderMayon, MOON, SEA_Y, SUMMIT } from "./mayon";
+import { conePalette, coneShape, renderCone } from "./cone";
+
+// ADR 0037: the background is a still Mayon (drawn once), MWA-style drifting clouds, and stars at night.
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
-
-// A small but realistic canvas: a 1440x900 screen drawn in 4px cells.
-const W = 360;
-const H = 225;
-
-function frame(night: boolean, t = 0) {
-  const out = new Uint8ClampedArray(W * H * 4);
-  renderMayon(out, mayonScene(W, H), mayonPalette(night), t);
-  return out;
-}
-const px = (f: Uint8ClampedArray, x: number, y: number) => {
-  const o = (Math.round(y) * W + Math.round(x)) * 4;
-  return [f[o], f[o + 1], f[o + 2]].join(",");
-};
 const rgb = (c: readonly number[]) => c.slice(0, 3).join(",");
 
-test("the summit sits where the approved preview put it (70% across, 42% down) and the cone widens to its foot", () => {
-  const s = mayonScene(W, H);
-  const top = Math.ceil(SUMMIT.y * H);
-  assert.ok(s.halfWidth[top - 1] < 0, "nothing above the summit is cone");
-  assert.ok(s.halfWidth[top + 2] > 0, "the cone starts at the summit");
-  const mid = Math.round(0.7 * H);
-  const low = Math.round(0.9 * H);
-  assert.ok(s.halfWidth[low] > s.halfWidth[mid] && s.halfWidth[mid] > s.halfWidth[top + 2], "the cone widens downward");
-  // A pixel on the cone's centre line just under the summit is a cone (or crater) colour.
-  for (const night of [true, false]) {
-    const p = mayonPalette(night);
-    const allowed = new Set([...p.cone, p.ember, p.acc].map(rgb));
-    assert.ok(allowed.has(px(frame(night), SUMMIT.x * W, top + 6)), `cone missing (${night ? "dark" : "light"})`);
-  }
-});
+// A 1440x900 screen in 3px cells.
+const W = 480;
+const H = 300;
+const frame = (night: boolean, narrow = false) => renderCone(W, H, night, narrow);
+const px = (f: Uint8ClampedArray, x: number, y: number) => {
+  const o = (Math.round(y) * W + Math.round(x)) * 4;
+  return rgb([f[o], f[o + 1], f[o + 2]]);
+};
 
-test("the sea of clouds always closes over the bottom of the screen, in both themes", () => {
-  for (const night of [true, false]) {
-    const f = frame(night, 37);
-    const cloud = rgb(mayonPalette(night).cloudNear);
-    for (let y = Math.ceil(SEA_Y * H); y < H; y++)
-      for (let x = 0; x < W; x++) assert.equal(px(f, x, y), cloud, `gap in the sea at ${x},${y}`);
-  }
-});
-
-test("the moon, the stars and the crater ember only come out at night", () => {
-  const isMoon = (night: boolean) =>
-    mayonPalette(true).moon.map(rgb).includes(px(frame(night), MOON.x * W, MOON.y * H));
-  assert.ok(isMoon(true), "no moon at night");
-  assert.ok(!isMoon(false), "moon in daylight");
-
-  const count = (f: Uint8ClampedArray, colours: string[]) => {
+test("the cone starts at the summit (86% across, 38% down on a wide screen) and widens to its foot", () => {
+  const s = coneShape(W, H, false);
+  assert.equal(Math.round(s.sx), Math.round(0.86 * W));
+  assert.equal(Math.round(s.pk), Math.round(0.38 * H));
+  const f = frame(false);
+  const sky = rgb(conePalette(false).ramp[0]);
+  const far = Math.round(s.sx) + 40; // well right of the plume, which trails left
+  assert.equal(px(f, far, s.pk - 6), sky, "sky above the summit");
+  assert.notEqual(px(f, s.sx, s.pk + 10), sky, "the cone starts at the summit");
+  const width = (y: number) => {
     let n = 0;
-    for (let i = 0; i < f.length; i += 4) if (colours.includes(`${f[i]},${f[i + 1]},${f[i + 2]}`)) n++;
+    for (let x = 0; x < W; x++) if (px(f, x, y) !== sky) n++;
     return n;
   };
-  const night = mayonPalette(true);
-  const day = mayonPalette(false);
-  assert.ok(count(frame(true), night.star.map(rgb)) > 20, "too few stars at night");
-  assert.equal(count(frame(false), night.star.map(rgb)), 0, "stars in daylight");
-  assert.ok(count(frame(true), [rgb(night.ember)]) > 0, "no ember at night");
-  assert.equal(count(frame(false), [rgb(day.ember)]), 0, "ember glowing in daylight");
+  assert.ok(width(0.9 * H) > width(0.6 * H) && width(0.6 * H) > width(s.pk + 12), "the cone widens downward");
 });
 
-test("it is pixel art: every pixel is opaque and comes from the palette", () => {
+test("on a narrow screen the volcano moves left and down so it stays in view", () => {
+  const wide = coneShape(W, H, false);
+  const narrow = coneShape(W, H, true);
+  assert.ok(narrow.sx < wide.sx && narrow.pk > wide.pk);
+});
+
+test("it is pixel art: opaque, deterministic, every pixel from the palette, and nothing but grey", () => {
   for (const night of [true, false]) {
-    const p = mayonPalette(night);
-    const palette = new Set(
-      [...p.sky, ...p.cone, ...p.moon, ...p.star, p.ridge, p.cloudFar, p.cloudNear, p.ember, p.acc].map(rgb),
-    );
-    const f = frame(night, 12);
+    const p = conePalette(night);
+    const colours = [...p.ramp, p.plumeBody, p.plumeFringe];
+    const palette = new Set(colours.map(rgb));
+    for (const c of colours) assert.ok(Math.max(...c) - Math.min(...c) <= 16, `tinted colour ${c}`);
+    const f = frame(night);
+    assert.deepEqual(f, frame(night), "same picture every time (it is drawn once, never animated)");
     for (let i = 0; i < f.length; i += 4) {
       assert.equal(f[i + 3], 255, "transparent pixel");
-      assert.ok(palette.has(`${f[i]},${f[i + 1]},${f[i + 2]}`), `off-palette colour ${f[i]},${f[i + 1]},${f[i + 2]}`);
+      assert.ok(palette.has(rgb([f[i], f[i + 1], f[i + 2]])), `off-palette colour at ${i / 4}`);
     }
   }
 });
 
-test("the clouds drift: frames change over time, but the same moment always draws the same picture", () => {
-  assert.deepEqual(frame(true, 20), frame(true, 20));
-  const a = frame(false, 0);
-  const b = frame(false, 20);
-  let changed = 0;
-  for (let i = 0; i < a.length; i += 4) if (a[i] !== b[i]) changed++;
-  assert.ok(changed > 100, `only ${changed} pixels moved in 20 seconds`);
+test("the old animated sky (renderer, worker, painter) is gone, and nothing draws on a loop", () => {
+  for (const f of ["mayon.ts", "mayon.worker.ts", "sky-painter.ts", "sky-painter.test.ts"])
+    assert.ok(!existsSync(join(process.cwd(), "src/lib/shell", f)), `${f} is still there`);
+  const comp = read("src/components/shell/MayonSky.tsx");
+  assert.doesNotMatch(comp, /new Worker\(|transferControlToOffscreen|renderMayon|requestAnimationFrame|setInterval/);
+  assert.match(comp, /renderCone\(/);
 });
 
-test("the only colour is the crater ember; everything else in the scene is grey", () => {
-  for (const night of [true, false]) {
-    const p = mayonPalette(night);
-    for (const c of [...p.sky, ...p.cone, ...p.moon, p.ridge, p.cloudFar, p.cloudNear]) {
-      assert.ok(Math.max(...c) - Math.min(...c) <= 16, `tinted colour ${c} (${night ? "dark" : "light"})`);
-    }
-  }
+test("the clouds are the repo's own generator, drifting by a Web Animation (no per-frame JS)", () => {
+  const comp = read("src/components/shell/MayonSky.tsx");
+  assert.match(comp, /cloudField\(/);
+  assert.match(comp, /paintField\(/);
+  assert.match(comp, /TIERS/);
+  assert.match(comp, /\.animate\(/);
+  const css = read("src/styles/shell.css");
+  assert.match(css, /html\.dark \.sky-clouds\s*\{[^}]*filter:\s*invert\(1\)/, "clouds do not invert at night");
 });
 
-test("the shell draws Mayon behind every page, under the reading-column fade", () => {
+test("stars show at night only, in soft white, and stand still under Reduce motion", () => {
+  const css = read("src/styles/shell.css");
+  assert.match(css, /\.sky-stars\s*\{[^}]*display:\s*none/, "stars visible by day");
+  assert.match(css, /html\.dark \.sky-stars\s*\{[^}]*display:\s*block/, "no stars at night");
+  assert.match(css, /\.sky-stars[^{]*\{[^}]*#d8d8de/i, "stars are not the soft white");
+  assert.match(css, /\[data-motion="reduce"\][^{]*\.sky-stars[^{]*\{[^}]*animation:\s*none/, "twinkle ignores the site's setting");
+  const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.ok(reduced.includes(".sky-stars"), "twinkle ignores the system setting");
+});
+
+test("the shell draws the background behind every page, under the reading-column fade", () => {
   const shell = read("src/components/shell/Shell.tsx");
   assert.match(shell, /<MayonSky \/>/);
-  assert.doesNotMatch(shell, /<Clouds \/>/, "the reference's white clouds still render");
-  const css = read("src/styles/shell.css");
-  assert.match(css, /\.mayon-veil\s*\{[^}]*radial-gradient/, "no fade behind the reading column");
+  assert.doesNotMatch(shell, /<Clouds \/>/);
+  assert.match(read("src/styles/shell.css"), /\.mayon-veil\s*\{[^}]*radial-gradient/, "no fade behind the reading column");
 });
 
-test("Mayon stands still under Reduce motion (system or the site's own setting) and rests in background tabs", () => {
+test("the clouds stand still under Reduce motion (system or the site's setting) and the cone repaints on theme change", () => {
   const src = read("src/components/shell/MayonSky.tsx");
   assert.match(src, /reducedMotion\(\)/, "ignores the system setting");
   assert.match(src, /data-motion/, "ignores the site's own Reduce motion setting");
-  assert.match(src, /visibilityState|visibilitychange/, "keeps drawing in a hidden tab");
   assert.match(src, /MutationObserver/, "does not repaint when the theme changes");
 });
 
@@ -128,10 +113,9 @@ test("by day, text over the volcano keeps its plain-page contrast (the band behi
   assert.ok(band, "no daylight band behind the reading column");
   const a = Number(band[1]) / 100;
   const bg = [0xfc, 0xfc, 0xfb];
-  const darkestCone = mayonPalette(false).cone[0];
+  const ramp = conePalette(false).ramp;
+  const darkestCone = ramp[ramp.length - 1]; // by day the ramp runs light to dark
   const behindText = bg.map((v, i) => v * a + darkestCone[i] * (1 - a));
-  // Body grey (--muted) must stay AA; the reference's lightest grey (--faint) keeps the
-  // ~2.7:1 floor Jerwin accepted in ADR 0008, rather than dropping to the 2.1 measured without the band.
   assert.ok(ratio([0x6e, 0x6e, 0x73], behindText) >= 4.5, `--muted over the cone: ${ratio([0x6e, 0x6e, 0x73], behindText).toFixed(2)}`);
   assert.ok(ratio([0x8a, 0x8a, 0x8f], behindText) >= 2.7, `--faint over the cone: ${ratio([0x8a, 0x8a, 0x8f], behindText).toFixed(2)}`);
 });

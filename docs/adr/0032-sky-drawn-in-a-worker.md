@@ -1,6 +1,6 @@
 # 0032 — The Mayon sky is drawn in a Web Worker
 
-Status: active (amends 0009)
+Status: retired (replaced by 0037)
 
 ## Decision
 
