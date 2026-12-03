@@ -45,3 +45,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0038](0038-inner-page-headers-and-about-headline.md) — Inner pages: "← Home" hidden on desktop, smaller titles, content higher; /about headline with icon pills, AI logo tiles and italic "generative", intro lines removed — **active** (amends 0036)
 - [0039](0039-retire-design-and-product-docs.md) — DESIGN.md and PRODUCT.md retired (old résumé/QA content); contact example address is the site email — **active**
 - [0040](0040-thwip-redesign.md) — Thwip! redesign: squiggle tingle, clean pill that becomes the red-trigger shooter on hover, braided rope with a narrow fan; red allowed on the button — **active** (amends 0027)
+- [0041](0041-sidebar-tools-one-row.md) — Sidebar tools (Sound/Theme/Display/Studio): one row of four, icon over small label, no boxes until hover — **active**

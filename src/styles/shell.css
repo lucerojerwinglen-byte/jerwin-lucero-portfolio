@@ -498,36 +498,44 @@ html:not(.dark) .mayon-veil::after {
 }
 /* The foot (ADR 0031): four labelled tools, then a slim row with the name and two small links. */
 .foot-grid {
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
   display: grid;
 }
+/* One quiet row of four tools: icon over a small label, no boxes until hover (ADR 0041). */
 .foot-tool {
-  color: var(--ink-2);
+  color: var(--muted);
   cursor: pointer;
-  background: linear-gradient(var(--cta-top), var(--cta-bottom));
+  background: transparent;
   border-radius: 12px;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 7px;
-  height: 36px;
-  font-size: calc(12.5px * var(--text-scale));
+  gap: 3px;
+  width: 100%;
+  padding: 8px 0 6px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 500;
-  transition: transform 0.25s var(--spring), box-shadow 0.2s, color 0.2s;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.15s;
   display: flex;
-  box-shadow: 0 0 0 1px var(--panel-edge), 0 1px 0 var(--highlight) inset;
+}
+.foot-tool svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-2);
 }
 .foot-tool:hover,
 .foot-tool[aria-expanded="true"] {
   color: var(--ink);
-  transform: translateY(-1px);
-  box-shadow: 0 0 0 1px var(--line-strong), 0 1px 0 var(--highlight) inset, 0 8px 14px -10px #00000059;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
 }
 .foot-tool:active {
-  transform: scale(0.97);
+  transform: scale(0.95);
 }
 .foot-aa {
-  font-size: calc(13px * var(--text-scale));
+  line-height: 18px;
+  font-size: calc(14px * var(--text-scale));
   font-weight: 700;
   letter-spacing: -0.02em;
 }

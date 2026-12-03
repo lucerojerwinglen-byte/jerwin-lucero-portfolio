@@ -59,9 +59,11 @@ test("/resources: tools first and moving; channels use their own photos; the Dit
   assert.match(css, /:root\[data-motion="reduce"\] \.belt-row/);
 });
 
-test("sidebar foot: four labelled tools in two rows, Studio opens the Dither studio as a pop-up", () => {
+test("sidebar foot: four labelled tools in one quiet row (ADR 0041), Studio opens the Dither studio as a pop-up", () => {
   const side = read("src/components/shell/Sidebar.tsx");
   assert.match(side, /className="foot-grid"/);
+  assert.match(read("src/styles/shell.css"), /\.foot-grid \{[^}]*repeat\(4, 1fr\)/, "one row of four");
+  assert.match(read("src/styles/shell.css"), /\.foot-tool \{[^}]*flex-direction: column/, "icon over a small label");
   assert.match(side, /<StudioPanel \/>/);
   assert.match(side, /className="foot-meta"/);
   const studio = read("src/components/shell/StudioPanel.tsx");

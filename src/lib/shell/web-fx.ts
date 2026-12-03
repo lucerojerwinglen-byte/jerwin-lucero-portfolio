@@ -1,5 +1,5 @@
-// The Thwip! web's drawing (ADR 0040, replacing the dithered web of ADR 0027): a braided rope shot
-// from the button that flares into a narrow fan of fine threads where it lands. Smooth thin lines
+// The Thwip! web's drawing (ADR 0040, replacing the dithered web of ADR 0027): a fine two-fibre rope shot
+// from the button's icon that flares into a narrow fan of fine threads where it lands. Smooth thin lines
 // in the page's ink colour, drawn from maths: our own art, no Marvel logos, pictures or files.
 // Browser-only (canvas). The shapes live in `web-shape.ts`.
 //
@@ -68,7 +68,7 @@ export function createWebFx(canvas: HTMLCanvasElement, button: () => HTMLElement
 
   const anchor = (): Pt => {
     const r = button()?.getBoundingClientRect();
-    return r ? { x: r.left + r.width / 2, y: r.top + 6 } : { x: 60, y: H - 80 };
+    return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: 60, y: H - 80 };
   };
 
   /** Somewhere on the page to the right of the sidebar, clear of the very edges and of the fan's room. */
@@ -110,11 +110,11 @@ export function createWebFx(canvas: HTMLCanvasElement, button: () => HTMLElement
 
   function drawRope(shape: WebShape, pts: RopePt[], upto: number, length: number, fade: number) {
     // A soft body, then the braid: a few fibres twisting around each other.
-    ctx.globalAlpha = 0.38 * (1 - fade * 0.5);
+    ctx.globalAlpha = 0.5 * (1 - fade * 0.5);
     ctx.lineWidth = ROPE.core * (1 - 0.3 * fade);
     stroke(pts, upto);
     ctx.globalAlpha = 0.95 * (1 - fade * 0.4);
-    ctx.lineWidth = 1.05;
+    ctx.lineWidth = 0.6;
     for (let f = 0; f < ROPE.fibres; f++) {
       const phase = (f / ROPE.fibres) * Math.PI * 2;
       const fibre = pts.map((P) => {
@@ -179,7 +179,7 @@ export function createWebFx(canvas: HTMLCanvasElement, button: () => HTMLElement
     for (const e of ends) {
       if (e.g <= 0) continue;
       ctx.globalAlpha = alpha * (e.r.main ? 0.95 : 0.7);
-      ctx.lineWidth = e.r.main ? 1.1 : 0.75;
+      ctx.lineWidth = e.r.main ? 0.7 : 0.5;
       ctx.beginPath();
       ctx.moveTo(T.x, T.y);
       ctx.quadraticCurveTo(e.mx, e.my, e.ex, e.ey);
@@ -187,8 +187,8 @@ export function createWebFx(canvas: HTMLCanvasElement, button: () => HTMLElement
     }
     for (let i = 0; i < FAN.rings; i++) {
       const rt = 0.26 + i * (0.7 / (FAN.rings - 1));
-      ctx.lineWidth = 0.6;
-      ctx.globalAlpha = alpha * 0.65;
+      ctx.lineWidth = 0.4;
+      ctx.globalAlpha = alpha * 0.6;
       for (let k = 0; k < ends.length - 1; k++) {
         const a = ends[k];
         const b = ends[k + 1];
@@ -208,7 +208,7 @@ export function createWebFx(canvas: HTMLCanvasElement, button: () => HTMLElement
         if (e.g < rt) continue;
         const p = pt(e, rt);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 0.95, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 0.7, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -224,7 +224,7 @@ export function createWebFx(canvas: HTMLCanvasElement, button: () => HTMLElement
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.shadowColor = `${ink}70`; // a faint halo, so thin white lines stay readable on a busy background
-    ctx.shadowBlur = 2.5;
+    ctx.shadowBlur = 1.5;
 
     for (let w = webs.length - 1; w >= 0; w--) {
       const web = webs[w];

@@ -7,7 +7,7 @@ import { useDismiss } from "./useDismiss";
 /** A tiny dithered checker, the Studio button's icon. */
 function StudioIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <rect x="1" y="1" width="3" height="3" />
       <rect x="7" y="1" width="3" height="3" />
       <rect x="4" y="4" width="3" height="3" />

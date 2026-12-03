@@ -1,12 +1,11 @@
-// One-off script: the browser-tab icon is Jerwin's drawing (head and shoulders, no cap) on a
-// soft round paper background. Writes src/app/icon.png, apple-icon.png and favicon.ico
-// (Next serves them as <link rel="icon">). Re-run if public/images/jerwin-nocap.webp changes.
+// One-off script: the browser-tab icon is Jerwin's photo (head and shoulders) in a round crop. Writes src/app/icon.png, apple-icon.png and favicon.ico
+// (Next serves them as <link rel="icon">). Re-run if public/images/jerwin-face.webp changes.
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";
 
-const SRC = "public/images/jerwin-nocap.webp"; // 880x880, transparent background, face-aligned
+const SRC = "public/images/jerwin-face.webp"; // 256x256 photo, head and shoulders (the real photo, 2026-12-03)
 const PAPER = "#f4f2ec";
-const HEAD = { left: 150, top: 0, width: 580, height: 580 }; // hair to collar
+const HEAD = { left: 0, top: 0, width: 256, height: 256 }; // the photo is already cropped to the face
 
 async function render(size, { round = true } = {}) {
   const face = await sharp(SRC).extract(HEAD).resize(size, size).toBuffer();
