@@ -106,9 +106,9 @@ test("the click burst only fires for a real mouse's primary button", () => {
   assert.match(read("src/components/shell/ClickBurst.tsx"), /e\.pointerType !== "mouse" \|\| e\.button !== 0/);
 });
 
-test("Poke only says 'this month' for a total the server returned; otherwise it says 'Your webs'", () => {
+test("Poke only says 'this month' for a total the server returned; otherwise it says 'Your thwips'", () => {
   const src = read("src/components/shell/Poke.tsx");
-  assert.match(src, /\{mode === "local" \? "Your webs" : "Webs this month"\}/);
+  assert.match(src, /\{mode === "local" \? "Your thwips" : "Thwips this month"\}/);
   // Global mode is entered only from a successful GET; any failure falls back to local.
   assert.match(src, /fetch\("\/api\/poke"\)[\s\S]*setMode\("global"\)[\s\S]*\.catch\(goLocal\)/);
   assert.match(src, /if \(d\.count === null\) return goLocal\(\);/, "an unconfigured counter must not read as a total");

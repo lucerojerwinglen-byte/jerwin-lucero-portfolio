@@ -51,8 +51,8 @@ Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`)
 
 **Poke**:
 The sidebar "Thwip!" button (ADRs 0027, 0040, 0042): a clean pill that turns into the shooter on hover, with squiggles tingling above it. A click bursts eight red ticks from the icon and floats one random thing up (face, Claude, Claude Code, Tambi, Lovewin, web icon or "THWIP!"), with a cute boop and ting, and adds to a site-wide
-total per Manila month ("Webs this month"; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
-Supabase configured it counts only the visitor's own webs and says "Your webs". Shapes: `web-shape.ts`; drawing: `web-fx.ts`.
+total per Manila month ("Thwips this month", a per-digit rolling counter with a red +1, ADR 0043; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
+Supabase configured it counts only the visitor's own thwips and says "Your thwips". Shapes: `web-shape.ts`; drawing: `web-fx.ts`.
 
 **Interface sounds**:
 Hover and click sounds (ADR 0028): `sound.ts`, `SoundEvents.tsx`, files in `public/sounds/`. Off until
@@ -60,7 +60,7 @@ the first click; a mute button in the sidebar foot; silent for reduced motion.
 
 **Dither studio**:
 The browser-only picture-to-dither tool (ADR 0026, moved in ADR 0031): the Studio button in the
-sidebar foot opens it as a pop-up. `DitherStudio.tsx`, `StudioPanel.tsx`.
+sidebar foot opens it as a centred window over a dimmed page (ADR 0043). `DitherStudio.tsx`, `StudioPanel.tsx`.
 
 **Stack plates**:
 /stack (ADR 0031): six isometric plates, one per layer (`stack-layers.ts`), drawn by

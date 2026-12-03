@@ -6,11 +6,13 @@ import { reducedMotion } from "@/lib/shell/dither";
 import { MAX_BATCH, shownAfterBatch, type BatchResult } from "@/lib/shell/poke";
 import { play } from "@/lib/shell/sound";
 import { burst } from "@/lib/shell/poke-fx";
+import { odometerCells } from "@/lib/shell/odometer";
 import { TINGLE, tingleD } from "@/lib/shell/tingle";
 
 const KEY = "pokes";
-/** The number rolls a beat after the click, so it lands with the float. */
+/** The ting plays a beat after the click, as the thing floats up. */
 const ROLL_DELAY = 120;
+const REEL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const WEB_ICON = (
   <svg className="poke-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6.5l4.8 2.7v5.6L12 17.5l-4.8-2.7V9.2z" />
@@ -19,51 +21,53 @@ const WEB_ICON = (
 const still = () => reducedMotion() || document.documentElement.getAttribute("data-motion") === "reduce";
 
 /**
- * The number, as an odometer: on a single +1 the old digits roll up and out while the new ones
- * roll in, in the web red, then settle to ink. Anything else (the first value, a server total,
- * reduced motion) just sets the text.
+ * The number, as an odometer: every digit is its own reel of 0-9 that slides to its digit, so any
+ * change rolls (one tap, fast taps, the server's total) and only the digits that changed move. A new
+ * value mid-roll just retargets the slide (a CSS transition, not a queued animation). Changed digits
+ * flash the web red, then settle to ink. Reduced motion: the CSS turns the slide off.
  */
 function Odometer({ value }: { value: number | null }) {
   const box = useRef<HTMLSpanElement>(null);
-  const shown = useRef<number | null>(null);
+  const before = useRef<string[]>([]);
+  const cells = value === null ? null : odometerCells(value);
   useEffect(() => {
     const el = box.current;
-    const cur = el?.firstElementChild as HTMLElement | null;
-    if (!el || !cur) return;
-    const text = value === null ? "–" : value.toLocaleString();
-    const rolls = shown.current !== null && value === shown.current + 1 && !still() && el.childElementCount === 1;
-    shown.current = value;
-    if (!rolls) {
-      cur.textContent = text;
-      return;
-    }
-    const next = document.createElement("span");
-    next.textContent = text;
-    next.className = "odo-next";
-    el.append(next);
-    const ease = "cubic-bezier(.3,.9,.3,1)";
+    if (!el || value === null) return;
+    const now = odometerCells(value).filter((c) => c !== ",").reverse();
+    const was = before.current;
+    before.current = now;
+    if (!was.length || still()) return;
     const red = getComputedStyle(document.documentElement).getPropertyValue("--web").trim();
-    const ink = getComputedStyle(el).color;
-    cur.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 300, delay: ROLL_DELAY, easing: ease, fill: "both" });
-    next
-      .animate(
-        [
-          { transform: "translateY(100%)", color: red },
-          { transform: "none", color: red, offset: 0.55 },
-          { transform: "none", color: ink },
-        ],
-        { duration: 520, delay: ROLL_DELAY, easing: ease, fill: "both" },
-      )
-      .finished.then(() => {
-        cur.getAnimations().forEach((a) => a.cancel());
-        cur.textContent = shown.current === null ? "–" : shown.current.toLocaleString(); // the latest, if clicks piled up
-        next.remove();
-      })
-      .catch(() => undefined); // cancelled by a newer value: that one sets the text
+    // Reels are keyed from the right (ones, tens, ...), so compare from the right too.
+    [...el.querySelectorAll<HTMLElement>(".odo-dg")].reverse().forEach((d, k) => {
+      if (now[k] !== was[k]) d.animate([{ color: red }, { color: red, offset: 0.4 }, {}], { duration: 650, easing: "ease-out" });
+    });
   }, [value]);
   return (
-    <span className="odo" ref={box} aria-live="polite">
-      <span>–</span>
+    <span className="odo" ref={box} aria-live="polite" aria-atomic="true">
+      {cells === null ? (
+        "–"
+      ) : (
+        <>
+          <span className="sr-only">{cells.join("")}</span>
+          {cells.map((c, i) => {
+            const fromRight = cells.length - i; // so 999 → 1,000 keeps the reels it can
+            return c === "," ? (
+              <span key={`c${fromRight}`} className="odo-sep" aria-hidden="true">
+                ,
+              </span>
+            ) : (
+              <span key={fromRight} className="odo-dg" aria-hidden="true">
+                <span className="odo-reel" style={{ transform: `translateY(${-10 * Number(c)}%)` }}>
+                  {REEL.map((n) => (
+                    <span key={n}>{n}</span>
+                  ))}
+                </span>
+              </span>
+            );
+          })}
+        </>
+      )}
     </span>
   );
 }
@@ -92,6 +96,7 @@ export function Poke() {
   const modeRef = useRef<Mode | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLSpanElement>(null);
+  const place = useRef<HTMLSpanElement>(null);
   const lastSense = useRef(-Infinity);
 
   function flush() {
@@ -183,6 +188,16 @@ export function Poke() {
     play("poke", "thwip", 0.6); // a cute boop on the click
     window.setTimeout(() => play("poke", "drop", 0.3), ROLL_DELAY); // and a little ting as the thing floats up
     if (el) burst(el);
+    // A small red +1 floats up beside the number.
+    const at = place.current;
+    if (at) {
+      const plus = document.createElement("span");
+      plus.className = "poke-plus";
+      plus.textContent = "+1";
+      plus.setAttribute("aria-hidden", "true");
+      plus.addEventListener("animationend", () => plus.remove());
+      at.append(plus);
+    }
   };
 
   // Spider-sense: five squiggles over the button when the pointer arrives. Not on touch, not more than once in 2 s.
@@ -203,8 +218,8 @@ export function Poke() {
   return (
     <div className="poke">
       <div className="sidebar-foot-text">
-        <span>{mode === "local" ? "Your webs" : "Webs this month"}</span>
-        <span className="sidebar-foot-place">
+        <span>{mode === "local" ? "Your thwips" : "Thwips this month"}</span>
+        <span className="sidebar-foot-place" ref={place}>
           <Odometer value={count} />
         </span>
       </div>
