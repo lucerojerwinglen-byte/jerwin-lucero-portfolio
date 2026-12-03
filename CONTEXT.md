@@ -50,7 +50,7 @@ Ordered 4x4 Bayer dithering at 3px blocks, the shell's one art technique (`src/l
 Jerwin's face as a round sticker (`Buddy.tsx`, `public/images/jerwin-face.webp`).
 
 **Poke**:
-The sidebar "Thwip!" button (ADRs 0027, 0040): a clean pill that turns into the shooter on hover, with squiggles tingling above it. A click shoots a braided web with a narrow fan across the page and adds to a site-wide
+The sidebar "Thwip!" button (ADRs 0027, 0040, 0042): a clean pill that turns into the shooter on hover, with squiggles tingling above it. A click bursts eight red ticks from the icon and floats one random thing up (face, Claude, Claude Code, Tambi, Lovewin, web icon or "THWIP!"), with a cute boop and ting, and adds to a site-wide
 total per Manila month ("Webs this month"; `/api/poke`, Supabase `add_pokes`, 1-50 per call). Without
 Supabase configured it counts only the visitor's own webs and says "Your webs". Shapes: `web-shape.ts`; drawing: `web-fx.ts`.
 
