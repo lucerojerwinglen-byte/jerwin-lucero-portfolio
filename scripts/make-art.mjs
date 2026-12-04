@@ -116,6 +116,18 @@ const made = await page.evaluate((BRANDS) => {
     g.fillRect(44, 22, 13, 15);
     g.strokeStyle = "rgba(0,0,0,.95)"; g.lineWidth = 1.5; g.beginPath(); g.arc(50.5, 22, 3.5, Math.PI, 0); g.stroke();
   }));
+  // Roundel: its icon's ring of eight slices, the top-right one popped out and solid (the aimed slice).
+  add("covers/roundel", cover((g) => {
+    const cx = 32, cy = 20, R = 15, r = 6, gap = 0.09;
+    for (let k = 0; k < 8; k++) {
+      const mid = -Math.PI / 2 + (k * Math.PI) / 4;
+      const a0 = mid - Math.PI / 8 + gap, a1 = mid + Math.PI / 8 - gap;
+      const pop = k === 1 ? 2.5 : 0;
+      const x = cx + Math.cos(mid) * pop, y = cy + Math.sin(mid) * pop;
+      g.fillStyle = k === 1 ? "rgba(0,0,0,1)" : shade(g, 4, 36, 0.8, 0.45);
+      g.beginPath(); g.arc(x, y, R, a0, a1); g.arc(x, y, r, a1, a0, true); g.closePath(); g.fill();
+    }
+  }));
 
   // 24x24 pictures, black on transparent, 96px. Dark mode inverts them with CSS.
   const small = (name, draw) => add(`art/${name}`, dither((g) => draw(g), 24, 24, 4, "#111113", null));
