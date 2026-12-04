@@ -29,6 +29,17 @@ export const projects: Project[] = [
     year: 2026,
   },
   {
+    slug: "roundel",
+    title: "Roundel",
+    description:
+      "Replaces the Windows Alt+Tab switcher with a game-style radial wheel: hover, Tab or scroll to an app, release Alt to switch; 241 tests, 0.01% CPU when idle.",
+    tags: ["C#", ".NET 8", "WPF", "Win32"],
+    repoUrl: "https://github.com/lucerojerwinglen-byte/roundel",
+    liveUrl: "https://github.com/lucerojerwinglen-byte/roundel/releases/tag/v1.0.0",
+    section: "selected",
+    year: 2026,
+  },
+  {
     slug: "barato",
     title: "Barato",
     description:

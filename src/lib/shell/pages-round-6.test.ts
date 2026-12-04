@@ -36,11 +36,11 @@ test("More work: a list and one project at a time on a dark poster, the kind of 
 
 /* --------------------------------------------------------------- projects */
 
-test("every project has a picture that exists: the real app icon for Lovewin and Tambi, a dithered cover for the rest", () => {
+test("every project has a picture that exists: the real app icon for Lovewin, Tambi and Roundel, a dithered cover for the rest", () => {
   for (const p of projects) {
     const t = thumbOf(p.slug);
     assert.ok(has(t.src), `${p.slug}: ${t.src} is missing`);
-    assert.equal(t.icon, p.slug === "lovewin" || p.slug === "tambi", `${p.slug}: icon or cover`);
+    assert.equal(t.icon, ["lovewin", "tambi", "roundel"].includes(p.slug), `${p.slug}: icon or cover`);
   }
 });
 

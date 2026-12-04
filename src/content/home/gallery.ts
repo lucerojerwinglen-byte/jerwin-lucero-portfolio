@@ -32,6 +32,8 @@ export const carouselShots: Record<string, { src: string; alt: string; logo?: bo
   lovewin: { src: "/logos/projects/lovewin-512.png", alt: "Lovewin's app icon: Ottie the otter with a rose", logo: true, bg: "#1f5c45" },
   tambi: { src: "/logos/projects/tambi-512.png", alt: "Tambi's logo: the duck with an orange shopping bag", logo: true, bg: "#faf3ec" },
   barato: gallery.barato[0],
+  // Roundel's own app icon (a sliced disc, one steel-blue slice popped out) on its navy.
+  roundel: { src: "/logos/projects/roundel-512.png", alt: "Roundel's app icon: a wheel of eight slices, one popped out in steel blue", logo: true, bg: "#1f2937" },
   "team-ops-suite": { src: "/images/covers/team-ops-suite.png", alt: "Pixel illustration: a spreadsheet becoming app tiles" },
 };
 

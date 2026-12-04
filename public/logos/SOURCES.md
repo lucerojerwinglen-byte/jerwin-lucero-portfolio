@@ -15,6 +15,7 @@ are not stored here.
 | projects/lovewin.png | Jerwin's own app, `lovewin/static/icon-192.png` |
 | projects/lovewin-512.png | Jerwin's own app, `lovewin/static/icon-512.png` (carousel cover, round 4) |
 | projects/tambi-512.png | Jerwin's own app, `tambi-promo/appbuildersph/tambi-logo-512.png` (carousel cover, round 4) |
+| projects/roundel-512.png | Jerwin's own app, `roundel/src/WeaponWheel/Assets/roundel.png` (carousel cover, 2026-12-05) |
 | companies/sagility.svg | Sagility's own site, `sagility.com/wp-content/uploads/2026/03/Sagility-logo-blue-r.svg` (downloaded 2026-11-29; shapes only, checked for scripts) |
 
 Still needed (cards show initials until added): University of Nueva Caceres (UNC),

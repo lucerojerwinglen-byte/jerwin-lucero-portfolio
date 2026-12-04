@@ -164,7 +164,7 @@ export const offerings: { kind: OfferingKind; title: string; body: string }[] = 
 ];
 
 /** The project carousel (round 3, replaces the "Live now" banner), front card first. */
-export const carousel = ["lovewin", "tambi", "barato", "team-ops-suite"];
+export const carousel = ["lovewin", "tambi", "barato", "team-ops-suite", "roundel"];
 
 /**
  * Brand logos each Stack row fans out (round 3 fixes round 2's generic icons: only real logos,
