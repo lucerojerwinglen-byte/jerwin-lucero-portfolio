@@ -48,3 +48,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0041](0041-sidebar-tools-one-row.md) — Sidebar tools (Sound/Theme/Display/Studio): one row of four, icon over small label, no boxes until hover — **active**
 - [0042](0042-poke-ticks-and-floating-things.md) — Thwip!: web removed; eight red ticks + one random floating thing (face, Claude, Claude Code, Tambi, Lovewin, web, "THWIP!") + cute sounds — **active** (replaces the web in 0040)
 - [0043](0043-thwips-counter-round-photo-icon-studio-window.md) — "Thwips this month" with a per-digit rolling counter and +1; tab icon = black-shirt photo, head & shoulders, round; Dither studio as a centred window (no stray dots, transparent pictures fixed) — **active** (amends 0027, 0031)
+- [0044](0044-roundel-fifth-carousel-card.md) — Roundel: Selected project, 5th carousel card (app icon on navy), dithered /links cover, C# / .NET / WPF on /stack and the résumé — **active** (amends 0015, 0016)
