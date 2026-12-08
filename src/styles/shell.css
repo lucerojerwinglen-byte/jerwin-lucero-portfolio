@@ -3197,7 +3197,8 @@ h1.identity-name {
   height: 6px;
 }
 .cc-live i { background: var(--live); }
-.cc-building i { background: #e8833a; }
+.cc-building i,
+.cc-coming-soon i { background: #e8833a; }
 .cc-desc {
   color: var(--ink-body);
   font-size: calc(13px * var(--text-scale));

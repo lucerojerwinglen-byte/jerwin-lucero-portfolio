@@ -1,6 +1,6 @@
 # 0044 — Roundel joins Selected work and the carousel as a fifth card
 
-Status: active (amends 0015, 0016: the carousel had four cards)
+Status: active (amends 0015, 0016: the carousel had four cards); its public-link parts are amended by 0045
 
 ## Decision
 Picked by Jerwin, 2026-12-05.

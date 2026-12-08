@@ -135,7 +135,7 @@ test("the scanner sees the whole of shell.css, not just its top", () => {
 /** Classes the code builds from a variable, so no source line spells them out. */
 const BUILT = [
   "cc-front", "cc-left", "cc-right", "cc-back", // ProjectCarousel: `cc-${pos}`
-  "cc-live", "cc-building", // ProjectCarousel: `cc-${status}` from projectStatus()
+  "cc-live", "cc-building", "cc-coming-soon", // ProjectCarousel: `cc-${status}` from projectStatus()
 ];
 
 test("every class in the stylesheets is used somewhere in the code (no dead CSS)", () => {
