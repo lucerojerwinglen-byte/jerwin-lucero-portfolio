@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { projects } from "@/content/data/projects";
 import { skills } from "@/content/data/skills";
@@ -11,13 +11,13 @@ import { LINKS } from "@/content/home/links";
 import { projectStatus, publicLiveUrl } from "@/lib/home/status";
 import { requireLogo } from "@/lib/logos";
 
-// Roundel (2026-12-05): the Windows radial Alt+Tab, public at github.com/lucerojerwinglen-byte/roundel
-// with release v1.0.0. Wording approved by Jerwin; numbers from the repo (241 tests, docs/performance.md).
+// Roundel (2026-12-05): the Windows radial Alt+Tab. Wording approved by Jerwin; numbers from the repo
+// (241 tests, docs/performance.md). 2026-12-09 (ADR 0045): the repo went private for a Microsoft Store
+// release, so the card keeps no public link and says "Coming soon to the Microsoft Store" as plain text.
 const pub = (p: string) => existsSync(join(process.cwd(), "public", p));
-const REPO = "https://github.com/lucerojerwinglen-byte/roundel";
 const roundel = () => projects.find((p) => p.slug === "roundel");
 
-test("Roundel is a selected, live project linking its release and public repo", () => {
+test("Roundel is a selected project with no public links, marked coming soon to the Microsoft Store", () => {
   const p = roundel();
   assert.ok(p, "no roundel project");
   assert.equal(p.section, "selected");
@@ -25,10 +25,11 @@ test("Roundel is a selected, live project linking its release and public repo", 
     p.description,
     "Replaces the Windows Alt+Tab switcher with a game-style radial wheel: hover, Tab or scroll to an app, release Alt to switch; 241 tests, 0.01% CPU when idle.",
   );
-  assert.equal(p.repoUrl, REPO);
-  assert.equal(p.liveUrl, `${REPO}/releases/tag/v1.0.0`);
-  assert.equal(projectStatus(p), "Live");
-  assert.equal(publicLiveUrl(p), p.liveUrl);
+  assert.equal(p.repoUrl, undefined);
+  assert.equal(p.liveUrl, undefined);
+  assert.equal(p.comingSoon, "Coming soon to the Microsoft Store");
+  assert.equal(projectStatus(p), "Coming soon");
+  assert.equal(publicLiveUrl(p), undefined);
   for (const t of ["C#", ".NET 8", "WPF"]) assert.ok(p.tags.includes(t), `missing tag ${t}`);
 });
 
@@ -40,10 +41,16 @@ test("Roundel is the 5th carousel card, showing its app icon", () => {
   assert.equal(thumbOf("roundel").icon, true);
 });
 
-test("Roundel appears on /links under Live apps and Code, with a dithered cover", () => {
-  const items = LINKS.flatMap((g) => g.items).filter((i) => i.label === "Roundel");
-  assert.equal(items.length, 2);
-  for (const i of items) assert.ok(pub(i.art), `${i.art} missing`);
+test("Roundel has no tile on /links, and no github.com/…/roundel link exists anywhere on the site", () => {
+  assert.equal(LINKS.flatMap((g) => g.items).filter((i) => i.label === "Roundel").length, 0);
+  const url = /github\.com\/lucerojerwinglen-byte\/roundel/i;
+  for (const i of LINKS.flatMap((g) => g.items)) assert.doesNotMatch(i.href, url);
+  for (const p of projects) assert.doesNotMatch(JSON.stringify(p), url, `${p.slug} links to the private repo`);
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : /\.(tsx?|css|json|md)$/.test(e.name) && !/\.test\.ts$/.test(e.name) ? [join(dir, e.name)] : [],
+    );
+  for (const f of walk(join(process.cwd(), "src"))) assert.doesNotMatch(readFileSync(f, "utf8"), url, `${f} names the private repo`);
 });
 
 test("C#, .NET and WPF are on the stack with logos, used in Roundel", () => {

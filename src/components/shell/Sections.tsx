@@ -189,7 +189,7 @@ export function ProjectCarousel() {
       shot: carouselShots[slug],
       live,
       repo: p.building ? p.repoUrl : undefined,
-      note: p.internal ? "Employer-internal · no code" : p.building ? "Not launched yet" : undefined,
+      note: p.internal ? "Employer-internal · no code" : p.building ? "Not launched yet" : p.comingSoon,
     };
   });
   return (

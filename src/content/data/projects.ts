@@ -34,8 +34,8 @@ export const projects: Project[] = [
     description:
       "Replaces the Windows Alt+Tab switcher with a game-style radial wheel: hover, Tab or scroll to an app, release Alt to switch; 241 tests, 0.01% CPU when idle.",
     tags: ["C#", ".NET 8", "WPF", "Win32"],
-    repoUrl: "https://github.com/lucerojerwinglen-byte/roundel",
-    liveUrl: "https://github.com/lucerojerwinglen-byte/roundel/releases/tag/v1.0.0",
+    // Private since 2026-12-09 (ADR 0045): no public link until the Microsoft Store page exists.
+    comingSoon: "Coming soon to the Microsoft Store",
     section: "selected",
     year: 2026,
   },

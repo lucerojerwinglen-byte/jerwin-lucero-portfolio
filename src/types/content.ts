@@ -17,6 +17,8 @@ export interface Project {
   internal?: boolean;
   /** Not launched yet: shown as "Building", and its live link stays hidden until launch (ADR 0015). */
   building?: boolean;
+  /** Launching later, with no public link yet: shown as "Coming soon", this text beside the card (ADR 0045). */
+  comingSoon?: string;
   /** Small grey qualifier after the title, e.g. "undergraduate thesis". */
   context?: string;
   /** Web-only "Details" expansion; never printed. */
