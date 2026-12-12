@@ -32,10 +32,10 @@ export const projects: Project[] = [
     slug: "roundel",
     title: "Roundel",
     description:
-      "Replaces the Windows Alt+Tab switcher with a game-style radial wheel: hover, Tab or scroll to an app, release Alt to switch; 241 tests, 0.01% CPU when idle.",
+      "Replaces the Windows Alt+Tab switcher with a game-style radial wheel: hover, Tab or scroll to an app, release Alt to switch; 382 tests, 0.01% CPU when idle.",
     tags: ["C#", ".NET 8", "WPF", "Win32"],
-    // Private since 2026-12-09 (ADR 0045): no public link until the Microsoft Store page exists.
-    comingSoon: "Coming soon to the Microsoft Store",
+    // Live on the Microsoft Store since 2026-12-12 (ADR 0047). The repo stays private (ADR 0045): no Code link.
+    liveUrl: "https://apps.microsoft.com/detail/9NBRHMJM38MC",
     section: "selected",
     year: 2026,
   },

@@ -32,7 +32,7 @@ export const experience: ExperienceItem[] = [
       "Designed Tambi’s onboarding for first-time users: a guided tour, plain-language Taglish help, in-app feedback, and an owner dashboard that reports active users and feedback.",
       "Ran Tambi’s launch: soft launch with test users, install guides for iPhone and Android, an FAQ, a promo video and poster, and a security review that protects every user’s data.",
       "Lovewin: free, privacy-first digital gifts, encrypted on the device so the server never sees personal content; listed on App Builders PH.",
-      "Roundel: a Windows desktop app in C# / .NET 8 (WPF, Win32 interop) that replaces Alt+Tab with a radial app switcher; 241 automated tests, a measured 4 ms switch and 0.01% idle CPU, shipped as a self-contained installer built by CI.",
+      "Roundel: a Windows desktop app in C# / .NET 8 (WPF, Win32 interop) that replaces Alt+Tab with a radial app switcher; 382 automated tests, a measured 4 ms switch and 0.01% idle CPU, published free on the Microsoft Store.",
     ],
     stack: ["Next.js", "SvelteKit", "Supabase", "Cloudflare Workers", "Vercel", "Playwright", "C#"],
   },

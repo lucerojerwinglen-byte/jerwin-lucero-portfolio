@@ -79,7 +79,7 @@ test("services: six things I build plus rollout & training, described in general
 test("carousel: Lovewin, Tambi, Barato (building, GitHub only), CPT Tools (internal), Roundel (coming soon, ADR 0045)", () => {
   assert.deepEqual(carousel, ["lovewin", "tambi", "barato", "team-ops-suite", "roundel"]);
   const by = (s: string) => projects.find((p) => p.slug === s)!;
-  assert.deepEqual(carousel.map((s) => projectStatus(by(s))), ["Live", "Live", "Building", "Internal", "Coming soon"]);
+  assert.deepEqual(carousel.map((s) => projectStatus(by(s))), ["Live", "Live", "Building", "Internal", "Live"]);
   assert.equal(publicLiveUrl(by("barato")), undefined, "Barato's live link shows before launch");
   assert.equal(publicLiveUrl(by("lovewin")), by("lovewin").liveUrl);
   // Round 4 (ADR 0016): Lovewin and Tambi show their logos instead of screenshots (round-4.test.ts).

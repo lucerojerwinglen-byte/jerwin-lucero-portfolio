@@ -18,6 +18,13 @@ export const gallery: Record<string, { src: string; alt: string }[]> = {
     { src: "/images/projects/barato-1.jpg", alt: "Barato on a laptop: pick a chain, a budget and how many are eating" },
     { src: "/images/projects/barato-2.jpg", alt: "Barato on a phone" },
   ],
+  // Roundel's Microsoft Store screenshots (from its repo, docs/store/screenshots), generic apps only.
+  roundel: [
+    { src: "/images/projects/roundel-1.jpg", alt: "Roundel's wheel of eight open apps over a code editor, Visual Studio Code picked" },
+    { src: "/images/projects/roundel-2.jpg", alt: "Roundel's wheel with the Brave browser picked and a preview of its window in the centre" },
+    { src: "/images/projects/roundel-3.jpg", alt: "Roundel's wheel with File Explorer picked; a badge shows it has two windows" },
+    { src: "/images/projects/roundel-4.jpg", alt: "Roundel's wheel with Microsoft Edge picked and a preview of its window in the centre" },
+  ],
 };
 
 /** The project whose row gets the sky and the mascot on /projects. */
