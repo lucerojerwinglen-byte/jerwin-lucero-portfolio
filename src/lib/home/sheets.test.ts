@@ -15,8 +15,8 @@ test("every project has a sheet, and unknown slugs have none", () => {
   assert.equal(projectSheet("nope"), null);
 });
 
-test("full case studies for Lovewin, Barato and CPT Tools; only real projects", () => {
-  assert.deepEqual(Object.keys(caseStudies).sort(), ["barato", "lovewin", "team-ops-suite"]);
+test("full case studies for Lovewin, Barato, CPT Tools and Roundel; only real projects", () => {
+  assert.deepEqual(Object.keys(caseStudies).sort(), ["barato", "lovewin", "roundel", "team-ops-suite"]);
   for (const [slug, c] of Object.entries(caseStudies)) {
     assert.ok(projects.some((p) => p.slug === slug), slug);
     for (const part of [c.problem, c.built, c.proved]) assert.ok(part.length > 20, `${slug} has an empty part`);

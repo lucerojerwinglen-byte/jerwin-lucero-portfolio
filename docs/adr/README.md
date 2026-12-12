@@ -51,3 +51,4 @@ read both); **RETIRED by NNNN** (the feature it decided is gone); **SUPERSEDED b
 - [0044](0044-roundel-fifth-carousel-card.md) — Roundel: Selected project, 5th carousel card (app icon on navy), dithered /links cover, C# / .NET / WPF on /stack and the résumé — **active** (amends 0015, 0016)
 - [0045](0045-roundel-links-removed-coming-soon.md) — Roundel repo private: both public links removed, card kept with a "Coming soon" badge and plain "Coming soon to the Microsoft Store" text; gone from /links — **active** (amends 0044)
 - [0046](0046-roundel-privacy-page.md) — Roundel privacy policy copied in as content at /roundel/privacy for the Microsoft Store; no contact email — **active** (amends 0045)
+- [0047](0047-roundel-live-on-microsoft-store.md) — Roundel live on the Microsoft Store: Store link ("Open it", /links tile), case study, four Store screenshots, 382 tests on site and résumé — **active** (amends 0045)

@@ -22,6 +22,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     proved:
       "Prices refresh every week and are checked before they go live. If a check fails, it opens an issue instead of publishing bad data.",
   },
+  roundel: {
+    problem: "Alt+Tab shows every window in a long row, so finding one app means scanning and tapping.",
+    built:
+      "A Windows app in C# and .NET 8 that turns Alt+Tab into a wheel: point at an app, let go of Alt. Q / E step through an app\u2019s windows; right-click pins favourites.",
+    proved:
+      "382 automated tests, a 4 ms quick switch and 0.01% CPU when idle. No internet, no key recording, no admin rights. Free on the Microsoft Store.",
+  },
   "team-ops-suite": {
     problem: "A two-region operations team needed cases, attendance, scores, audits and forecasts in one place.",
     built: "Eight connected apps with one login and one database, running in production.",
